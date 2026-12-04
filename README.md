@@ -17,17 +17,33 @@ signal.
 - `RESOLUTION-RULES.md` — outcome definition (7-day token return vs SOL,
   gross), resolution price source (CoinGecko `market_chart/range`, daily
   point stamped 00:00:00 UTC), resolution schedule, ACT threshold 0.55,
-  abstain reasons. Written before the first cohort was recorded.
+  abstain reasons. The file carries a changelog section listing every
+  change since the original text.
 - `model-v1-freeze.json` — frozen model v1: features, coefficients,
   standardization, and hashes. A new model means a new version; old
   cohorts are never changed.
-- SHA-256 of both files, recorded in one Solana devnet memo transaction
-  on 2026-12-04:
-  https://explorer.solana.com/tx/5h7b7rw5qWktuU1czwD5W3gtnzXLLzVyjhrrygq4YHEVg4x8FJtQzPCoG4Yk5QZ7NdFJ7Ba3Kh1uSBJuQcb3wAHF?cluster=devnet
-  - `RESOLUTION-RULES.md` sha256:
-    `afaab7f82b823b2211722888b9ca2d818c7f76900dcb6497e3c186f4679e0c83`
-  - `model-v1-freeze.json` sha256:
+- Pre-registration status: the 2026-12-05 to 2026-12-07 cohorts are
+  fully pre-registered (the rules hash was recorded on-chain before
+  those predictions). The 2026-12-04 cohort was recorded 13 minutes
+  before the first rules hash, under rules identical in content except
+  (i) a wording correction (the "daily close" phrasing replaced by the
+  verified 00:00 UTC convention) and (ii) clauses added in later
+  versions (entry-point vs recording-time gap; the 00:00 UTC price is
+  a measurement point, not tradeable after the decision; all results
+  are gross). The original pre-hash rules text has no independent
+  timestamp. The 0.55 threshold was written in the stage-2 report
+  before the first cohort, and the first cohort's result was 0 ACT.
+  Full change list: the changelog in `RESOLUTION-RULES.md`.
+- SHA-256 of both files, recorded in Solana devnet memo transactions
+  on 2026-12-04. Current rules version (changelog appended):
+  https://explorer.solana.com/tx/2AGU3PoF6t8VtFFau22BAXoYFMo1w3sYYa9sU3urXsHtihCBBAfw932BDWfgEWmyjam35FXjDitznoHFsbTRv1Lx?cluster=devnet
+  - `RESOLUTION-RULES.md` sha256 (current):
+    `6b7f40f8e5d1ca94c3db6dcc0a3aa60a5b7130f34b57d78249211584f349462d`
+  - `model-v1-freeze.json` sha256 (unchanged):
     `8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2`
+  - Earlier rules hashes: `afaab7f8...` (first, 05:07:36Z) and
+    `6d79b52a...` (honest wording + gap section, 05:51:33Z); see the
+    changelog in `RESOLUTION-RULES.md`.
 
 ## Cohort 2026-12-04
 
@@ -84,7 +100,11 @@ and licensing guidance do not permit redistribution or dataset
 distribution of API data on the standard license (cached/reformatted
 responses are not automatically exempt), so the raw response cache is
 not committed; rebuild it with your own key via `fetch_history.py`.
-Data powered by CoinGecko (https://www.coingecko.com).
+Raw CoinGecko inputs are not retained either: the local raw cache is
+deleted when API access ends (2026-12-31) per the API terms, so the
+per-token evidence hashes in the cohort files can only be matched
+against the derived data published in this repo, not against raw API
+responses. Data powered by CoinGecko (https://www.coingecko.com).
 
 ## Code in this repo
 
