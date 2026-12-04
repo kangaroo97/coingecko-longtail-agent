@@ -1,0 +1,49 @@
+{
+  "purpose": "stage 9 raw devnet RPC evidence for all memo txs (Mr. Rush request: full raw JSON, not summaries)",
+  "rpc": "https://api.devnet.solana.com",
+  "fetched_at_utc": "2026-12-04T07:41:15.887690+00:00",
+  "files": {
+    "01-cohort-2026-12-04": {
+      "signature": "5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd",
+      "slot": 529270397,
+      "block_time": 1796360076,
+      "getSlot_before": 529312057,
+      "getSlot_after": 529312063
+    },
+    "02-preregistration": {
+      "signature": "5h7b7rw5qWktuU1czwD5W3gtnzXLLzVyjhrrygq4YHEVg4x8FJtQzPCoG4Yk5QZ7NdFJ7Ba3Kh1uSBJuQcb3wAHF",
+      "slot": 529273643,
+      "block_time": 1796360856,
+      "getSlot_before": 529312080,
+      "getSlot_after": 529312085
+    },
+    "03-stage5-update": {
+      "signature": "3KaNnEPBNk8hGV7AVcV947BYMmJZonPvGg5zDxAQP39FmAqNAV3UoDsU3WAx5wjf1x9LhsHiDZmzRKxadC3n6j7d",
+      "slot": 529284631,
+      "block_time": 1796363493,
+      "getSlot_before": 529312101,
+      "getSlot_after": 529312105
+    },
+    "04-post-push": {
+      "signature": "3Ls4MugSRn66eTqtL8v2GYa5TdzXwbmLzU2VQASwxNMXoRArpUPQ5bsxwDpv7ECWVjHkfnxtnygvTu9QVghtmxa1",
+      "slot": 529291364,
+      "block_time": 1796365112,
+      "getSlot_before": 529312120,
+      "getSlot_after": 529312125
+    },
+    "05-stage8": {
+      "signature": "2AGU3PoF6t8VtFFau22BAXoYFMo1w3sYYa9sU3urXsHtihCBBAfw932BDWfgEWmyjam35FXjDitznoHFsbTRv1Lx",
+      "slot": 529309085,
+      "block_time": 1796369365,
+      "getSlot_before": 529312142,
+      "getSlot_after": 529312147
+    },
+    "06-stage9": {
+      "signature": "63rjqW5kqcvziWxqwA2dTVYHeQBKKH9YozBX4VxcgUu7DCfMN23E1uUFmpFQLk8xRyBEFud1srynUvAGvxJSZfQ3",
+      "slot": 529311817,
+      "block_time": 1796370019,
+      "getSlot_before": 529312163,
+      "getSlot_after": 529312169
+    }
+  }
+}
