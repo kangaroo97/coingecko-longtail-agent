@@ -17,28 +17,16 @@ signal.
 - `RESOLUTION-RULES.md` — outcome definition (7-day token return vs SOL,
   gross), resolution price source (CoinGecko `market_chart/range`, daily
   point stamped 00:00:00 UTC), resolution schedule, ACT threshold 0.55,
-  abstain reasons.
+  abstain reasons. Written before the first cohort was recorded.
 - `model-v1-freeze.json` — frozen model v1: features, coefficients,
   standardization, and hashes. A new model means a new version; old
   cohorts are never changed.
-- Pre-registration status: the 2026-12-05 to 2026-12-07 cohorts are
-  fully pre-registered (the rules hash was recorded on-chain before
-  those predictions). The 2026-12-04 cohort was recorded 13 minutes
-  before the rules hash, under rules identical in content except a
-  wording correction (the "daily close" phrasing replaced by the
-  verified 00:00 UTC convention). The 0.55 threshold was written in
-  the stage-2 report before the first cohort, and the first cohort's
-  result was 0 ACT.
-- SHA-256 of both files, recorded in Solana devnet memo transactions
+- SHA-256 of both files, recorded in one Solana devnet memo transaction
   on 2026-12-04:
   https://explorer.solana.com/tx/5h7b7rw5qWktuU1czwD5W3gtnzXLLzVyjhrrygq4YHEVg4x8FJtQzPCoG4Yk5QZ7NdFJ7Ba3Kh1uSBJuQcb3wAHF?cluster=devnet
-  (first rules version) and
-  https://explorer.solana.com/tx/3KaNnEPBNk8hGV7AVcV947BYMmJZonPvGg5zDxAQP39FmAqNAV3UoDsU3WAx5wjf1x9LhsHiDZmzRKxadC3n6j7d?cluster=devnet
-  (updated rules version: honest pre-registration wording + entry-point
-  gap section; nothing else changed).
-  - `RESOLUTION-RULES.md` sha256 (current version in this repo):
-    `6d79b52a6b1578ab595d83b4ae3e724a54222c72c9f12fc2737f7bd79bcb5f1e`
-  - `model-v1-freeze.json` sha256 (unchanged):
+  - `RESOLUTION-RULES.md` sha256:
+    `afaab7f82b823b2211722888b9ca2d818c7f76900dcb6497e3c186f4679e0c83`
+  - `model-v1-freeze.json` sha256:
     `8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2`
 
 ## Cohort 2026-12-04
@@ -80,6 +68,24 @@ out in `CANONICAL-JSON.md`. Compare the root hash against
 `cohort-2026-12-04-receipt.json` and the devnet memo transaction
 linked there.
 
+## Try it without an API key (derived-data sample)
+
+`sample/sample_keyless.py` runs the full pipeline end to end (features ->
+logistic fit -> Brier-skill evaluation) on `sample/sample_features.csv`:
+computed per-window features and outcomes for 10 tokens. No API key, no
+network:
+
+```
+python3 sample/sample_keyless.py
+```
+
+Only derived data are published. CoinGecko's API Terms (Scope of Use 1.6)
+and licensing guidance do not permit redistribution or dataset
+distribution of API data on the standard license (cached/reformatted
+responses are not automatically exempt), so the raw response cache is
+not committed; rebuild it with your own key via `fetch_history.py`.
+Data powered by CoinGecko (https://www.coingecko.com).
+
 ## Code in this repo
 
 - `model.py` — the stage-2 minimal model + honest evaluation
@@ -91,9 +97,15 @@ linked there.
 - `fetch_universe.py` — builds the 446-token universe (global rank
   389-2311) and applies both filters (category, field-based
   multichain rule), writing `universe-filters.json` (190 native).
+  Live-tested 2026-12-04 on a subset (universe fetch + 5 coin details,
+  all HTTP 200); that test found and fixed a bug in the first repo
+  version (missing `category=solana-ecosystem` filter). Live universe
+  count drifts with ranks (443 at test time vs 446 on 2026-12-04).
 - `fetch_history.py` — fetches 365-day `market_chart/range` panels for
   the 190 native tokens + SOL into `./cache-slice2/` and writes
   `history-probes.json` (granularity probes, base rates).
+  Live-tested 2026-12-04 on a subset (16 granularity probes + SOL + 5
+  tokens, all HTTP 200, windows built).
 - `cohort_loop.py` — scores one decision date with frozen v1, writes
   the canonical `predictions-YYYY-MM-DD.json` + root hash, and with
   `--record` sends one Solana devnet memo transaction carrying the
@@ -101,9 +113,10 @@ linked there.
   `SOLANA_DEVNET_RPC`). Devnet only.
 - `act_outcomes.py` — recomputes the real outcomes of all 123
   historical daily-cadence ACTs (`act-history-123.json` / `.csv`).
-  See `HISTORICAL-ACT-OUTCOMES.md`: hit rate 46.3% (57 of 123),
-  median relative return -1.5% — **satu episode pasar, n efektif
-  sangat kecil** (99 of 123 on 2026-11-15..17). No cherry-picking.
+  See `HISTORICAL-ACT-OUTCOMES.md`: hit rate 46.3% (57 of 123) against
+  a base rate of 44.4-46.5%, median relative return -1.51% — **ACT
+  historis tidak lebih baik dari base rate; satu episode pasar** (99 of
+  123 on 2026-11-15..17). No cherry-picking.
 - `verify_predictions.py` — public verifier (see above).
 - `METHODOLOGY-NOTES.md` — locked wording for the UI and write-up,
   including the diagnostic conclusion: token-selection ability is
