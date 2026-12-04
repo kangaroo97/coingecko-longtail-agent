@@ -104,7 +104,7 @@ Raw CoinGecko inputs are not retained either: the local raw cache is
 deleted when API access ends (2026-12-31) per the API terms, so the
 per-token evidence hashes in the cohort files can only be matched
 against the derived data published in this repo, not against raw API
-responses. Data powered by CoinGecko (https://www.coingecko.com).
+responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
 
 ## Code in this repo
 
@@ -151,7 +151,58 @@ responses. Data powered by CoinGecko (https://www.coingecko.com).
   (`cache-slice2/`, ~16 MB) is not committed; rebuild it with
   `fetch_history.py`.
 
+## How CoinGecko API is used
+
+CoinGecko API is the only market-data source. Eleven endpoint families
+were evaluated; the agent uses them in three roles:
+
+**Used every day (1):**
+
+1. `coins/{id}/market_chart/range` — daily price and volume panels
+   (points stamped 00:00:00 UTC) for the 190 native tokens plus SOL.
+   All six model features (7d/30d returns, 7d return relative to SOL,
+   7/30 volume ratio, 30d volatility, log market cap) are computed
+   from these panels, and the same panels drive the liquidity proxy
+   gate (7-day mean volume) and the age gate (history length).
+   Nothing else enters the model.
+
+**Used once to build the universe and filters (2):**
+
+1. `coins/markets` — builds the rank 389-2,311 universe band
+   (446 tokens).
+2. `coins/{id}` (coin detail) — supplies `categories` (asset-class
+   filter) and `platforms` / `asset_platform_id` (native-Solana rule).
+
+**Probed once in the coverage test, not used (8):**
+
+1. `coins/{id}/ohlc`
+2. `search/trending` — covers 1 of 446 universe tokens.
+3. `coins/categories` — the `solana-ecosystem` aggregate returns nulls.
+4. `exchanges` — market-wide context only.
+5. `global`
+6. Onchain token + pools (GeckoTerminal) — reserve shown as live
+   information bands only; not a v1 gate.
+7. Onchain trades (GeckoTerminal)
+8. `coins/{id}/tickers`
+
+Also from the coverage test: `genesis_date` in coin detail is empty
+(0/28 probed).
+
+Raw API responses are never committed. Only derived data (computed
+features, decisions, hashes) are published; the local raw cache is
+deleted when API access ends (2026-12-31) per the API terms.
+
+Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
+On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
+
 ## How to run
+
+**Keyless first:** `python3 sample/sample_keyless.py` runs the full
+pipeline (features -> logistic fit -> Brier-skill evaluation) on the
+derived-data sample with no API key and no network (see "Try it
+without an API key" above). The keyed pipeline below needs a CoinGecko
+Pro API key; it has not been tested with the free Demo plan (the code
+calls pro-api.coingecko.com with the Pro key header).
 
 Requirements: Python 3.10+, `pip install -r requirements.txt`
 (numpy; solders only for `--record`).
