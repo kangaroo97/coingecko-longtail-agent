@@ -1,0 +1,105 @@
+# CoinGecko Long Tail — Aturan Resolusi Prediksi (Pra-registrasi)
+
+Ditulis di muka pada 4 Desember 2026, sebelum kohort pertama dicatat.
+Model: **v1** (beku; lihat `model-v1-freeze.json`). Model baru berarti versi
+baru; kohort lama tidak diubah.
+
+## Definisi hasil
+
+Hasil (outcome) untuk setiap token yang dinilai: **return token 7 hari lebih
+besar dari return SOL 7 hari**, dihitung **bruto** (biaya dan slippage belum
+dihitung):
+
+- `y = 1` jika `harga_token(t+7) / harga_token(t) - 1 > harga_SOL(t+7) / harga_SOL(t) - 1`
+- `y = 0` selain itu.
+
+Metrik sekunder: return token 7 hari > +5% (bruto).
+
+## Sumber harga resolusi
+
+CoinGecko API, endpoint `/api/v3/coins/{id}/market_chart/range` (panel
+harian), untuk id token yang bersangkutan dan id `solana`.
+
+**Konvensi titik harga (terverifikasi 2026-12-04, perbaikan 2):** pada
+panel harian endpoint ini, setiap titik bertimestamp tepat **00:00:00 UTC**
+pada tanggal berlabelnya, dan ada tepat satu titik per tanggal UTC.
+Verifikasi atas seluruh cache pelatihan (191 panel, 57.741 titik): semua
+titik berjam 00 UTC, nol tanggal dengan lebih dari satu titik. Jadi titik
+berlabel tanggal `D` adalah harga pada `D 00:00:00 UTC` (awal hari UTC
+tersebut), bukan cetakan penutupan akhir hari. Yang mengikat adalah
+konsistensi: titik masuk dan titik resolusi memakai konvensi yang sama
+persis, terpisah tepat 7×24 jam.
+
+- **Titik masuk** kohort bertanggal keputusan `t`: harga pada `t 00:00:00 UTC`.
+  Untuk kohort 2026-12-04: `2026-12-04T00:00:00Z` (titik ini sudah ada
+  sebelum panel diambil ~04:23-04:31 UTC pada hari yang sama; jam
+  pengambilan tidak mengubah nilai titik 00:00). Harga masuk yang dipakai
+  saat resolusi adalah titik dari snapshot kohort yang ter-hash (panel
+  cache yang sama dengan yang dilihat model), bukan hasil pengambilan ulang.
+- **Titik resolusi**: harga pada `(t+7) 00:00:00 UTC`. Untuk kohort
+  2026-12-04: `2026-12-11T00:00:00Z`.
+
+Pelatihan model v1 memakai konvensi dan jalur kode yang sama persis
+(`load_panel` di `model.py`: titik dikunci per tanggal UTC dari panel
+`market_chart/range` yang sama), jadi tidak ada selisih konvensi antara
+pelatihan, fitur kohort, dan resolusi.
+
+## Waktu resolusi
+
+- Tanggal keputusan kohort: `t` (kohort pertama: 2026-12-04).
+- Tanggal resolusi: `t+7` (kohort pertama: 2026-12-11).
+- Harga resolusi diambil **paling awal `(t+8) 00:00 UTC`** agar titik
+  harian `t+7` sudah lengkap.
+- Jadwal per kohort (titik resolusi = `(t+7) 00:00:00 UTC`; pengambilan
+  paling awal `(t+8) 00:00 UTC`):
+
+  | Kohort (t) | Titik resolusi | Pengambilan paling awal |
+  |---|---|---|
+  | 2026-12-04 | 2026-12-11T00:00:00Z | 2026-12-12 00:00 UTC |
+  | 2026-12-05 | 2026-12-12T00:00:00Z | 2026-12-13 00:00 UTC |
+  | 2026-12-06 | 2026-12-13T00:00:00Z | 2026-12-14 00:00 UTC |
+  | 2026-12-07 | 2026-12-14T00:00:00Z | 2026-12-15 00:00 UTC |
+
+- Setelah resolusi, hasil yang sudah selesai dan yang masih menunggu
+  ditampilkan **terpisah**.
+
+## Keputusan dan label
+
+- **ACT**: skor model `p >= 0,55` dan lolos semua gerbang. Setiap ACT
+  dilabeli **"kandidat untuk ditinjau, tanpa bukti keunggulan"**, bukan
+  sinyal beli. Ambang 0,55 tidak diturunkan demi memunculkan aksi.
+- **ABSTAIN**: token dinilai tetapi `p < 0,55`, dengan alasan
+  **"tidak ada keunggulan terbukti"**.
+- **REFUSED**: token tidak dinilai karena gerbang keras, dengan alasan salah
+  satu dari: kelas aset (stablecoin/tokenized asset), non-native (chain
+  asal bukan Solana menurut aturan field), likuiditas (rata-rata volume
+  7 hari < $50.000 pada proksi backtest; gerbang reserve live terpisah),
+  umur (riwayat < 30 hari), atau fitur tidak lengkap pada tanggal keputusan.
+
+## Label skill (wajib tampil bersama setiap probabilitas)
+
+**skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)**
+
+Diagnostik lintas-token tahap 3 (pra-registrasi, satu kali jalan): skill
+terhadap hasil yang dikurangi median lintas-token per tanggal = -0,006
+(CI95 [-0,0211, +0,0076]); korelasi peringkat per tanggal rata-rata 0,136
+(CI95 [-0,0132, +0,2874]). Keduanya melewati nol: tidak ada kemampuan
+membedakan antar-token yang terbukti.
+
+## Catatan kohort 2026-12-04
+
+Kohort 2026-12-04 pada dasarnya **satu pengamatan pasar** (pasar turun
+-10,59% pada hari itu). Hasil resolusinya pada 2026-12-11 membuktikan
+**proses, bukan kemampuan**, dan tidak boleh disebut bukti kalibrasi.
+
+## Bukti
+
+- File prediksi lengkap: `predictions-2026-12-04.json` (JSON kanonis;
+  masuk repo publik agar bisa diverifikasi; tidak mengandung kunci apa pun).
+- Root hash: SHA-256 atas file prediksi kanonis tersebut, dicatat dalam
+  satu transaksi Solana **devnet** (program memo). Tanda tangan transaksi
+  dan tautan explorer ada di `cohort-2026-12-04-receipt.json`.
+- Per token dicatat: skor, interval (ketidakpastian parameter, persentil
+  10-90 dari 200 refit bootstrap blok mingguan; bukan interval hasil),
+  keputusan beserta alasan, versi model, dan hash bukti (SHA-256 atas
+  snapshot data masukan token).

@@ -1,0 +1,19 @@
+{
+  "cohort_date": "2026-12-04",
+  "model_version": "v1",
+  "predictions_file": "predictions-2026-12-04.json",
+  "root_hash_sha256": "6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608",
+  "memo_text": "coingecko-longtail cohort 2026-12-04 model v1 root sha256:6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608",
+  "wallet_pubkey": "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+  "cluster": "devnet",
+  "recorded_at_utc": "2026-12-04T04:54:35.281537+00:00",
+  "note": "Kohort 2026-12-04 adalah satu pengamatan pasar (pasar turun -10,59% pada 2026-12-04). Resolusinya pada 2026-12-11 membuktikan proses, bukan kemampuan; bukan bukti kalibrasi.",
+  "status": "CONFIRMED",
+  "tx_signature": "5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd",
+  "explorer_url": "https://explorer.solana.com/tx/5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd?cluster=devnet",
+  "confirmation_status": "finalized",
+  "slot": 529270397,
+  "tx_err": null,
+  "block_time_utc": "2026-12-04T04:54:36+00:00",
+  "memo_verified_in_tx": true
+}

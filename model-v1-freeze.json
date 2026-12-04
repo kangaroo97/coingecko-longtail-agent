@@ -1,0 +1,67 @@
+{
+  "model_version": "v1",
+  "frozen_at_utc": "2026-12-04T04:53:59.316756+00:00",
+  "model": "logistic regression, Newton-Raphson, L2=1.0, features standardized on train set (stage 2, model.py)",
+  "features": [
+    "ret7_past",
+    "ret30_past",
+    "rel7_past",
+    "vol_ratio",
+    "volatility30",
+    "log_mcap"
+  ],
+  "coefficients_standardized": {
+    "intercept": -0.2624,
+    "ret7_past": -1.0371,
+    "ret30_past": -0.0422,
+    "rel7_past": 0.947,
+    "vol_ratio": 0.0074,
+    "volatility30": 0.0456,
+    "log_mcap": -0.1201
+  },
+  "coefficients_sha256": "1a8b0901b86238f7f7534d53680918ab5d4fff20ead3be25dec7b9981863e274",
+  "standardization_mu": {
+    "ret7_past": 0.02395364766974984,
+    "ret30_past": 0.1618517105044123,
+    "rel7_past": 0.02166143149564895,
+    "vol_ratio": 0.969538905256614,
+    "volatility30": 0.08282496502861222,
+    "log_mcap": 15.99721284744207
+  },
+  "standardization_sd": {
+    "ret7_past": 0.4583352646509002,
+    "ret30_past": 4.812769033122857,
+    "rel7_past": 0.4527327094414969,
+    "vol_ratio": 0.5067259510234365,
+    "volatility30": 0.08163123573646663,
+    "log_mcap": 1.3369477404237189
+  },
+  "model_file": "model.py",
+  "model_file_sha256": "b52cd748fb10f097bf06a06b99a6dca5bf0d7308c808c4424bf8232df32fca46",
+  "data_snapshot": {
+    "description": "cache-slice2 market_chart/range daily panels (fetched 2026-12-04), files used to build panels",
+    "n_files": 191,
+    "manifest_sha256": "4906b1b9764c5ec94e3b0bf35ca01879ba3d0d86348c1a1872c206cb16b09b87"
+  },
+  "train_test_split": {
+    "train_starts_to": "2026-08-31",
+    "test_starts_from": "2026-09-14",
+    "gap": "last train outcome ends 2026-09-07; test starts 2026-09-14 (7d gap)",
+    "train_windows": 4811,
+    "test_windows": 1702
+  },
+  "act_threshold": 0.55,
+  "liquidity_proxy_backtest": {
+    "rule": "trailing-7d mean daily volume >= $50,000",
+    "pass_share_all_windows": {
+      "ge_25000": 0.7431,
+      "ge_50000": 0.6893,
+      "ge_100000": 0.6326,
+      "ge_250000": 0.5354
+    }
+  },
+  "skill_label": "skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)",
+  "stage2_results_file": "backtest-results.json",
+  "stage2_results_sha256": "6834ab2123e4d00545424d0855addbf572b6fa225a09a00b462c1418413804db",
+  "rule": "Model baru berarti versi baru; kohort lama tidak diubah."
+}
