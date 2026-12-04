@@ -33,15 +33,24 @@ Do NOT write "terbukti tidak ada kemampuan" (proven absence). The data
 cannot distinguish zero from a small effect. The diagnostic is not re-run
 to chase +0.136; its value is that it was run once, as pre-registered.
 
-## Historical ACTs (fix 6 wording)
+## Historical ACTs (fix 6 wording, updated stage 7 note 4)
 
 The 123 daily-cadence ACTs in the test period are **satu episode pasar,
 n efektif sangat kecil**: 99 of 123 fall on 2026-11-15 to 2026-11-17.
-Real outcomes for every ACT are in `act-history-123.json` / `.csv`
-(hit rate 46,3%, 57 of 123; median relative return -1,5%; mean +5,2%
-driven by a few large winners; 53,7% underperformed SOL over 7 days;
-gross, costs and slippage not counted). Demo replay must show the real
-outcome of every ACT shown, including losers. Never pick good examples.
+Real outcomes for every ACT are in `act-history-123.json` / `.csv`.
+
+Required sentence, verbatim, in the write-up, UI, and demo replay:
+
+> **ACT historis tidak lebih baik dari base rate; satu episode pasar.**
+
+Headline numbers are the hit rate and the median, always shown beside
+the base rate: hit rate **46,3%** (57 of 123) against a base rate of
+**44,4-46,5%**; median relative return **-1,51%**. The mean (+5,16%)
+may appear only as a secondary, explained figure: it is driven by an
+extreme tail (best +142,9%) while 53,7% of ACTs underperformed SOL
+over 7 days (gross, costs and slippage not counted). Never use the mean
+as a headline. Demo replay must show the real outcome of every ACT
+shown, including losers. Never pick good examples.
 
 ## Liquidity gate label
 
