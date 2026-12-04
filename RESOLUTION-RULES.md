@@ -2,12 +2,18 @@
 
 Status pra-registrasi: kohort 5-7 Desember 2026 pra-registrasi penuh
 (hash aturan tercatat on-chain sebelum prediksi kohort tersebut). Kohort
-4 Desember 2026 dicatat 13 menit sebelum hash aturan, dengan aturan yang
-sama isinya kecuali koreksi redaksi (frasa "penutupan harian" diganti
-konvensi terverifikasi 00:00 UTC). Ambang 0,55 sudah tertulis di laporan
-tahap 2 sebelum kohort pertama, dan hasil kohort pertama adalah 0 ACT.
-Model: **v1** (beku; lihat `model-v1-freeze.json`). Model baru berarti versi
-baru; kohort lama tidak diubah.
+4 Desember 2026 dicatat 13 menit sebelum hash aturan pertama, dengan
+aturan yang sama isinya kecuali (i) koreksi redaksi konvensi titik harga
+(frasa "penutupan harian" diganti konvensi terverifikasi 00:00 UTC) dan
+(ii) klausa yang ditambahkan pada versi sesudahnya: jarak sekitar 1,5 jam
+antara titik masuk 00:00 UTC dan waktu pencatatan kohort; harga 00:00 UTC
+adalah titik pengukuran yang tidak bisa diperdagangkan setelah keputusan
+dibuat; semua hasil adalah ukuran bruto. Teks asli sebelum hash pertama
+tidak punya timestamp independen (daftar lengkap perubahan ada di bagian
+Changelog). Ambang 0,55 sudah tertulis di laporan tahap 2 sebelum kohort
+pertama, dan hasil kohort pertama adalah 0 ACT. Model: **v1** (beku;
+lihat `model-v1-freeze.json`). Model baru berarti versi baru; kohort lama
+tidak diubah.
 
 ## Definisi hasil
 
