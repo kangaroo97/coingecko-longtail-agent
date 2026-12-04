@@ -121,3 +121,38 @@ Kohort 2026-12-04 pada dasarnya **satu pengamatan pasar** (pasar turun
   10-90 dari 200 refit bootstrap blok mingguan; bukan interval hasil),
   keputusan beserta alasan, versi model, dan hash bukti (SHA-256 atas
   snapshot data masukan token).
+
+## Changelog
+
+Bagian ini mendaftar semua perubahan pada file ini sejak teks aslinya.
+Pernyataan status pra-registrasi di kepala file ("sama isinya kecuali
+koreksi redaksi") tidak lengkap tanpa daftar ini: versi sesudah hash
+pertama juga **menambah klausa baru**, bukan hanya mengoreksi redaksi.
+
+- **Teks asli (sebelum hash on-chain pertama): tidak punya timestamp
+  independen.** Teks asli ditulis 2026-12-04 dan hash SHA-256 pertamanya
+  baru tercatat on-chain pukul 05:07:36 UTC (memo pra-registrasi,
+  slot 529273643), 13 menit **sesudah** memo prediksi kohort 2026-12-04
+  (04:54:36 UTC, slot 529270397), dan file ini diedit di antara kedua
+  waktu itu. Jadi urutan "aturan lebih dulu daripada kohort pertama"
+  tidak terbukti on-chain untuk kohort 4 Desember; yang terbukti adalah
+  hash pada 05:07:36 UTC dan sesudahnya.
+- **Perubahan 1 (perbaikan 2, sebelum hash pertama):** koreksi redaksi
+  konvensi titik harga, dari frasa "penutupan harian" menjadi konvensi
+  terverifikasi 00:00 UTC (bagian "Sumber harga resolusi"), dan tabel
+  jadwal resolusi per kohort (bagian "Waktu resolusi"). Hash sesudah
+  perubahan ini:
+  `afaab7f82b823b2211722888b9ca2d818c7f76900dcb6497e3c186f4679e0c83`.
+- **Perubahan 2 (perbaikan 1 dan 3, tahap 5):** (i) paragraf status
+  pra-registrasi di kepala file diganti redaksi jujur di atas; (ii)
+  bagian baru "Jarak titik masuk, eksekusi, dan sifat hasil"
+  ditambahkan, berisi tiga klausa baru: jarak sekitar 1,5 jam antara
+  titik masuk 00:00 UTC dan waktu pencatatan kohort (~08:28 WIB =
+  01:28 UTC); harga 00:00 UTC adalah titik pengukuran yang tidak bisa
+  diperdagangkan setelah keputusan dibuat; semua hasil adalah ukuran
+  bruto (biaya dan slippage tidak dihitung). Isi aturan lain tidak
+  berubah. Hash sesudah perubahan ini:
+  `6d79b52a6b1578ab595d83b4ae3e724a54222c72c9f12fc2737f7bd79bcb5f1e`.
+- **Perubahan 3 (tahap 8):** bagian Changelog ini ditambahkan. Tidak
+  ada isi aturan yang berubah. Hash versi ini tercatat pada memo
+  pra-registrasi tahap 8 dan di `PREREGISTRATION.md`.
