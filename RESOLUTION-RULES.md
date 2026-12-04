@@ -1,6 +1,11 @@
 # CoinGecko Long Tail — Aturan Resolusi Prediksi (Pra-registrasi)
 
-Ditulis di muka pada 4 Desember 2026, sebelum kohort pertama dicatat.
+Status pra-registrasi: kohort 5-7 Desember 2026 pra-registrasi penuh
+(hash aturan tercatat on-chain sebelum prediksi kohort tersebut). Kohort
+4 Desember 2026 dicatat 13 menit sebelum hash aturan, dengan aturan yang
+sama isinya kecuali koreksi redaksi (frasa "penutupan harian" diganti
+konvensi terverifikasi 00:00 UTC). Ambang 0,55 sudah tertulis di laporan
+tahap 2 sebelum kohort pertama, dan hasil kohort pertama adalah 0 ACT.
 Model: **v1** (beku; lihat `model-v1-freeze.json`). Model baru berarti versi
 baru; kohort lama tidak diubah.
 
@@ -62,6 +67,19 @@ pelatihan, fitur kohort, dan resolusi.
 
 - Setelah resolusi, hasil yang sudah selesai dan yang masih menunggu
   ditampilkan **terpisah**.
+
+## Jarak titik masuk, eksekusi, dan sifat hasil
+
+- Titik masuk kohort adalah harga pada `t 00:00:00 UTC`, sedangkan kohort
+  dicatat sekitar 08:28 WIB (01:28 UTC) pada hari yang sama. Ada jarak
+  sekitar 1,5 jam antara titik masuk dan waktu pencatatan keputusan.
+- Harga pada 00:00 UTC adalah titik pengukuran, bukan harga eksekusi:
+  harga itu tidak bisa diperdagangkan setelah keputusan dibuat. Hasil
+  resolusi mengukur return dari titik pengukuran ke titik pengukuran,
+  bukan return yang bisa direalisasikan dengan berdagang pada harga
+  tersebut.
+- Semua hasil adalah ukuran bruto: biaya transaksi, slippage, dan biaya
+  lain tidak dihitung.
 
 ## Keputusan dan label
 
