@@ -49,3 +49,103 @@ and is not calibration evidence.
 
 Data: CoinGecko API. Solana devnet only. No private keys or secrets in
 this repo.
+
+## Verify the cohort file yourself (no trust needed)
+
+`verify_predictions.py` (standard library only) recomputes the cohort
+root hash and every per-token evidence hash from the predictions file
+alone:
+
+```
+python3 verify_predictions.py predictions-2026-12-04.json \
+  6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608
+```
+
+Expected: root match PASS, 190 evidence hashes checked, 0 failed,
+exit code 0. The canonical JSON rules (key order, separators, number
+rounding, trailing-newline rule, evidence-hash definition) are written
+out in `CANONICAL-JSON.md`. Compare the root hash against
+`cohort-2026-12-04-receipt.json` and the devnet memo transaction
+linked there.
+
+## Code in this repo
+
+- `model.py` — the stage-2 minimal model + honest evaluation
+  (logistic regression, walk-forward time split, Brier skill vs base
+  rate, weekly block bootstrap). Model logic identical to the frozen
+  script whose SHA-256 is in `model-v1-freeze.json`; this copy only
+  swaps the API client (key from `COINGECKO_API_KEY`) and the cache
+  path (`CG_CACHE_DIR`).
+- `fetch_universe.py` — builds the 446-token universe (global rank
+  389-2311) and applies both filters (category, field-based
+  multichain rule), writing `universe-filters.json` (190 native).
+- `fetch_history.py` — fetches 365-day `market_chart/range` panels for
+  the 190 native tokens + SOL into `./cache-slice2/` and writes
+  `history-probes.json` (granularity probes, base rates).
+- `cohort_loop.py` — scores one decision date with frozen v1, writes
+  the canonical `predictions-YYYY-MM-DD.json` + root hash, and with
+  `--record` sends one Solana devnet memo transaction carrying the
+  root hash (keypair path from `SOLANA_DEVNET_KEYPAIR`, RPC from
+  `SOLANA_DEVNET_RPC`). Devnet only.
+- `act_outcomes.py` — recomputes the real outcomes of all 123
+  historical daily-cadence ACTs (`act-history-123.json` / `.csv`).
+  See `HISTORICAL-ACT-OUTCOMES.md`: hit rate 46.3% (57 of 123),
+  median relative return -1.5% — **satu episode pasar, n efektif
+  sangat kecil** (99 of 123 on 2026-11-15..17). No cherry-picking.
+- `verify_predictions.py` — public verifier (see above).
+- `METHODOLOGY-NOTES.md` — locked wording for the UI and write-up,
+  including the diagnostic conclusion: token-selection ability is
+  **tidak terbukti, dan data tidak cukup untuk membedakan dari efek
+  kecil** (Brier skill -0.006, CI95 crossing zero; Spearman +0.136,
+  CI95 [-0.013, +0.287], 25 dates). The pre-registered diagnostic was
+  run once and is not re-run; its procedure and results are in
+  `RESOLUTION-RULES.md` and `stage3-results.json`.
+- Data/results committed for audit: `universe-filters.json`,
+  `backtest-results.json`, `calibration-table.csv`,
+  `predictions-test.csv`, `stage3-results.json`. The raw panel cache
+  (`cache-slice2/`, ~16 MB) is not committed; rebuild it with
+  `fetch_history.py`.
+
+## How to run
+
+Requirements: Python 3.10+, `pip install -r requirements.txt`
+(numpy; solders only for `--record`).
+
+Environment variables (never commit real values):
+
+```
+export COINGECKO_API_KEY="<your CoinGecko Pro API key>"
+export SOLANA_DEVNET_KEYPAIR="/path/to/devnet-keypair.json"   # only for --record
+export SOLANA_DEVNET_RPC="https://api.devnet.solana.com"      # optional
+export CG_CACHE_DIR="./cache-slice2"                          # optional
+```
+
+Pipeline (each step reads the previous step's outputs):
+
+```
+python3 fetch_universe.py     # -> universe-filters.json, cache-slice2/
+python3 fetch_history.py      # -> cache-slice2/ panels, history-probes.json
+python3 model.py              # -> backtest-results.json, calibration-table.csv, predictions-test.csv
+python3 act_outcomes.py       # -> act-history-123.json / .csv (asserts vs stage3-results.json)
+python3 cohort_loop.py 2026-12-04            # -> predictions-2026-12-04.json (score only)
+python3 cohort_loop.py 2026-12-05 --record   # also sends the devnet memo tx
+python3 verify_predictions.py predictions-2026-12-04.json <root_hash_from_receipt>
+```
+
+Notes:
+
+- `model.py` and `act_outcomes.py` run fully from the cached panels;
+  without `COINGECKO_API_KEY` they skip credit logging and still run.
+  Re-running `model.py` on the same cache reproduces the frozen
+  coefficients in `model-v1-freeze.json` and the numbers in
+  `backtest-results.json` (headline Brier skill +0.0016, CI95
+  [-0.0157, +0.0185] — not proven).
+- `cohort_loop.py` verifies the frozen coefficients against a refit
+  on the cached panels before scoring and aborts on mismatch. For a
+  new cohort date, refresh the panels first (the decision-date 00:00
+  UTC point must exist in the cache).
+- The liquidity gate applied to cohorts is the 7-day volume proxy,
+  labeled **likuiditas (proksi volume 7 hari)**. The $100k reserve
+  gate is not applied in v1 (live information only).
+- Every probability shown anywhere carries the label:
+  **skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)**.

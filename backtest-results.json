@@ -1,0 +1,285 @@
+{
+  "run_started_utc": "2026-12-04T04:42:54.801421+00:00",
+  "run_finished_utc": "2026-12-04T04:43:19.310296+00:00",
+  "data_source": "cache-slice2 market_chart/range daily panels, fetched 2026-12-04; window 2025-12-04..2026-12-04 (365d locked)",
+  "key_before": {
+    "fetched_at_utc": "2026-12-04T04:42:55.522322+00:00",
+    "current_total_monthly_calls": 828,
+    "current_remaining_monthly_calls": 499172
+  },
+  "key_after": {
+    "fetched_at_utc": "2026-12-04T04:43:19.310262+00:00",
+    "current_total_monthly_calls": 829,
+    "current_remaining_monthly_calls": 499171
+  },
+  "credits_delta": 1,
+  "outcome": "7d token return > 7d SOL return (gross, costs/slippage not counted)",
+  "ambiguous_default_rule": "EXCLUDED from native universe when home chain is not provable from fields (field_class=ambiguous)",
+  "ambiguous_tokens_affected": [
+    "jupusd"
+  ],
+  "native_universe": 190,
+  "windows_total": 6827,
+  "windows_dropped": {
+    "no_features": 499,
+    "no_outcome": 8
+  },
+  "split": {
+    "train_starts_to": "2026-08-31",
+    "test_starts_from": "2026-09-14",
+    "gap": "last train outcome ends 2026-09-07; test starts 2026-09-14 (7d gap)",
+    "train_windows": 4811,
+    "test_windows": 1702
+  },
+  "features": [
+    "ret7_past",
+    "ret30_past",
+    "rel7_past",
+    "vol_ratio",
+    "volatility30",
+    "log_mcap"
+  ],
+  "model": "logistic regression, Newton-Raphson, L2=1.0, standardized on train",
+  "coefficients_standardized": {
+    "intercept": -0.2624,
+    "ret7_past": -1.0371,
+    "ret30_past": -0.0422,
+    "rel7_past": 0.947,
+    "vol_ratio": 0.0074,
+    "volatility30": 0.0456,
+    "log_mcap": -0.1201
+  },
+  "liquidity_proxy": {
+    "rule": "trailing-7d mean daily volume >= $50,000",
+    "pass_share_all_windows": {
+      "ge_25000": 0.7431,
+      "ge_50000": 0.6893,
+      "ge_100000": 0.6326,
+      "ge_250000": 0.5354
+    }
+  },
+  "train_liquidity_pass_in_sample": {
+    "n_windows": 3368,
+    "observed_base_rate": 0.4183,
+    "brier_model_in_sample": 0.2398,
+    "brier_baseline_in_sample": 0.2433,
+    "brier_skill_in_sample": 0.0144
+  },
+  "test_liquidity_pass_HEADLINE": {
+    "n_windows": 1119,
+    "n_start_dates": 75,
+    "n_weeks": 11,
+    "observed_base_rate": 0.4647,
+    "brier_model": 0.2484,
+    "brier_baseline_test_baserate": 0.2488,
+    "brier_skill_vs_test_baserate": 0.0016,
+    "brier_skill_ci95_weekly_bootstrap": [
+      -0.0157,
+      0.0185
+    ],
+    "brier_baseline_global_0.444": 0.2492,
+    "brier_skill_vs_global_0.444": 0.0033,
+    "sharpness": {
+      "mean": 0.4476,
+      "std": 0.0493,
+      "p10": 0.3775,
+      "p25": 0.4169,
+      "median": 0.4535,
+      "p75": 0.4819,
+      "p90": 0.5065,
+      "share_in_0.4_0.6": 0.8248,
+      "share_ge_0.55_act": 0.0054
+    },
+    "calibration": [
+      {
+        "bucket": "[0.0,0.2)",
+        "n": 0
+      },
+      {
+        "bucket": "[0.2,0.4)",
+        "n": 195,
+        "mean_pred": 0.3681,
+        "observed": 0.4205,
+        "observed_ci95": [
+          0.3698,
+          0.5632
+        ],
+        "boot_reps_used": 994
+      },
+      {
+        "bucket": "[0.4,0.6)",
+        "n": 923,
+        "mean_pred": 0.4642,
+        "observed": 0.4735,
+        "observed_ci95": [
+          0.4156,
+          0.5281
+        ],
+        "boot_reps_used": 1000
+      },
+      {
+        "bucket": "[0.6,0.8)",
+        "n": 1,
+        "mean_pred": 0.6042,
+        "observed": 1.0
+      },
+      {
+        "bucket": "[0.8,1.0]",
+        "n": 0
+      }
+    ],
+    "secondary_gt5pct_rate": 0.1975
+  },
+  "test_full_190_contrast": {
+    "n_windows": 1702,
+    "n_start_dates": 75,
+    "n_weeks": 11,
+    "observed_base_rate": 0.4871,
+    "brier_model": 0.2493,
+    "brier_baseline_test_baserate": 0.2498,
+    "brier_skill_vs_test_baserate": 0.002,
+    "brier_skill_ci95_weekly_bootstrap": [
+      -0.0117,
+      0.0165
+    ],
+    "brier_baseline_global_0.444": 0.2517,
+    "brier_skill_vs_global_0.444": 0.0093,
+    "sharpness": {
+      "mean": 0.4553,
+      "std": 0.0505,
+      "p10": 0.3844,
+      "p25": 0.4238,
+      "median": 0.4621,
+      "p75": 0.4898,
+      "p90": 0.516,
+      "share_in_0.4_0.6": 0.8478,
+      "share_ge_0.55_act": 0.0123
+    },
+    "calibration": [
+      {
+        "bucket": "[0.0,0.2)",
+        "n": 0
+      },
+      {
+        "bucket": "[0.2,0.4)",
+        "n": 256,
+        "mean_pred": 0.3699,
+        "observed": 0.4219,
+        "observed_ci95": [
+          0.3952,
+          0.5488
+        ],
+        "boot_reps_used": 1000
+      },
+      {
+        "bucket": "[0.4,0.6)",
+        "n": 1443,
+        "mean_pred": 0.4701,
+        "observed": 0.4983,
+        "observed_ci95": [
+          0.4541,
+          0.5414
+        ],
+        "boot_reps_used": 1000
+      },
+      {
+        "bucket": "[0.6,0.8)",
+        "n": 3,
+        "mean_pred": 0.6317,
+        "observed": 0.6667,
+        "observed_ci95": [
+          0.39,
+          1.0
+        ],
+        "boot_reps_used": 195
+      },
+      {
+        "bucket": "[0.8,1.0]",
+        "n": 0
+      }
+    ],
+    "secondary_gt5pct_rate": 0.2027
+  },
+  "test_liquidity_pass_last_8_weeks": {
+    "n_windows": 774,
+    "n_start_dates": 50,
+    "n_weeks": 8,
+    "observed_base_rate": 0.4625,
+    "brier_model": 0.2481,
+    "brier_baseline_test_baserate": 0.2486,
+    "brier_skill_vs_test_baserate": 0.0019,
+    "brier_skill_ci95_weekly_bootstrap": [
+      -0.0134,
+      0.0173
+    ],
+    "brier_baseline_global_0.444": 0.2489,
+    "brier_skill_vs_global_0.444": 0.0033,
+    "sharpness": {
+      "mean": 0.4696,
+      "std": 0.0338,
+      "p10": 0.4274,
+      "p25": 0.4449,
+      "median": 0.4681,
+      "p75": 0.4924,
+      "p90": 0.5144,
+      "share_in_0.4_0.6": 0.9845,
+      "share_ge_0.55_act": 0.0078
+    },
+    "calibration": [
+      {
+        "bucket": "[0.0,0.2)",
+        "n": 0
+      },
+      {
+        "bucket": "[0.2,0.4)",
+        "n": 11,
+        "mean_pred": 0.3931,
+        "observed": 0.5455,
+        "observed_ci95": [
+          0.5,
+          0.6154
+        ],
+        "boot_reps_used": 659
+      },
+      {
+        "bucket": "[0.4,0.6)",
+        "n": 762,
+        "mean_pred": 0.4705,
+        "observed": 0.4606,
+        "observed_ci95": [
+          0.3965,
+          0.5239
+        ],
+        "boot_reps_used": 1000
+      },
+      {
+        "bucket": "[0.6,0.8)",
+        "n": 1,
+        "mean_pred": 0.6042,
+        "observed": 1.0
+      },
+      {
+        "bucket": "[0.8,1.0]",
+        "n": 0
+      }
+    ],
+    "secondary_gt5pct_rate": 0.1499
+  },
+  "funnel_snapshot_day": {
+    "date": "2026-12-04",
+    "universe_446": 446,
+    "native_190": 190,
+    "liquidity_proxy_pass": 105,
+    "age_pass": 186,
+    "scored": 105,
+    "act_p_ge_0.55": 0
+  },
+  "funnel_test_period_daily_average": {
+    "n_dates": 75,
+    "liquidity_proxy_pass": 109.5,
+    "age_pass": 166.7,
+    "scored": 109.5,
+    "act_p_ge_0.55": 1.6
+  },
+  "act_rule": "ACT if predicted p >= 0.55 (illustrative; live agent also has reserve/age rules)"
+}

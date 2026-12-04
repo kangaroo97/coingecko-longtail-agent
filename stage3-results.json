@@ -1,0 +1,95 @@
+{
+  "run_finished_utc": "2026-12-04T04:53:59.903160+00:00",
+  "key_before": {
+    "fetched_at_utc": "2026-12-04T04:53:32.566261+00:00",
+    "current_total_monthly_calls": 830,
+    "current_remaining_monthly_calls": 499170
+  },
+  "key_after": {
+    "fetched_at_utc": "2026-12-04T04:53:59.903125+00:00",
+    "current_total_monthly_calls": 831,
+    "current_remaining_monthly_calls": 499169
+  },
+  "credits_delta": 1,
+  "diagnostic_task1": {
+    "procedure": "pre-registered (Mr. Rush 2026-12-04): demeaned outcome = rel_ret - per-date cross-token median(rel_ret); binary demeaned outcome = demeaned > 0; skill = Brier skill of stage-2 pred_p vs binary demeaned outcome against the demeaned base rate; rank correlation = per-date Spearman(pred_p, rel_ret) averaged across dates with >=5 tokens; weekly block bootstrap (ISO week of start date), 1000 reps, seed 20261204; same test set/time split as stage 2 headline (predictions-test.csv). One run, no variations.",
+    "n_windows": 1119,
+    "n_start_dates": 75,
+    "demeaned_base_rate": 0.4799,
+    "brier_model_vs_demeaned": 0.2511,
+    "brier_baseline_demeaned_baserate": 0.2496,
+    "brier_skill_demeaned": -0.006,
+    "brier_skill_demeaned_ci95": [
+      -0.0211,
+      0.0076
+    ],
+    "spearman_mean_per_date": 0.1364,
+    "spearman_median_per_date": 0.0476,
+    "spearman_n_dates": 25,
+    "spearman_mean_ci95": [
+      -0.0132,
+      0.2874
+    ],
+    "boot_reps_skill": 1000,
+    "boot_reps_rho": 1000
+  },
+  "reconciliation_task2": {
+    "window_based": {
+      "population": "non-overlapping per-token 7d windows, liquidity-pass (predictions-test.csv)",
+      "n_windows": 1119,
+      "n_act_p_ge_0.55": 6,
+      "act_share": 0.0054
+    },
+    "daily_cadence": {
+      "population": "every token scored on each of the 75 test start dates (liquidity proxy + age pass), overlapping daily evaluations (model.py funnel_daily_avg logic)",
+      "n_dates": 75,
+      "total_scored_token_dates": 8209,
+      "total_act_token_dates": 123,
+      "act_share_of_scored_token_dates": 0.015,
+      "mean_scored_per_date": 109.5,
+      "mean_act_per_date": 1.64,
+      "n_dates_with_any_act": 18,
+      "top_act_dates": [
+        {
+          "date": "2026-11-15",
+          "scored": 105,
+          "act": 61
+        },
+        {
+          "date": "2026-11-17",
+          "scored": 107,
+          "act": 25
+        },
+        {
+          "date": "2026-11-16",
+          "scored": 106,
+          "act": 13
+        },
+        {
+          "date": "2026-11-12",
+          "scored": 109,
+          "act": 5
+        },
+        {
+          "date": "2026-11-14",
+          "scored": 105,
+          "act": 4
+        }
+      ]
+    },
+    "explanation": "Different denominators and cadences. The 0.54% is over 1,119 non-overlapping per-token windows (each token evaluated once per 7 days on its own calendar grid). The ~1.6/day is over daily-cadence evaluations: on each of 75 dates the whole cross-section (~110 tokens) is scored, so the same token is evaluated on many consecutive dates and ACTs cluster on regime dates when the model's SOL-driven score rises for many tokens at once. Both numbers are correct for their population; neither is a per-day independent decision count."
+  },
+  "coef_match_stage2": true,
+  "cohort_counts": {
+    "native": 190,
+    "scored": 105,
+    "act": 0,
+    "abstain": 105,
+    "refused_liquidity": 69,
+    "refused_age": 0,
+    "refused_no_features": 16
+  },
+  "predictions_file": "predictions-2026-12-04.json",
+  "predictions_root_hash_sha256": "6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608",
+  "freeze_file": "model-v1-freeze.json"
+}

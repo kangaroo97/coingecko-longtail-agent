@@ -1,0 +1,1277 @@
+{
+  "summary": {
+    "label": "satu episode pasar, n efektif sangat kecil",
+    "population": "daily-cadence ACTs (score_p >= 0.55) over the 75 test start dates, liquidity-proxy + age pass, frozen model v1",
+    "n_act_total": 123,
+    "n_act_resolved": 123,
+    "n_act_outcome_missing": 0,
+    "hit_rate_rel_positive": 0.4634,
+    "n_hits": 57,
+    "mean_rel_ret": 0.051577,
+    "median_rel_ret": -0.015052,
+    "mean_ret7_fwd": 0.037694,
+    "mean_sol_ret7_fwd": -0.013884,
+    "share_rel_negative": 0.5366,
+    "episode_2026_11_15_to_17": {
+      "n_act": 99,
+      "hit_rate_rel_positive": 0.4646,
+      "mean_rel_ret": 0.062689,
+      "median_rel_ret": -0.015052
+    },
+    "per_date_act_counts": {
+      "2026-09-14": 1,
+      "2026-10-14": 1,
+      "2026-11-03": 1,
+      "2026-11-09": 1,
+      "2026-11-11": 1,
+      "2026-11-12": 5,
+      "2026-11-13": 1,
+      "2026-11-14": 4,
+      "2026-11-15": 61,
+      "2026-11-16": 13,
+      "2026-11-17": 25,
+      "2026-11-18": 1,
+      "2026-11-19": 2,
+      "2026-11-20": 1,
+      "2026-11-21": 2,
+      "2026-11-25": 1,
+      "2026-11-26": 1,
+      "2026-11-27": 1
+    },
+    "outcome_definition": "ret7_fwd = price[t+7]/price[t]-1 at 00:00 UTC points; hit = ret7_fwd > sol_ret7_fwd; gross, costs and slippage not counted",
+    "skill_label": "skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)",
+    "note": "ACT = kandidat untuk ditinjau, tanpa bukti keunggulan. Replay demo wajib menampilkan hasil nyata setiap ACT, termasuk yang rugi; jangan memilih contoh yang bagus."
+  },
+  "acts": [
+    {
+      "token_id": "tsuki",
+      "decision_date": "2026-09-14",
+      "outcome_date": "2026-09-21",
+      "score_p": 0.5571,
+      "ret7_fwd": 0.437786,
+      "sol_ret7_fwd": 0.119084,
+      "rel_ret": 0.318702,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-10-14",
+      "outcome_date": "2026-10-21",
+      "score_p": 0.5711,
+      "ret7_fwd": 0.151806,
+      "sol_ret7_fwd": -0.0034,
+      "rel_ret": 0.155206,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-03",
+      "outcome_date": "2026-11-10",
+      "score_p": 0.5558,
+      "ret7_fwd": 0.350277,
+      "sol_ret7_fwd": -0.057055,
+      "rel_ret": 0.407333,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-09",
+      "outcome_date": "2026-11-16",
+      "score_p": 0.5694,
+      "ret7_fwd": 0.051827,
+      "sol_ret7_fwd": -0.158585,
+      "rel_ret": 0.210412,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-11",
+      "outcome_date": "2026-11-18",
+      "score_p": 0.5641,
+      "ret7_fwd": -0.149768,
+      "sol_ret7_fwd": -0.097845,
+      "rel_ret": -0.051923,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "altseason",
+      "decision_date": "2026-11-12",
+      "outcome_date": "2026-11-19",
+      "score_p": 0.5509,
+      "ret7_fwd": -0.171745,
+      "sol_ret7_fwd": -0.116354,
+      "rel_ret": -0.055391,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "barking-puppy",
+      "decision_date": "2026-11-12",
+      "outcome_date": "2026-11-19",
+      "score_p": 0.5561,
+      "ret7_fwd": 0.341919,
+      "sol_ret7_fwd": -0.116354,
+      "rel_ret": 0.458273,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-12",
+      "outcome_date": "2026-11-19",
+      "score_p": 0.5886,
+      "ret7_fwd": 0.024388,
+      "sol_ret7_fwd": -0.116354,
+      "rel_ret": 0.140742,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "super-inu-2",
+      "decision_date": "2026-11-12",
+      "outcome_date": "2026-11-19",
+      "score_p": 0.5573,
+      "ret7_fwd": -0.198424,
+      "sol_ret7_fwd": -0.116354,
+      "rel_ret": -0.08207,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "wingbits",
+      "decision_date": "2026-11-12",
+      "outcome_date": "2026-11-19",
+      "score_p": 0.5515,
+      "ret7_fwd": 0.165583,
+      "sol_ret7_fwd": -0.116354,
+      "rel_ret": 0.281937,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-13",
+      "outcome_date": "2026-11-20",
+      "score_p": 0.5641,
+      "ret7_fwd": -0.109129,
+      "sol_ret7_fwd": -0.104982,
+      "rel_ret": -0.004147,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-14",
+      "outcome_date": "2026-11-21",
+      "score_p": 0.5593,
+      "ret7_fwd": -0.04774,
+      "sol_ret7_fwd": -0.121388,
+      "rel_ret": 0.073648,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "codec-flow",
+      "decision_date": "2026-11-14",
+      "outcome_date": "2026-11-21",
+      "score_p": 0.5505,
+      "ret7_fwd": -0.060721,
+      "sol_ret7_fwd": -0.121388,
+      "rel_ret": 0.060667,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-14",
+      "outcome_date": "2026-11-21",
+      "score_p": 0.5776,
+      "ret7_fwd": -0.371026,
+      "sol_ret7_fwd": -0.121388,
+      "rel_ret": -0.249638,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "super-inu-2",
+      "decision_date": "2026-11-14",
+      "outcome_date": "2026-11-21",
+      "score_p": 0.5543,
+      "ret7_fwd": -0.263023,
+      "sol_ret7_fwd": -0.121388,
+      "rel_ret": -0.141635,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "8-bit-coin",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5639,
+      "ret7_fwd": -0.09372,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.093191,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "access-protocol",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5548,
+      "ret7_fwd": 0.020017,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.020546,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "act-i-the-ai-prophecy",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5645,
+      "ret7_fwd": 0.005469,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.005999,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "altseason",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5894,
+      "ret7_fwd": -0.061753,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.061224,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "anonymous-cat",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5562,
+      "ret7_fwd": 0.295336,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.295866,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "aura-on-sol",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5721,
+      "ret7_fwd": -0.038014,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.037485,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "ava-ai",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5574,
+      "ret7_fwd": -0.064121,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.063592,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.6042,
+      "ret7_fwd": 0.126263,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.126792,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "ben-pasternak",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5909,
+      "ret7_fwd": 0.051468,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.051998,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "bertram-the-pomeranian",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5565,
+      "ret7_fwd": 0.009318,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.009847,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "bobo-coin-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5761,
+      "ret7_fwd": -0.077907,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.077377,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "buttcoin-7",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.558,
+      "ret7_fwd": 0.127308,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.127838,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "cartoon-money",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5606,
+      "ret7_fwd": 0.160445,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.160975,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "chill-guy",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5592,
+      "ret7_fwd": -0.019666,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.019136,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "claudia-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.6075,
+      "ret7_fwd": 1.378659,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 1.379189,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "codec-flow",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.6005,
+      "ret7_fwd": 0.17283,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.17336,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "cupsey-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5885,
+      "ret7_fwd": -0.20813,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.207601,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "daddy-tate",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5845,
+      "ret7_fwd": 0.124544,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.125074,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "doodles",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5586,
+      "ret7_fwd": 0.018167,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.018697,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "dowge",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5827,
+      "ret7_fwd": -0.186266,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.185737,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "drift-protocol",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.559,
+      "ret7_fwd": -0.081386,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.080857,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "fight-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5652,
+      "ret7_fwd": 0.024332,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.024861,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "fwog",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5768,
+      "ret7_fwd": -0.016575,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.016046,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "georgeplaysclashroyale",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.576,
+      "ret7_fwd": 0.055365,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.055895,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "gme",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5909,
+      "ret7_fwd": 0.278568,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.279098,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "graphite-protocol",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.553,
+      "ret7_fwd": -0.194123,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.193594,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "griffain",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5503,
+      "ret7_fwd": -0.005536,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.005007,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "hivemapper",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5592,
+      "ret7_fwd": -0.092375,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.091845,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "huma-finance",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5653,
+      "ret7_fwd": 0.331253,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.331783,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "humidifi",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5566,
+      "ret7_fwd": 0.018017,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.018547,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "kled-ai",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5549,
+      "ret7_fwd": 0.057158,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.057688,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.6267,
+      "ret7_fwd": -0.128195,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.127666,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "manifesting",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5875,
+      "ret7_fwd": -0.067543,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.067014,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "mansory-token",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5566,
+      "ret7_fwd": -0.060969,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.060439,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "marsmi",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5522,
+      "ret7_fwd": -0.022387,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.021857,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "moonbirds",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5516,
+      "ret7_fwd": -0.021592,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.021063,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "mori-coin",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5816,
+      "ret7_fwd": 0.018016,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.018545,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "natix-network",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5838,
+      "ret7_fwd": 0.025878,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.026408,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "payai-network-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5737,
+      "ret7_fwd": 0.023948,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.024477,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "ponke",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5562,
+      "ret7_fwd": -0.029831,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.029301,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "pumpcade",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.551,
+      "ret7_fwd": -0.158411,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.157881,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "purple-pepe",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5786,
+      "ret7_fwd": 0.12615,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.126679,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "pwease",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5959,
+      "ret7_fwd": -0.170243,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.169713,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "riv-coin",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5528,
+      "ret7_fwd": -0.07034,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.069811,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "roaland-core",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5775,
+      "ret7_fwd": -0.138437,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.137907,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "roam-token",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5599,
+      "ret7_fwd": -0.017709,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.01718,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "rosa-inu",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5636,
+      "ret7_fwd": -0.121341,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.120811,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "sat-rush",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5764,
+      "ret7_fwd": -0.16137,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.16084,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "solayer",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5526,
+      "ret7_fwd": 0.000295,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.000824,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "solstice",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5582,
+      "ret7_fwd": -0.039197,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.038667,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "sonic-svm",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5605,
+      "ret7_fwd": -0.032544,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.032014,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "stonk-3",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5509,
+      "ret7_fwd": -0.113906,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.113376,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "super-inu-2",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.6021,
+      "ret7_fwd": 0.021641,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.02217,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "swarms",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5661,
+      "ret7_fwd": -0.060198,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.059669,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "the-last-play",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.59,
+      "ret7_fwd": 0.06933,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.06986,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "umbra",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5695,
+      "ret7_fwd": -0.440784,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.440254,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "unicorn-fart-dust",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.559,
+      "ret7_fwd": -0.195864,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.195335,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "vine",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5723,
+      "ret7_fwd": 1.071365,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 1.071895,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "wen-4",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5757,
+      "ret7_fwd": -0.204416,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.203886,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "wingbits",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5866,
+      "ret7_fwd": 0.093798,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": 0.094327,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "zeus-network",
+      "decision_date": "2026-11-15",
+      "outcome_date": "2026-11-22",
+      "score_p": 0.5696,
+      "ret7_fwd": -0.230064,
+      "sol_ret7_fwd": -0.00053,
+      "rel_ret": -0.229534,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.564,
+      "ret7_fwd": -0.032351,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.003432,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "ben-pasternak",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.575,
+      "ret7_fwd": -0.004176,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.024743,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "claudia-2",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5814,
+      "ret7_fwd": 1.399961,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 1.42888,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "codec-flow",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5633,
+      "ret7_fwd": 0.099433,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.128352,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "cupsey-2",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5535,
+      "ret7_fwd": -0.231746,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.202827,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "gme",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5574,
+      "ret7_fwd": 0.205634,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.234553,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5779,
+      "ret7_fwd": -0.187657,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.158738,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "manifesting",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5556,
+      "ret7_fwd": -0.252633,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.223714,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "pwease",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5715,
+      "ret7_fwd": -0.052849,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.02393,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "roaland-core",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5539,
+      "ret7_fwd": 0.050797,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.079715,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "super-inu-2",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5536,
+      "ret7_fwd": 0.471632,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.500551,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "the-last-play",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.554,
+      "ret7_fwd": -0.045197,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": -0.016278,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "wingbits",
+      "decision_date": "2026-11-16",
+      "outcome_date": "2026-11-23",
+      "score_p": 0.5571,
+      "ret7_fwd": 0.124922,
+      "sol_ret7_fwd": -0.028919,
+      "rel_ret": 0.153841,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "altseason",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.566,
+      "ret7_fwd": 0.068356,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.061706,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "barking-puppy",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5647,
+      "ret7_fwd": 0.93369,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.92704,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5725,
+      "ret7_fwd": 0.210374,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.203724,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "ben-pasternak",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5674,
+      "ret7_fwd": -0.008403,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.015052,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "bobo-coin-2",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5501,
+      "ret7_fwd": -0.130518,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.137168,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "buttcoin-7",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5504,
+      "ret7_fwd": 0.13061,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.123961,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "claudia-2",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5894,
+      "ret7_fwd": 1.320323,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 1.313674,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "codec-flow",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5729,
+      "ret7_fwd": 0.199239,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.192589,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "cupsey-2",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5754,
+      "ret7_fwd": -0.059327,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.065977,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "daddy-tate",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5546,
+      "ret7_fwd": 0.105541,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.098892,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "dowge",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5586,
+      "ret7_fwd": -0.123848,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.130497,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "fwog",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5515,
+      "ret7_fwd": -0.024035,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.030684,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "gme",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.566,
+      "ret7_fwd": 0.28811,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.281461,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "gold-11",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5512,
+      "ret7_fwd": -0.061014,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.067664,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.6032,
+      "ret7_fwd": -0.008237,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.014886,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "manifesting",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5614,
+      "ret7_fwd": -0.14873,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.155379,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "mori-coin",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5516,
+      "ret7_fwd": -0.081206,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.087855,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "natix-network",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5588,
+      "ret7_fwd": 0.301511,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.294862,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "pwease",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5803,
+      "ret7_fwd": -0.060962,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.067612,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "roaland-core",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5624,
+      "ret7_fwd": -0.066176,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.072826,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "super-inu-2",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5746,
+      "ret7_fwd": 0.688747,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.682098,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "the-last-play",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5631,
+      "ret7_fwd": 0.040397,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.033747,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "wen-4",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5526,
+      "ret7_fwd": -0.159579,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.166228,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "wingbits",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5598,
+      "ret7_fwd": 0.172293,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": 0.165644,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "zeus-network",
+      "decision_date": "2026-11-17",
+      "outcome_date": "2026-11-24",
+      "score_p": 0.5502,
+      "ret7_fwd": -0.188801,
+      "sol_ret7_fwd": 0.006649,
+      "rel_ret": -0.195451,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-18",
+      "outcome_date": "2026-11-25",
+      "score_p": 0.5527,
+      "ret7_fwd": -0.393103,
+      "sol_ret7_fwd": -0.073316,
+      "rel_ret": -0.319786,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "baton-3",
+      "decision_date": "2026-11-19",
+      "outcome_date": "2026-11-26",
+      "score_p": 0.5532,
+      "ret7_fwd": 0.320728,
+      "sol_ret7_fwd": -0.043188,
+      "rel_ret": 0.363916,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-19",
+      "outcome_date": "2026-11-26",
+      "score_p": 0.5564,
+      "ret7_fwd": -0.39985,
+      "sol_ret7_fwd": -0.043188,
+      "rel_ret": -0.356662,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-20",
+      "outcome_date": "2026-11-27",
+      "score_p": 0.5606,
+      "ret7_fwd": -0.283586,
+      "sol_ret7_fwd": -0.028707,
+      "rel_ret": -0.254879,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "ben-pasternak",
+      "decision_date": "2026-11-21",
+      "outcome_date": "2026-11-28",
+      "score_p": 0.553,
+      "ret7_fwd": -0.013051,
+      "sol_ret7_fwd": 0.041134,
+      "rel_ret": -0.054185,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-21",
+      "outcome_date": "2026-11-28",
+      "score_p": 0.5822,
+      "ret7_fwd": -0.134375,
+      "sol_ret7_fwd": 0.041134,
+      "rel_ret": -0.17551,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "knots",
+      "decision_date": "2026-11-25",
+      "outcome_date": "2026-12-02",
+      "score_p": 0.5593,
+      "ret7_fwd": 0.356479,
+      "sol_ret7_fwd": 0.040157,
+      "rel_ret": 0.316321,
+      "hit_rel_positive": true
+    },
+    {
+      "token_id": "hivemapper",
+      "decision_date": "2026-11-26",
+      "outcome_date": "2026-12-03",
+      "score_p": 0.5543,
+      "ret7_fwd": -0.421969,
+      "sol_ret7_fwd": 0.001081,
+      "rel_ret": -0.42305,
+      "hit_rel_positive": false
+    },
+    {
+      "token_id": "hivemapper",
+      "decision_date": "2026-11-27",
+      "outcome_date": "2026-12-04",
+      "score_p": 0.5544,
+      "ret7_fwd": -0.51113,
+      "sol_ret7_fwd": -0.030688,
+      "rel_ret": -0.480442,
+      "hit_rel_positive": false
+    }
+  ]
+}
