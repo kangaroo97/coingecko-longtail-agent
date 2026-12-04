@@ -1,0 +1,69 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "blockTime": 1796360076,
+    "meta": {
+      "computeUnitsConsumed": 57865,
+      "costUnits": 58939,
+      "err": null,
+      "fee": 5000,
+      "innerInstructions": [],
+      "loadedAddresses": {
+        "readonly": [],
+        "writable": []
+      },
+      "logMessages": [
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+        "Program log: Signed by mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+        "Program log: Memo (len 122): \"coingecko-longtail cohort 2026-12-04 model v1 root sha256:6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608\"",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 57865 of 200000 compute units",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+      ],
+      "postBalances": [
+        4999995000,
+        41509619334
+      ],
+      "postTokenBalances": [],
+      "preBalances": [
+        5000000000,
+        41509619334
+      ],
+      "preTokenBalances": [],
+      "rewards": [],
+      "status": {
+        "Ok": null
+      }
+    },
+    "slot": 529270397,
+    "transaction": {
+      "message": {
+        "accountKeys": [
+          "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+        ],
+        "header": {
+          "numReadonlySignedAccounts": 0,
+          "numReadonlyUnsignedAccounts": 1,
+          "numRequiredSignatures": 1
+        },
+        "instructions": [
+          {
+            "accounts": [
+              0
+            ],
+            "data": "5dWTVVKAGvKz82RStsWSWViFnB6UBx1KVjS4QuWNbbzj4LPRQrP1YmDL8QZWjahKVWK8UBAaqsycCuUzy9GaFkQg9GW4DS2NVMMJ6ZLCioW4UX5YnRUDLJGZpa9Uv8SM7D4E6oEzA37UkV8UZ1vvpd7Dn3PNDfLgZrbJu11",
+            "programIdIndex": 1,
+            "stackHeight": 1
+          }
+        ],
+        "recentBlockhash": "H9zi8sfjhBaBXZYBEw1ke72eiX4bnGEfypVkN6GhH4Fe"
+      },
+      "signatures": [
+        "5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd"
+      ]
+    },
+    "transactionIndex": 11,
+    "version": "legacy"
+  },
+  "id": 1
+}
