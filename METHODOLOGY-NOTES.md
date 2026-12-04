@@ -62,3 +62,8 @@ everywhere (prediction files, UI, methodology) is:
 The $100k reserve gate is NOT applied to v1 cohorts. Reserve may appear
 as live information only, unless Mr. Rush approves it as a v2 rule after
 the 2026-12-04..07 cohort series.
+
+## Universe frozen
+
+The token universe is frozen as of 4 December 2026 (190 native tokens
+after both filters); the agent does not monitor new tokens.

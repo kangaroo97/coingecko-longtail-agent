@@ -6,6 +6,9 @@ model and abstains when the evidence is insufficient. Predictions are
 recorded on Solana devnet before outcomes are known, so anyone can check
 them later against the pre-registered rules.
 
+The token universe is frozen as of 4 December 2026; the agent does not
+monitor new tokens.
+
 **skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)** — model
 skill is not proven. The Brier skill score against the base rate is +0.002
 with a 95% interval crossing zero, so abstention is the honest default and
@@ -245,3 +248,9 @@ Notes:
   gate is not applied in v1 (live information only).
 - Every probability shown anywhere carries the label:
   **skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)**.
+
+## Built during the hackathon
+
+Built during the hackathon. This project was built for the CoinGecko x Superteam hackathon (December 2026). The design was locked on 3 December 2026 and the first commit in this repository is dated 4 December 2026 (05:08 UTC). There is no pre-existing code behind it.
+
+In some file comments, 'Mr. Rush' refers to the project operator.
