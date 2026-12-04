@@ -5,9 +5,17 @@ tokens + both universe filters (Mr. Rush decisions 2026-12-04, points 2 and 5).
 PUBLIC REPO COPY. Filter logic identical to the original stage-1 script.
 Changes: (1) CoinGecko key from the COINGECKO_API_KEY environment
 variable; (2) the 446-token universe is fetched live from
-/api/v3/coins/markets (per_page=250, pages 2-5) and cached, instead of
-read from a previous local cache; (3) the 34-token sample test runs only
-if review-closure-data.json is present next to this script.
+/api/v3/coins/markets with category=solana-ecosystem (the slice-1
+method), paged until the rank band is crossed, instead of read from a
+previous local cache; (3) the 34-token sample test runs only if
+review-closure-data.json is present next to this script.
+
+Stage 7 live-test fix (2026-12-04): the first repo version of
+load_universe_ids() omitted the category filter and paged only 2-5,
+which yields 862 rank-band tokens (not the 446 Solana-ecosystem
+universe) and fails its own assert. Fixed to the slice-1 method below;
+the exact-count assert became a printed count because live ranks drift
+(446 was the 2026-12-04 snapshot).
 
 - Fetches GET /api/v3/coins/{id} for every token in the 446-token
   universe (global market-cap rank 389-2311).
@@ -126,17 +134,31 @@ def key_usage():
 
 
 def load_universe_ids():
+    """Slice-1 method: Solana-ecosystem category, market-cap order, paged
+    until the rank band is crossed; then keep global rank 389-2311."""
     rows = []
-    for page in range(2, 6):
+    for page in range(1, 13):
         status, body, ts = call(
             "/api/v3/coins/markets",
-            f"vs_currency=usd&order=market_cap_desc&per_page=250&page={page}",
-            label=f"markets-universe-p{page - 1}")
+            "vs_currency=usd&category=solana-ecosystem&order=market_cap_desc"
+            f"&per_page=250&page={page}&sparkline=false"
+            "&price_change_percentage=24h,7d,30d",
+            label=f"markets-universe-p{page}")
         assert status == 200 and isinstance(body, list), (page, status)
+        if not body:
+            break
         rows.extend(body)
+        ranks = [r.get("market_cap_rank") for r in body if r.get("market_cap_rank")]
+        if ranks and min(ranks) > RANK_HI:
+            break
+        if len(body) < 250:
+            break
     in_band = [r for r in rows if r.get("market_cap_rank")
                and RANK_LO <= r["market_cap_rank"] <= RANK_HI]
-    assert len(in_band) == 446, len(in_band)
+    # 446 was the 2026-12-04 snapshot; live ranks drift, so report, don't assert.
+    print(f"Universe in band {RANK_LO}-{RANK_HI}: {len(in_band)} tokens "
+          f"(446 on 2026-12-04; live count drifts with ranks)")
+    assert in_band, "empty universe"
     return in_band
 
 
@@ -229,7 +251,7 @@ def main():
             })
         records.append(rec)
         if len(records) % 50 == 0:
-            print(f"  {len(records)}/446 fetched")
+            print(f"  {len(records)}/{len(universe)} fetched")
 
     key_after = key_usage()
 
@@ -291,7 +313,7 @@ def main():
         "run_finished_utc": now_iso(),
         "endpoint": "GET /api/v3/coins/{id}",
         "query": DETAIL_QUERY,
-        "universe_source": "live /api/v3/coins/markets pages 2-5 (per_page=250), ranks 389-2311",
+        "universe_source": "live /api/v3/coins/markets category=solana-ecosystem, ranks 389-2311 (446 on 2026-12-04; live count drifts)",
         "key_before": key_before,
         "key_after": key_after,
         "credits_delta": (
