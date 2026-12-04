@@ -1,0 +1,69 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "blockTime": 1796369365,
+    "meta": {
+      "computeUnitsConsumed": 113551,
+      "costUnits": 114665,
+      "err": null,
+      "fee": 5000,
+      "innerInstructions": [],
+      "loadedAddresses": {
+        "readonly": [],
+        "writable": []
+      },
+      "logMessages": [
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+        "Program log: Signed by mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+        "Program log: Memo (len 281): \"coingecko-longtail preregistration update stage8 2026-12-04 | RESOLUTION-RULES.md sha256:6b7f40f8e5d1ca94c3db6dcc0a3aa60a5b7130f34b57d78249211584f349462d (changelog appended) | model-v1-freeze.json sha256:8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2 (unchanged)\"",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 113551 of 200000 compute units",
+        "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+      ],
+      "postBalances": [
+        4999975000,
+        41509619334
+      ],
+      "postTokenBalances": [],
+      "preBalances": [
+        4999980000,
+        41509619334
+      ],
+      "preTokenBalances": [],
+      "rewards": [],
+      "status": {
+        "Ok": null
+      }
+    },
+    "slot": 529309085,
+    "transaction": {
+      "message": {
+        "accountKeys": [
+          "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+          "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+        ],
+        "header": {
+          "numReadonlySignedAccounts": 0,
+          "numReadonlyUnsignedAccounts": 1,
+          "numRequiredSignatures": 1
+        },
+        "instructions": [
+          {
+            "accounts": [
+              0
+            ],
+            "data": "9AQkLceKpna76526tdPKQ4dJhEpTFUQ5xeNCrSmmM9oTsic5YLAPz4f25nuGCFdvuGxRshsaRAmRpTqPU6gT4niKmXF8SbAcnnVhSWfG9DLmnmMpFo7mngii9V8AQPxcSqTFRtu9xv7G7hbFNPzrgSHq7v1qqRuCVQyhF3LPwbLh18ffNnaeL9owqVSSibtNTKRJWurrbWeafFmYpfXmgBawnoH1ihzbdjkNKJK34mfhnEXK4dqHrtkL1KFtmAMuvmM4Tbm7E9pTThzBd9kwJSSGi8Y9oVCW7kyetNgdnPAk1KQDpi6PBaGNgxsLT94Fe96aFDPHe2eJ2h8r7TS8FPt8T3dGHMJtsEJBwSuKrZN4xNf9UPENoVTXnth4bTHa",
+            "programIdIndex": 1,
+            "stackHeight": 1
+          }
+        ],
+        "recentBlockhash": "B8V5teZVvtBdRBugqzbEs9uHHUCv96VHqQoNynNFJ6sW"
+      },
+      "signatures": [
+        "2AGU3PoF6t8VtFFau22BAXoYFMo1w3sYYa9sU3urXsHtihCBBAfw932BDWfgEWmyjam35FXjDitznoHFsbTRv1Lx"
+      ]
+    },
+    "transactionIndex": 5,
+    "version": "legacy"
+  },
+  "id": 1
+}
