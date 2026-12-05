@@ -92,7 +92,9 @@ linked there.
 `sample/sample_keyless.py` runs the full pipeline end to end (features ->
 logistic fit -> Brier-skill evaluation) on `sample/sample_features.csv`:
 computed per-window features and outcomes for 10 tokens. No API key, no
-network:
+network. It does not read `model-v1-fullprecision.json` or
+`model-v1-freeze.json`; it fits its own logistic regression on
+`sample/sample_features.csv`:
 
 ```
 python3 sample/sample_keyless.py
@@ -136,6 +138,14 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   `SOLANA_DEVNET_RPC`). Devnet only. Status (2026-12-05):
   cohort_loop.py: path score-only sedang diperbaiki; sampai lulus verifikasi koefisien beku, gunakan jalur sample_keyless.py untuk mereproduksi model.
   Test receipts: `receipts/CODEPATH-FIX-TEST-2026-12-05.json`.
+  `model-v1-fullprecision.json` is coefficient documentation only (the
+  full-precision values the local scoring path used, recovered by
+  refit; see `receipts/FULLPRECISION-RECORD-2026-12-05.json`); the repo
+  scorer `cohort_loop.py` still reads the rounded coefficients in
+  `model-v1-freeze.json` and does not read the full-precision file. The
+  repo path does not yet reproduce the local path's written scores
+  identically (5 of the 106 written scores differ by exactly 0.0001 on
+  2026-12-05; all 190 decisions are identical).
 - `act_outcomes.py` — recomputes the real outcomes of all 123
   historical daily-cadence ACTs (`act-history-123.json` / `.csv`).
   See `HISTORICAL-ACT-OUTCOMES.md`: hit rate 46.3% (57 of 123) against

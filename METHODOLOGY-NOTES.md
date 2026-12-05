@@ -68,6 +68,43 @@ the 2026-12-04..07 cohort series.
 The token universe is frozen as of 4 December 2026 (190 native tokens
 after both filters); the agent does not monitor new tokens.
 
+## Limitation: the frozen coefficients are rounded; scoring used full precision
+
+The pre-registration hash binds the coefficients as stored in
+`model-v1-freeze.json`, rounded to 4 decimals (intercept -0.2624,
+ret7_past -1.0371, ret30_past -0.0422, rel7_past 0.947, vol_ratio
+0.0074, volatility30 0.0456, log_mcap -0.1201; `coefficients_sha256`
+1a8b0901b86238f7f7534d53680918ab5d4fff20ead3be25dec7b9981863e274,
+recomputed and matched in
+`receipts/CODEPATH-FIX-TEST-2026-12-05.json`). The local path that
+recorded the 2026-12-04 and 2026-12-05 cohorts scored with the
+full-precision fit (intercept -0.2624057854, ret7_past -1.0370728264,
+ret30_past -0.0422438244, rel7_past 0.9469863602, vol_ratio
+0.0073685167, volatility30 0.0455986864, log_mcap -0.1200986669).
+Those full-precision values are recorded in
+`model-v1-fullprecision.json` (SHA-256
+6c4fece0ea2c49301aeaf8711ac89a683b44c105a89655c6988629347fb57851;
+see `receipts/FULLPRECISION-RECORD-2026-12-05.json`). That file is a
+documentation record of the coefficients used in scoring; it is not a
+new model version and does not change the scoring method. The
+full-precision file is not used by the repo path: `cohort_loop.py`
+reads the rounded coefficients from `model-v1-freeze.json`.
+
+The coefficient rounding happened when the coefficients were stored
+in the freeze file, and scoring used full precision; this was not a
+deliberate two-precision procedure. The frozen model and the scoring
+model are therefore not bit-identical. Measured effect
+(`receipts/CODEPATH-FIX-TEST-2026-12-05.json`): raw score
+differences at most 4.4e-05 (mean 5.3e-06); on 2026-12-05, 5 of 106
+written scores differ by exactly 0.0001 and decisions are identical
+190/190 (2026-12-04 control: decisions identical 190/190, written
+scores differ 7 of 190). For the denominators: 106 is the number of
+tokens scored on 2026-12-05, and 190 is the full universe processed
+on 2026-12-04. No decision changed: the nearest score to the 0.55
+threshold on 2026-12-05 is 0.5495/0.5506, far outside the 4.4e-05
+effect. We do not describe v1 as fully frozen or fully verifiable
+while this gap stands.
+
 ## Limitation: v1 coefficients are window-sensitive (added 2026-12-05)
 
 The frozen v1 coefficients are sensitive to the training window. A
@@ -79,31 +116,32 @@ windows) produces very different coefficients, measured 2026-12-05
 
 | Coefficient | Refit (shifted window) | Frozen v1 | Difference |
 | --- | --- | --- | --- |
-| intercept | -0,2636 | -0,2624 | -0,0012 |
-| ret7_past | -0,4126 | -1,0371 | +0,6245 |
-| ret30_past | -0,1400 | -0,0422 | -0,0978 |
-| rel7_past | +0,3177 | +0,9470 | -0,6293 |
-| vol_ratio | +0,0183 | +0,0074 | +0,0109 |
-| volatility30 | +0,0488 | +0,0456 | +0,0032 |
-| log_mcap | -0,0869 | -0,1201 | +0,0332 |
+| intercept | -0.2636 | -0.2624 | -0.0012 |
+| ret7_past | -0.4126 | -1.0371 | +0.6245 |
+| ret30_past | -0.1400 | -0.0422 | -0.0978 |
+| rel7_past | +0.3177 | +0.9470 | -0.6293 |
+| vol_ratio | +0.0183 | +0.0074 | +0.0109 |
+| volatility30 | +0.0488 | +0.0456 | +0.0032 |
+| log_mcap | -0.0869 | -0.1201 | +0.0332 |
 
-Standardization also shifts (mu max difference 0,00625; sd max
-difference 0,05276). The largest movement is the split between
-ret7_past and rel7_past, which are collinear by construction
-(rel7_past = ret7_past minus SOL's 7-day return): each moves by more
-than 0,6 in opposite directions, while their sum is comparatively
-stable (frozen -0,0901; shifted refit -0,0949). Individual coefficient
-values therefore must not be interpreted as stable effects, and no
-claim may rest on a single coefficient's size or sign. This
-instability is one more reason the skill label stays "tidak
-terbukti": the model is a weak, window-dependent scoring rule, used
-only with its frozen coefficients, verified by hash, never refitted
-on shifted data for scoring.
-
-Related reproduction limit: `model-v1-freeze.json` stores the
-coefficients rounded to 4 decimals. Scoring from the file therefore
-differs from the full-precision refit beta by a measured maximum raw
-score difference of 4,4e-05 (2026-12-05 test,
-`receipts/CODEPATH-FIX-TEST-2026-12-05.json`), which changes the 4th
-decimal of written scores for 5 of 106 scored tokens on 2026-12-05
-while leaving every decision unchanged (190/190).
+Standardization also shifts (mu max difference 0.00625; sd max
+difference 0.05276). ret7_past stays negative and rel7_past stays
+positive in both fits; what changes drastically is their magnitude.
+The largest movement is the split between ret7_past and rel7_past,
+which are collinear by construction (rel7_past = ret7_past minus
+SOL's 7-day return): each moves by more than 0.6, in opposite
+directions, while their sum is comparatively stable. As derived
+calculations from the coefficients above: the ret7_past + rel7_past
+sum is about -0.09 in both fits (frozen -0.0901; shifted refit
+-0.0949), while rel7_past alone is about 0.95 in the frozen fit.
+Algebraically, from the coefficients, and per the stage-3
+diagnostic, this pattern means the score is driven mainly by the
+SOL regime component rather than token-level momentum; that reading
+is an inference from the coefficient structure and the diagnostic,
+not a measured proof. Individual coefficient values therefore must
+not be interpreted as stable effects, and no claim may rest on a
+single coefficient's size. This instability is one more reason the
+skill label stays "tidak terbukti": the model is a weak,
+window-dependent scoring rule, used only with its frozen
+coefficients, verified by hash, never refitted on shifted data for
+scoring.
