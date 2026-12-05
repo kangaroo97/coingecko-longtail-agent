@@ -136,7 +136,13 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   `--record` sends one Solana devnet memo transaction carrying the
   root hash (keypair path from `SOLANA_DEVNET_KEYPAIR`, RPC from
   `SOLANA_DEVNET_RPC`). Devnet only. Status (2026-12-05):
-  cohort_loop.py: path score-only sedang diperbaiki; sampai lulus verifikasi koefisien beku, Jalur tanpa kunci (sample_keyless.py) hanya menunjukkan pipeline dengan sampel kecil. Ia tidak mereproduksi model v1 beku.
+  cohort_loop.py scores identical decisions 190/190 against the local
+  path that recorded the cohorts, but 5 of 190 written scores differ
+  by 0.0001 because the frozen file stores coefficients rounded to 4
+  decimals. The repo scorer is therefore not used to record cohorts,
+  and criterion 2c (identical scores) is not met. The keyless path
+  (sample_keyless.py) only demonstrates the pipeline on a small sample.
+  It does not reproduce the frozen v1 model.
   Test receipts: `receipts/CODEPATH-FIX-TEST-2026-12-05.json`.
   `model-v1-fullprecision.json` is coefficient documentation only (the
   full-precision values the local scoring path used, recovered by
@@ -257,7 +263,16 @@ Notes:
   the separate `--audit-refit` mode, which writes no predictions).
   For a new cohort date, refresh the panels first (the decision-date
   00:00 UTC point must exist in the cache). Status (2026-12-05):
-  cohort_loop.py: path score-only sedang diperbaiki; sampai lulus verifikasi koefisien beku, Jalur tanpa kunci (sample_keyless.py) hanya menunjukkan pipeline dengan sampel kecil. Ia tidak mereproduksi model v1 beku. The repo scorer still reads the rounded coefficients in `model-v1-freeze.json` and has not yet passed criterion 2c (identical written scores 190/190 against the local path; 185 of 190 identical, 5 differ by exactly 0.0001).
+  cohort_loop.py scores identical decisions 190/190 against the local
+  path that recorded the cohorts, but 5 of 190 written scores differ
+  by 0.0001 because the frozen file stores coefficients rounded to 4
+  decimals. The repo scorer is therefore not used to record cohorts,
+  and criterion 2c (identical scores) is not met. The keyless path
+  (sample_keyless.py) only demonstrates the pipeline on a small sample.
+  It does not reproduce the frozen v1 model. The repo scorer still
+  reads the rounded coefficients in `model-v1-freeze.json` and has not
+  yet passed criterion 2c (identical written scores 190/190 against
+  the local path; 185 of 190 identical, 5 differ by exactly 0.0001).
 - The liquidity gate applied to cohorts is the 7-day volume proxy,
   labeled **likuiditas (proksi volume 7 hari)**. The $100k reserve
   gate is not applied in v1 (live information only).

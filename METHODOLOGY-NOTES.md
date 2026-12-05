@@ -83,12 +83,17 @@ ret30_past -0.0422438244, rel7_past 0.9469863602, vol_ratio
 0.0073685167, volatility30 0.0455986864, log_mcap -0.1200986669).
 Those full-precision values are recorded in
 `model-v1-fullprecision.json` (SHA-256
-6c4fece0ea2c49301aeaf8711ac89a683b44c105a89655c6988629347fb57851;
+d156768f10381f78897a635e5b31df2df1e95f2e1efb421f2f7474ff9622b387;
 see `receipts/FULLPRECISION-RECORD-2026-12-05.json`). That file is a
 documentation record of the coefficients used in scoring; it is not a
-new model version and does not change the scoring method. The
-full-precision file is not used by the repo path: `cohort_loop.py`
-reads the rounded coefficients from `model-v1-freeze.json`.
+new model version and does not change the scoring method. The values
+in that file are reconstructed: they come from a deterministic refit
+on the original training cache (cache-slice2), not from values stored
+at scoring time, when the full-precision coefficients existed only in
+memory. After the original cache is deleted on 2026-12-31, these
+values can no longer be reproduced from raw data. The full-precision
+file is not used by the repo path: `cohort_loop.py` reads the rounded
+coefficients from `model-v1-freeze.json`.
 
 The coefficient rounding happened when the coefficients were stored
 in the freeze file, and scoring used full precision; this was not a
