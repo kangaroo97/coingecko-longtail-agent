@@ -103,7 +103,10 @@ tokens scored on 2026-12-05, and 190 is the full universe processed
 on 2026-12-04. No decision changed: the nearest score to the 0.55
 threshold on 2026-12-05 is 0.5495/0.5506, far outside the 4.4e-05
 effect. We do not describe v1 as fully frozen or fully verifiable
-while this gap stands.
+while this gap stands. Wording note: the word "berbalik" appears in
+the older receipts file `receipts/CODEPATH-FIX-TEST-2026-12-05.md`
+(line 41) in the sense "tidak ada keputusan yang berbalik" (no
+decision flipped); it does not refer to any coefficient sign change.
 
 ## Limitation: v1 coefficients are window-sensitive (added 2026-12-05)
 
