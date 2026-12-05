@@ -133,7 +133,9 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   the canonical `predictions-YYYY-MM-DD.json` + root hash, and with
   `--record` sends one Solana devnet memo transaction carrying the
   root hash (keypair path from `SOLANA_DEVNET_KEYPAIR`, RPC from
-  `SOLANA_DEVNET_RPC`). Devnet only.
+  `SOLANA_DEVNET_RPC`). Devnet only. Status (2026-12-05):
+  cohort_loop.py: path score-only sedang diperbaiki; sampai lulus verifikasi koefisien beku, gunakan jalur sample_keyless.py untuk mereproduksi model.
+  Test receipts: `receipts/CODEPATH-FIX-TEST-2026-12-05.json`.
 - `act_outcomes.py` — recomputes the real outcomes of all 123
   historical daily-cadence ACTs (`act-history-123.json` / `.csv`).
   See `HISTORICAL-ACT-OUTCOMES.md`: hit rate 46.3% (57 of 123) against
@@ -239,10 +241,13 @@ Notes:
   coefficients in `model-v1-freeze.json` and the numbers in
   `backtest-results.json` (headline Brier skill +0.0016, CI95
   [-0.0157, +0.0185] — not proven).
-- `cohort_loop.py` verifies the frozen coefficients against a refit
-  on the cached panels before scoring and aborts on mismatch. For a
-  new cohort date, refresh the panels first (the decision-date 00:00
-  UTC point must exist in the cache).
+- `cohort_loop.py` loads the frozen coefficients from
+  `model-v1-freeze.json` and verifies `coefficients_sha256` before
+  scoring; the scoring path performs no refit (refit exists only in
+  the separate `--audit-refit` mode, which writes no predictions).
+  For a new cohort date, refresh the panels first (the decision-date
+  00:00 UTC point must exist in the cache). Status (2026-12-05):
+  cohort_loop.py: path score-only sedang diperbaiki; sampai lulus verifikasi koefisien beku, gunakan jalur sample_keyless.py untuk mereproduksi model.
 - The liquidity gate applied to cohorts is the 7-day volume proxy,
   labeled **likuiditas (proksi volume 7 hari)**. The $100k reserve
   gate is not applied in v1 (live information only).

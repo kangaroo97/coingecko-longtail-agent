@@ -4,34 +4,57 @@ record root hash on Solana devnet).
 
 PUBLIC REPO COPY of the cohort scoring + recording logic used for the
 2026-12-04 cohort (stage 3). Generalized to any decision date. The
-model is FROZEN v1 (model-v1-freeze.json): coefficients and
-standardization are read from the freeze file and verified against a
-refit on the cached training panels before scoring; a mismatch aborts.
+model is FROZEN v1 (model-v1-freeze.json).
 
-Per token the record carries: score, interval (parameter uncertainty,
-10th-90th percentile of 200 weekly-block-bootstrap refits; NOT an
-outcome interval), decision ACT/ABSTAIN/REFUSED + reason, model
-version, and an evidence hash over the token's input snapshot.
-Decisions: ACT if p >= 0.55 (labeled "kandidat untuk ditinjau, tanpa
-bukti keunggulan", never a buy signal); ABSTAIN with reason "tidak ada
-keunggulan terbukti"; REFUSED for hard gates (liquidity 7-day volume
-proxy, age < 30d, incomplete features).
+Verification (changed 2026-12-05, operator decisions): the scoring
+path loads the frozen coefficients and standardization from
+model-v1-freeze.json and VERIFIES the recorded coefficients_sha256
+(SHA-256 of the canonical JSON of coefficients_standardized) before
+scoring; a mismatch aborts. The scoring path performs NO refit: the
+frozen coefficients are applied to the scoring panels as stored.
+Refit exists only in the separate --audit-refit mode, which refits
+on the cached panels, reports the difference against the frozen
+coefficients, writes NO predictions, and never overwrites the frozen
+file. (The previous version verified the frozen coefficients by
+refitting on the same cache used for scoring; on a fresh one-day-
+shifted cache that refit legitimately differs -- the v1 coefficients
+are window-sensitive -- so the check was replaced by hash
+verification. See CODEPATH-COMPARISON-2026-12-05.md and
+receipts/CODEPATH-FIX-TEST-2026-12-05.json.)
+
+Per token the record carries: score, interval, decision
+ACT/ABSTAIN/REFUSED + reason, model version, and an evidence hash
+over the token's input snapshot. Decisions: ACT if p >= 0.55
+(labeled "kandidat untuk ditinjau, tanpa bukti keunggulan", never a
+buy signal); ABSTAIN with reason "tidak ada keunggulan terbukti";
+REFUSED for hard gates (liquidity 7-day volume proxy, age < 30d,
+incomplete features). Intervals: the no-refit scoring path does not
+compute bootstrap parameter-uncertainty intervals (refits live only
+in audit mode), so interval_80 is null with an explanatory
+interval_kind. The local recording path used for the 2026-12-04/05
+cohorts computed intervals from 200 weekly-block-bootstrap refits
+on the original training cache; scores and decisions do not depend
+on intervals.
 
 The predictions file is canonical JSON (see CANONICAL-JSON.md); the
 root hash is SHA-256 of the canonical text without the trailing
 newline. With --record, one Solana DEVNET transaction carries the
 root hash in a memo. The wallet keypair path comes from the
-SOLANA_DEVNET_KEYPAIR environment variable (solana-keygen JSON format);
-the key is never printed or committed. RPC endpoint from
-SOLANA_DEVNET_RPC (default https://api.devnet.solana.com). Devnet only.
+SOLANA_DEVNET_KEYPAIR environment variable (solana-keygen JSON
+format); the key is never printed or committed. RPC endpoint from
+SOLANA_DEVNET_RPC (default https://api.devnet.solana.com). Devnet
+only.
 
 Usage:
     python3 cohort_loop.py 2026-12-04            # score + write file
     python3 cohort_loop.py 2026-12-05 --record   # also send devnet memo
+    python3 cohort_loop.py --audit-refit          # refit audit only,
+                                                  # writes no predictions
 
-Data: cached market_chart/range panels in ./cache-slice2 (rebuild with
-fetch_history.py; for a new cohort date, refresh the panels first so
-the decision-date point exists). No CoinGecko calls are made here.
+Data: cached market_chart/range panels in ./cache-slice2 (rebuild
+with fetch_history.py; for a new cohort date, refresh the panels
+first so the decision-date point exists, e.g. CG_CACHE_DIR pointing
+at the fresh panel cache). No CoinGecko calls are made here.
 
 skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)
 """
@@ -54,9 +77,14 @@ _spec = importlib.util.spec_from_file_location("stage2_model", BUILD_DIR / "mode
 m2 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(m2)
 
-RNG_SEED = 20261204
-N_REFIT = 200
 RPC = os.environ.get("SOLANA_DEVNET_RPC", "https://api.devnet.solana.com")
+
+INTERVAL_KIND_NO_REFIT = (
+    "interval tidak dihitung pada jalur penilaian tanpa refit "
+    "(keputusan operator 2026-12-05: refit hanya pada mode audit "
+    "terpisah --audit-refit, yang tidak menulis prediksi); skor dan "
+    "keputusan tidak bergantung pada interval"
+)
 
 
 def now_iso():
@@ -75,13 +103,35 @@ def canonical_json(obj) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
 
-def week_of(date_str):
-    return datetime.strptime(date_str, "%Y-%m-%d").strftime("%G-W%V")
+def load_frozen_model():
+    """Frozen v1 coefficients from model-v1-freeze.json, hash-verified.
 
-
-def load_context():
-    """Panels + frozen model, verified against a refit on cached panels."""
+    No refit is performed. Aborts if the recomputed coefficients hash
+    differs from the recorded coefficients_sha256.
+    """
     freeze = json.loads((BUILD_DIR / "model-v1-freeze.json").read_text())
+    coef = freeze["coefficients_standardized"]
+    recomputed = sha256_bytes(canonical_json(coef).encode())
+    assert recomputed == freeze["coefficients_sha256"], (
+        "coefficients_sha256 mismatch: recomputed "
+        f"{recomputed} != recorded {freeze['coefficients_sha256']}; abort")
+    assert freeze["features"] == m2.FEATURES, "feature order differs from model.py"
+    assert freeze["act_threshold"] == m2.ACT_THRESHOLD == 0.55
+    beta = np.array([coef["intercept"]] + [coef[k] for k in m2.FEATURES], dtype=float)
+    mu = np.array([freeze["standardization_mu"][k] for k in m2.FEATURES], dtype=float)
+    sd = np.array([freeze["standardization_sd"][k] for k in m2.FEATURES], dtype=float)
+    # model.py hash is reported, not gated: the freeze file records the
+    # hash of the original stage-2 script; this repo copy of model.py
+    # differs only in the API client and cache path (see its docstring).
+    model_py_sha = sha256_file(BUILD_DIR / "model.py")
+    return {"freeze": freeze, "coef": coef, "beta": beta, "mu": mu, "sd": sd,
+            "coefficients_sha256_verified": recomputed,
+            "model_py_sha256": model_py_sha,
+            "model_py_sha256_recorded_in_freeze": freeze["model_file_sha256"]}
+
+
+def load_panels():
+    """Scoring panels from CG_CACHE_DIR (via model.py CACHE_DIR)."""
     filters = json.loads((BUILD_DIR / "universe-filters.json").read_text())
     native_ids = [r["id"] for r in filters["records"]
                   if r.get("http_status") == 200
@@ -95,48 +145,21 @@ def load_context():
             id_to_file[parts[4]] = f
     sol_price, _, _ = m2.load_panel(id_to_file["solana"])
     panels = {cid: m2.load_panel(id_to_file[cid]) for cid in native_ids}
-    windows, _ = m2.build_windows(panels, sol_price)
-    train = [w for w in windows if w["start"] <= m2.TRAIN_END]
-
-    def XY(ws):
-        X = np.array([[w[k] for k in m2.FEATURES] for w in ws], dtype=float)
-        y = np.array([w["y"] for w in ws], dtype=float)
-        return X, y
-
-    Xtr, ytr = XY(train)
-    mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0)
-    sd[sd == 0] = 1.0
-    beta = m2.fit_logistic((Xtr - mu) / sd, ytr, l2=1.0)
-    coef = {"intercept": round(float(beta[0]), 4)}
-    coef.update({k: round(float(b), 4) for k, b in zip(m2.FEATURES, beta[1:])})
-    frozen_coef = freeze["coefficients_standardized"]
-    match = all(abs(coef[k] - frozen_coef[k]) < 5e-5 for k in coef)
-    assert match, "refit coefficients differ from frozen v1; abort"
-    return {"freeze": freeze, "native_ids": native_ids, "id_to_file": id_to_file,
-            "sol_price": sol_price, "panels": panels, "train": train,
-            "mu": mu, "sd": sd, "beta": beta}
+    return {"native_ids": native_ids, "id_to_file": id_to_file,
+            "sol_price": sol_price, "panels": panels}
 
 
-def score_cohort(ctx, cohort_date, rng):
+def load_context():
+    """Frozen model (hash-verified, no refit) + scoring panels."""
+    ctx = load_frozen_model()
+    ctx.update(load_panels())
+    return ctx
+
+
+def score_cohort(ctx, cohort_date):
     panels, sol_price = ctx["panels"], ctx["sol_price"]
     mu, sd, beta = ctx["mu"], ctx["sd"], ctx["beta"]
     native_ids = ctx["native_ids"]
-
-    # bootstrap refits for per-token parameter-uncertainty intervals
-    train = ctx["train"]
-    def XY(ws):
-        X = np.array([[w[k] for k in m2.FEATURES] for w in ws], dtype=float)
-        y = np.array([w["y"] for w in ws], dtype=float)
-        return X, y
-    Xtr, ytr = XY(train)
-    weeks = np.array([week_of(w["start"]) for w in train])
-    uniq_weeks = np.unique(weeks)
-    idx_by_week = {w: np.where(weeks == w)[0] for w in uniq_weeks}
-    betas = []
-    for _ in range(N_REFIT):
-        pick = rng.choice(uniq_weeks, size=len(uniq_weeks), replace=True)
-        idx = np.concatenate([idx_by_week[w] for w in pick])
-        betas.append(m2.fit_logistic((Xtr[idx] - mu) / sd, ytr[idx], l2=1.0))
 
     records = []
     counts = {"native": len(native_ids), "scored": 0, "act": 0, "abstain": 0,
@@ -169,8 +192,6 @@ def score_cohort(ctx, cohort_date, rng):
         else:
             x = np.array([[f[k] for k in m2.FEATURES]], dtype=float)
             p = float(m2.predict(beta, (x - mu) / sd)[0])
-            ps = np.array([float(m2.predict(b, (x - mu) / sd)[0]) for b in betas])
-            lo, hi = float(np.percentile(ps, 10)), float(np.percentile(ps, 90))
             counts["scored"] += 1
             if p >= m2.ACT_THRESHOLD:
                 decision, reason = "ACT", "kandidat untuk ditinjau, tanpa bukti keunggulan"
@@ -181,10 +202,8 @@ def score_cohort(ctx, cohort_date, rng):
             rec.update({
                 "decision": decision, "reason": reason,
                 "score_p": round(p, 4),
-                "interval_80": [round(lo, 4), round(hi, 4)],
-                "interval_kind": "ketidakpastian parameter (persentil 10-90 dari "
-                                 "200 refit bootstrap blok mingguan pada data "
-                                 "latih); bukan interval hasil",
+                "interval_80": None,
+                "interval_kind": INTERVAL_KIND_NO_REFIT,
                 "features": {k: round(float(f[k]), 6) for k in m2.FEATURES},
                 "mean_vol7_usd": round(f["mean_vol7"], 2),
             })
@@ -196,6 +215,55 @@ def score_cohort(ctx, cohort_date, rng):
         rec["evidence_hash"] = sha256_bytes(canonical_json(ev).encode())
         records.append(rec)
     return records, counts
+
+
+# ---------------------------------------------------------------- audit
+def audit_refit():
+    """Refit audit mode: refit on CG_CACHE_DIR panels and compare with
+    the frozen coefficients. Writes NO predictions and never touches
+    model-v1-freeze.json. Returns 0 if the refit matches the frozen
+    coefficients within the historical 5e-5 tolerance, 1 otherwise.
+    """
+    frozen = load_frozen_model()
+    pan = load_panels()
+    windows, _ = m2.build_windows(pan["panels"], pan["sol_price"])
+    train = [w for w in windows if w["start"] <= m2.TRAIN_END]
+
+    def XY(ws):
+        X = np.array([[w[k] for k in m2.FEATURES] for w in ws], dtype=float)
+        y = np.array([w["y"] for w in ws], dtype=float)
+        return X, y
+
+    Xtr, ytr = XY(train)
+    mu, sd = Xtr.mean(axis=0), Xtr.std(axis=0)
+    sd[sd == 0] = 1.0
+    beta = m2.fit_logistic((Xtr - mu) / sd, ytr, l2=1.0)
+    coef = {"intercept": round(float(beta[0]), 4)}
+    coef.update({k: round(float(b), 4) for k, b in zip(m2.FEATURES, beta[1:])})
+    frozen_coef = frozen["coef"]
+    diffs = {k: round(coef[k] - frozen_coef[k], 4) for k in coef}
+    match = all(abs(coef[k] - frozen_coef[k]) < 5e-5 for k in coef)
+    report = {
+        "mode": "audit-refit (no predictions written)",
+        "cache_dir": str(m2.CACHE_DIR),
+        "n_train_windows": len(train),
+        "refit_coefficients": coef,
+        "frozen_coefficients": frozen_coef,
+        "diff_refit_minus_frozen": diffs,
+        "mu_max_abs_diff_vs_freeze": max(
+            abs(float(mu[i]) - frozen["freeze"]["standardization_mu"][k])
+            for i, k in enumerate(m2.FEATURES)),
+        "sd_max_abs_diff_vs_freeze": max(
+            abs(float(sd[i]) - frozen["freeze"]["standardization_sd"][k])
+            for i, k in enumerate(m2.FEATURES)),
+        "match_within_5e-5": match,
+        "note": "v1 coefficients are window-sensitive: a refit on a "
+                "one-day-shifted window legitimately differs (see "
+                "METHODOLOGY-NOTES.md). A mismatch here does not "
+                "change the frozen model used for scoring.",
+    }
+    print(json.dumps(report, indent=2), flush=True)
+    return 0 if match else 1
 
 
 # ---------------------------------------------------------------- devnet
@@ -305,16 +373,30 @@ def record_on_devnet(cohort_date, root_hash, predictions_file):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cohort_date", help="decision date, YYYY-MM-DD")
+    ap.add_argument("cohort_date", nargs="?", help="decision date, YYYY-MM-DD")
     ap.add_argument("--record", action="store_true",
                     help="also send the root-hash memo tx on Solana devnet")
+    ap.add_argument("--audit-refit", action="store_true",
+                    help="refit audit only: compare a refit on CG_CACHE_DIR "
+                         "panels against the frozen coefficients; writes "
+                         "no predictions")
     args = ap.parse_args()
+
+    if args.audit_refit:
+        return audit_refit()
+    if not args.cohort_date:
+        ap.error("cohort_date is required unless --audit-refit is given")
     cohort_date = args.cohort_date
-    rng = np.random.default_rng(RNG_SEED)
 
     ctx = load_context()
-    print("frozen v1 coefficients verified against refit", flush=True)
-    records, counts = score_cohort(ctx, cohort_date, rng)
+    print("frozen v1 coefficients loaded from model-v1-freeze.json; "
+          f"coefficients_sha256 verified ({ctx['coefficients_sha256_verified']}); "
+          "no refit", flush=True)
+    print(f"model.py sha256={ctx['model_py_sha256']} "
+          f"(freeze file records {ctx['model_py_sha256_recorded_in_freeze']} "
+          "for the original stage-2 script; repo copy differs only in "
+          "API client and cache path, see model.py docstring)", flush=True)
+    records, counts = score_cohort(ctx, cohort_date)
     print("cohort counts:", counts, flush=True)
 
     predictions_doc = {
