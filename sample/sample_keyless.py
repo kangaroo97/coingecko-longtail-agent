@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 """Keyless end-to-end sample for the CoinGecko Long Tail agent.
 
-Runs WITHOUT any API key and without network access. It loads
-sample_features.csv (computed per-window features + outcomes for 10
-tokens, derived data only; no raw API responses are published, see the
-README for the CoinGecko terms reason), applies the same time split as
-model.py (train starts <= 2026-08-31, test starts >= 2026-09-14),
-fits the same logistic regression (Newton-Raphson, L2=1.0, standardized
-on train), and evaluates Brier skill vs the base rate on the test
-liquidity-pass subset.
+SYNTHETIC DATA — not CoinGecko data. This script generates its own
+fixed-seed random-walk price series for fictional tokens, computes the
+same feature definitions as the real pipeline, fits the same logistic
+regression (Newton-Raphson, L2=1.0, standardized on train), and
+evaluates Brier skill vs the base rate on a held-out split.
+
+It runs WITHOUT any API key and without network access, from a clean
+environment. It only demonstrates that the pipeline runs end to end.
+It does NOT reproduce the frozen v1 model, and its numbers are not
+evidence of skill: the data are invented, so any "skill" measured here
+is an artifact of the generator.
 
 Usage:
   python3 sample/sample_keyless.py
 
 Requirements: Python 3.10+, numpy.
-
-Data powered by CoinGecko (https://www.coingecko.com). The sample data
-are derived computations (features and outcomes), not raw API output.
 """
-import csv
-from pathlib import Path
-
 import numpy as np
 
 FEATURES = ["ret7_past", "ret30_past", "rel7_past", "vol_ratio",
             "volatility30", "log_mcap"]
-TRAIN_END = "2026-08-31"
-TEST_START = "2026-09-14"
+SEED = 42
+N_TOKENS = 12
+N_DAYS = 220
+TRAIN_END_DAY = 140   # windows starting on/before this day index train
+TEST_START_DAY = 154  # windows starting on/after this day index test
+LIQ_MIN_MEAN_VOL7 = 50_000.0
 
 
 def fit_logistic(X, y, l2=1.0, iters=50):
@@ -59,17 +60,68 @@ def brier(p, y):
     return float(np.mean((p - y) ** 2))
 
 
+def synthetic_windows():
+    """Fixed-seed random walks -> per-window feature rows.
+
+    SYNTHETIC DATA — not CoinGecko data. Prices are geometric random
+    walks with per-token drift/volatility drawn from the seeded RNG;
+    volumes are lognormal noise around a per-token level; the benchmark
+    ("SOL-like") is another random walk. Nothing here comes from any
+    market or API.
+    """
+    rng = np.random.default_rng(SEED)
+    bench_ret = rng.normal(0.0005, 0.03, N_DAYS)
+    bench_price = 100.0 * np.exp(np.cumsum(bench_ret))
+
+    rows = []
+    for t in range(N_TOKENS):
+        drift = rng.normal(0.0, 0.0015)
+        vol = rng.uniform(0.02, 0.09)
+        rets = rng.normal(drift, vol, N_DAYS)
+        price = rng.uniform(0.05, 5.0) * np.exp(np.cumsum(rets))
+        supply = rng.uniform(1e7, 5e9)
+        vol_level = rng.uniform(2e4, 3e6)
+        volume = vol_level * np.exp(rng.normal(0.0, 0.6, N_DAYS))
+
+        for start in range(30, N_DAYS - 7):
+            ret7_past = price[start] / price[start - 7] - 1.0
+            ret30_past = price[start] / price[start - 30] - 1.0
+            bench_ret7_past = bench_price[start] / bench_price[start - 7] - 1.0
+            rel7_past = ret7_past - bench_ret7_past
+            mean_vol7 = float(volume[start - 6:start + 1].mean())
+            mean_vol30 = float(volume[start - 29:start + 1].mean())
+            vol_ratio = mean_vol7 / mean_vol30 if mean_vol30 else 1.0
+            volatility30 = float(np.std(rets[start - 29:start + 1]))
+            log_mcap = float(np.log(price[start] * supply))
+            fwd = price[start + 7] / price[start] - 1.0
+            bench_fwd = bench_price[start + 7] / bench_price[start] - 1.0
+            rows.append({
+                "start": start,
+                "ret7_past": ret7_past,
+                "ret30_past": ret30_past,
+                "rel7_past": rel7_past,
+                "vol_ratio": vol_ratio,
+                "volatility30": volatility30,
+                "log_mcap": log_mcap,
+                "y": 1.0 if fwd > bench_fwd else 0.0,
+                "liq_pass": mean_vol7 >= LIQ_MIN_MEAN_VOL7,
+            })
+    return rows
+
+
 def main():
-    path = Path(__file__).resolve().parent / "sample_features.csv"
-    rows = list(csv.DictReader(path.open()))
-    train = [r for r in rows if r["start"] <= TRAIN_END]
-    test = [r for r in rows if r["start"] >= TEST_START and r["liq_pass"] == "1"]
-    print(f"sample rows: {len(rows)}  train: {len(train)}  "
+    print("SYNTHETIC DATA — not CoinGecko data (fixed-seed random walk, "
+          f"seed={SEED}). Pipeline demonstration only; does not reproduce "
+          "the frozen v1 model.")
+    rows = synthetic_windows()
+    train = [r for r in rows if r["start"] <= TRAIN_END_DAY]
+    test = [r for r in rows if r["start"] >= TEST_START_DAY and r["liq_pass"]]
+    print(f"synthetic rows: {len(rows)}  train: {len(train)}  "
           f"test (liquidity-pass): {len(test)}")
 
     def XY(ws):
-        X = np.array([[float(w[k]) for k in FEATURES] for w in ws], dtype=float)
-        y = np.array([float(w["y"]) for w in ws], dtype=float)
+        X = np.array([[w[k] for k in FEATURES] for w in ws], dtype=float)
+        y = np.array([w["y"] for w in ws], dtype=float)
         return X, y
 
     Xtr, ytr = XY(train)
@@ -89,8 +141,9 @@ def main():
     print(f"test base rate: {base:.4f}  brier model: {bs:.4f}  "
           f"brier baseline: {bs_base:.4f}  brier skill: {skill:+.4f}")
     print("skill model: tidak terbukti (BSS +0.002, CI95 melewati nol) "
-          "-- full-universe result; this 10-token sample only demonstrates "
-          "the pipeline end to end, it is not evidence of skill.")
+          "-- full-universe result on real data; this synthetic sample "
+          "only demonstrates the pipeline end to end, it is not evidence "
+          "of skill and does not reproduce the frozen v1 model.")
 
 
 if __name__ == "__main__":
