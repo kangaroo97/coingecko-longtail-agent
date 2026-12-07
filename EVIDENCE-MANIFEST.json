@@ -59,6 +59,22 @@
       "sha256": "cf73c1dbfffeee49024cd77736f2525257c0e976343958fc7fc995fc72bee222"
     },
     {
+      "path": "receipts/cohort-2026-12-05-tx-getTransaction.json",
+      "sha256": "758221b148d68d74c98d92711db6a94ebc38a904ed4c87ab19e1d5327d45dd4b"
+    },
+    {
+      "path": "receipts/cohort-2026-12-06-tx-getTransaction.json",
+      "sha256": "53251cf7247ce2e38b0f584e24aa5c8c3e6236225b743ac628207f05ae66c587"
+    },
+    {
+      "path": "receipts/cohort-2026-12-07-canonical-tx-getTransaction.json",
+      "sha256": "713b8e77989aa18ed89543c8f92ff51d95398a571c7ec27db0adbbc55899e915"
+    },
+    {
+      "path": "receipts/cohort-2026-12-07-duplicate-tx-getTransaction.json",
+      "sha256": "ca43e79c9697e6fc728248ec5e909566e8fda9909e145a7a10610e68ebc617c0"
+    },
+    {
       "path": "receipts/getBlockTime-samples-529270397-529273643.json",
       "sha256": "bfd0435cff3c9f823b8ce7f7a8708c5cb30af1b7636ad92587c4af1a050eac54"
     },

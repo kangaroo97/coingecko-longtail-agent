@@ -1,0 +1,65 @@
+{
+  "blockTime": 1796434583,
+  "meta": {
+    "computeUnitsConsumed": 57865,
+    "costUnits": 58939,
+    "err": null,
+    "fee": 5000,
+    "innerInstructions": [],
+    "loadedAddresses": {
+      "readonly": [],
+      "writable": []
+    },
+    "logMessages": [
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr invoke [1]",
+      "Program log: Signed by mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+      "Program log: Memo (len 122): \"coingecko-longtail cohort 2026-12-05 model v1 root sha256:54ef1ce907ebad099d4c3becbe9eefa3378138b8447b58acac60e60ab4f48bba\"",
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr consumed 57865 of 200000 compute units",
+      "Program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr success"
+    ],
+    "postBalances": [
+      4999965000,
+      41509619334
+    ],
+    "postTokenBalances": [],
+    "preBalances": [
+      4999970000,
+      41509619334
+    ],
+    "preTokenBalances": [],
+    "rewards": [],
+    "status": {
+      "Ok": null
+    }
+  },
+  "slot": 529580698,
+  "transaction": {
+    "message": {
+      "accountKeys": [
+        "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+        "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+      ],
+      "header": {
+        "numReadonlySignedAccounts": 0,
+        "numReadonlyUnsignedAccounts": 1,
+        "numRequiredSignatures": 1
+      },
+      "instructions": [
+        {
+          "accounts": [
+            0
+          ],
+          "data": "5dWTVVKAGvKz82RStsWSWViFnB6UBx1KVjS4QuWNbbzj4LPRQxWdgKZYbJZTaM94tPgJQDSxTLo6ZLsCWmoTj3rcX2Kt5VfF9rfeo4ARcbQfNZkMmPxyBZZzi7mNPwcbiPAM7VtxPkCPVLhp4yh2q6BwjoH61fVEk5PxNMn",
+          "programIdIndex": 1,
+          "stackHeight": 1
+        }
+      ],
+      "recentBlockhash": "Ekyg6MNCDAPcbMaJqxtzwrVCETbSPCToThosSmm28Dcg"
+    },
+    "signatures": [
+      "4Bss7igwKXaf2S3Sfrnt8KgrFANJYwZqLivtm7RdWrTi9HXxDucgc283yB2gsPzpHc5MPD86pk8ZmHKPyUtRUUyq"
+    ]
+  },
+  "transactionIndex": 13,
+  "version": "legacy"
+}
