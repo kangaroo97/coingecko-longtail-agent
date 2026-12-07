@@ -74,11 +74,11 @@ left) — about 3.7% over three days. The universe stays frozen at 4
 December, so cohorts compare the same 190 tokens even as the live
 market changes around them. This churn is a measured limitation of a
 frozen universe, not a quality change in the tokens: no classification
-changed, only ranks moved. One example: brett ranked 1,789 on 4 December
-and 6,205 on 7 December (market cap about $62,389, 24h volume about
-$7.55 on 7 December, checked live via the CoinGecko API) — still listed
-under the same id and still Solana-native, it simply fell far below the
-rank band. The frozen universe is not updated for this.
+changed, only ranks moved. One example: brett fell far outside the
+rank band and below the liquidity floor (checked live via the
+CoinGecko API) — still listed under the same id and still
+Solana-native, it simply fell far below the rank band. The frozen
+universe is not updated for this.
 
 **Data unavailable (from 8 December 2026):** a token that does not appear
 in the API or has no usable data on a cohort date is recorded REFUSED with
