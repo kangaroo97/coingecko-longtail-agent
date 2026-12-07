@@ -35,6 +35,18 @@
     "first_attempt_memo_verified_in_tx": true,
     "first_attempt_fee_lamports": 5000,
     "recorded_signature_fee_lamports": 5000,
-    "total_fees_lamports": 10000
+    "total_fees_lamports": 10000,
+    "label": "duplicate (same root hash)",
+    "what_happened": "The first send attempt raised a connection error (RemoteDisconnected) before the signature was returned, so the job believed the send had failed and retried. The first transaction had in fact already reached devnet and finalized (slot 530299360, 5 seconds before the retry). The retry then recorded the same root hash a second time. Both transactions are finalized; the earliest one is canonical."
+  },
+  "canonical_rule": "canonical transaction = the earliest finalized transaction carrying this root hash",
+  "canonical_tx": {
+    "label": "canonical",
+    "signature": "4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG",
+    "explorer_url": "https://explorer.solana.com/tx/4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG?cluster=devnet",
+    "slot": 530299360,
+    "block_time_utc": "2026-12-07T01:36:02+00:00",
+    "memo_verified_in_tx": true,
+    "confirmation_status": "finalized"
   }
 }
