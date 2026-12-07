@@ -68,6 +68,25 @@ the 2026-12-04..07 cohort series.
 The token universe is frozen as of 4 December 2026 (190 native tokens
 after both filters); the agent does not monitor new tokens.
 
+**Measured survivorship (7 December 2026):** between the 4 December and
+7 December snapshots, 7 of the 190 native tokens changed (7 entered, 7
+left) — about 3.7% over three days. The universe stays frozen at 4
+December, so cohorts compare the same 190 tokens even as the live
+market changes around them. This churn is a measured limitation of a
+frozen universe, not a quality change in the tokens: no classification
+changed, only ranks moved. One example: brett ranked 1,789 on 4 December
+and 6,205 on 7 December (market cap about $62,389, 24h volume about
+$7.55 on 7 December, checked live via the CoinGecko API) — still listed
+under the same id and still Solana-native, it simply fell far below the
+rank band. The frozen universe is not updated for this.
+
+**Data unavailable (from 8 December 2026):** a token that does not appear
+in the API or has no usable data on a cohort date is recorded REFUSED with
+reason "data unavailable", as its own category in the receipt counts. The
+cohort job does not stop or fail because of it. The full rule is recorded
+in the local addendum ADDENDUM-DATA-UNAVAILABLE-2026-12-07.md (kept with
+the local build records, not published).
+
 ## Limitation: the frozen coefficients are rounded; scoring used full precision
 
 The pre-registration hash binds the coefficients as stored in
