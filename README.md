@@ -9,7 +9,7 @@ them later against the pre-registered rules.
 The token universe is frozen as of 4 December 2026; the agent does not
 monitor new tokens.
 
-**skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)** — model
+**Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)** — model
 skill is not proven. The Brier skill score against the base rate is +0.002
 with a 95% interval crossing zero, so abstention is the honest default and
 every ACT is labeled "candidate for review, no proven edge", never a buy
@@ -284,7 +284,25 @@ Notes:
   labeled **likuiditas (proksi volume 7 hari)**. The $100k reserve
   gate is not applied in v1 (live information only).
 - Every probability shown anywhere carries the label:
-  **skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)**.
+  **Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)**.
+
+## Data and license
+
+Pending status: the 2026-12-04 cohort file in this repo still contains per-token feature values. Its publication status is pending CoinGecko's reply to our follow-up email (requested by 9-10 Dec 2026). If CoinGecko does not permit it, or no reply arrives by 9 Dec, the file is removed from the public tree.
+
+Market data: CoinGecko API. Only derived data are published here. Raw API responses are never committed; the local raw cache is deleted when API access ends (2026-12-31), per the CoinGecko API Terms.
+
+What is published: aggregate findings (backtest summaries, calibration table, stage-3 diagnostics, cohort funnels), model decisions and scores with their evidence hashes, the frozen model coefficients, and the Solana devnet receipts that commit each cohort's root hash. Per-token decision rows are published only for the 2026-12-04 cohort (temporary, see Pending status above); other cohorts are published only as root hashes and commitments.
+
+What is not published: raw price and volume panels, per-token per-window feature tables, and any other output that could expose or reconstruct CoinGecko data.
+
+No full reproduction is claimed. After the raw cache is deleted on 2026-12-31, the per-token evidence hashes can only be matched against the derived data published in this repo, not against raw API responses. The model skill label stays "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)".
+
+Attribution: market data "Powered by [CoinGecko API](https://www.coingecko.com/en/api/)"; on-chain data provided by [GeckoTerminal](https://www.geckoterminal.com), following the CoinGecko Brand Attribution Guide. CoinGecko does not endorse this project.
+
+Code license: MIT (see LICENSE). The MIT license covers the code only. It does not cover CoinGecko data or any data derived from it that CoinGecko's terms restrict.
+
+Nothing here is financial advice.
 
 ## Built during the hackathon
 
