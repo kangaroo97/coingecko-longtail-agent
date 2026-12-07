@@ -1,0 +1,18 @@
+{
+  "cohort_date": "2026-12-04",
+  "source_cohort_date": "2026-12-04",
+  "source_file": "predictions-2026-12-04.json",
+  "label": "derived from the 2026-12-04 cohort file, published 2026-12-07",
+  "counts": {
+    "universe_band": 446,
+    "total_tokens": 190,
+    "scored": 105,
+    "act": 0,
+    "abstain": 105,
+    "refused_total": 85,
+    "refused_liquidity": 69,
+    "refused_no_features": 16,
+    "refused_age": 0,
+    "refused_data_unavailable": 0
+  }
+}

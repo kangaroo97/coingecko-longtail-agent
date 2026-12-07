@@ -1,0 +1,230 @@
+{
+  "manifest_version": 1,
+  "generated": "2026-12-07",
+  "repo": "coingecko-longtail-agent",
+  "scope": "Published evidence files only: the four cohort receipt files, the 2026-12-04 counts file, the frozen model / resolution-rules / full-precision files, the published 2026-12-04 cohort file, and every file under receipts/. README.md and generated site data under docs/data/ are not evidence and are excluded. This manifest does not list itself (it cannot contain its own hash).",
+  "notes": [
+    "Each receipt SHA-256 was verified against the value reported to the operator before this manifest was written; any mismatch would have stopped the build.",
+    "RESOLUTION-RULES.md current frozen hash is 656db1bfb6c9a92d41a42e0d6540c6436c900f51ea3b48753ca6df4b633b1987. The pre-registration memo quoted afaab7f82b823b2211722888b9ca2d818c7f76900dcb6497e3c186f4679e0c83, which is the hash of the file at the pre-registration commit (7721df1); the file was later extended with changelog entries and re-frozen at the current hash (commit 916ef54, message: file frozen after this version).",
+    "model-v1-fullprecision.json current hash d156768f10381f78897a635e5b31df2df1e95f2e1efb421f2f7474ff9622b387 matches receipts/FULLPRECISION-RECORD-2026-12-05.json file_sha256 and correct_current_sha256, and the hash carried in METHODOLOGY-NOTES.md.",
+    "model-v1-freeze.json hash 8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2 matches the pre-registration memo and the full-precision record cross-reference."
+  ],
+  "files": [
+    {
+      "path": "RESOLUTION-RULES.md",
+      "sha256": "656db1bfb6c9a92d41a42e0d6540c6436c900f51ea3b48753ca6df4b633b1987"
+    },
+    {
+      "path": "cohort-2026-12-04-counts.json",
+      "sha256": "21889f16feb2e59fdd89e01ed25db4aebfa6d5946019eb8638eb2a2d8dde03c1"
+    },
+    {
+      "path": "cohort-2026-12-04-receipt.json",
+      "sha256": "0bdc5dc1308b10ac4fef9ba7d3722fb76aee3b51183a80de0c707851f3a742d6"
+    },
+    {
+      "path": "cohort-2026-12-05-receipt.json",
+      "sha256": "fda38fc8930d4aaa6b63d47655d4b5b93e86bed6414925db1dae94a9c6cc7122"
+    },
+    {
+      "path": "cohort-2026-12-06-receipt.json",
+      "sha256": "e24831d00436bb8fb428f398300821824654ae1d399bb59158822dfc13ac1221"
+    },
+    {
+      "path": "cohort-2026-12-07-receipt.json",
+      "sha256": "f26409681ab0f7bc9645d2780af7c1d20dc3f35d04e1bb237db2f6b98c36c609"
+    },
+    {
+      "path": "model-v1-freeze.json",
+      "sha256": "8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2"
+    },
+    {
+      "path": "model-v1-fullprecision.json",
+      "sha256": "d156768f10381f78897a635e5b31df2df1e95f2e1efb421f2f7474ff9622b387"
+    },
+    {
+      "path": "predictions-2026-12-04.json",
+      "sha256": "8a485268ad10d6c49e500871c9be7c4988fad010f769f16c5ac055e6511df2e8"
+    },
+    {
+      "path": "receipts/CODEPATH-FIX-TEST-2026-12-05.json",
+      "sha256": "3cb4261be9f1a4cdfd2faaeb73698eadd2ecf61844903fc919abe381216b7b5a"
+    },
+    {
+      "path": "receipts/CODEPATH-FIX-TEST-2026-12-05.md",
+      "sha256": "e182cefdd80ec7743ba703c6a57334dc7eb788fe5b951ff2e046617232b482d5"
+    },
+    {
+      "path": "receipts/FULLPRECISION-RECORD-2026-12-05.json",
+      "sha256": "cf73c1dbfffeee49024cd77736f2525257c0e976343958fc7fc995fc72bee222"
+    },
+    {
+      "path": "receipts/getBlockTime-samples-529270397-529273643.json",
+      "sha256": "bfd0435cff3c9f823b8ce7f7a8708c5cb30af1b7636ad92587c4af1a050eac54"
+    },
+    {
+      "path": "receipts/getBlockTime-samples-529273643-529284631.json",
+      "sha256": "88962596dad12fa46365151070443d00c45d92f043a31aacda2a3aa4d8547615"
+    },
+    {
+      "path": "receipts/getBlockTime-samples-529284631-529291364.json",
+      "sha256": "93eb39bf9732080d51c77ca5618532aeac9a1e9f6cc1e3e46823cbdfccc51e56"
+    },
+    {
+      "path": "receipts/getBlockTime-samples-529291364-529309085.json",
+      "sha256": "ba23aca741fe94d3d10a4230bff1fd8403b8b0577e5094ca9a35a8edf4404ea0"
+    },
+    {
+      "path": "receipts/getBlockTime-samples-529309085-529311817.json",
+      "sha256": "5e535bae3c5927c301844547d8cd4b70e5455ac9d88c40ec5cf931d320b04353"
+    },
+    {
+      "path": "receipts/getBlocks-529270397-529273643.json",
+      "sha256": "a70ddd4a9a0c6ea4b9877542b508d30c2ff953547e5322075994ee5de38303bc"
+    },
+    {
+      "path": "receipts/getBlocks-529273643-529284631.json",
+      "sha256": "3d41e617775ab37c000777607fb19ae077b6b7a3842511462c1da9dca874ff11"
+    },
+    {
+      "path": "receipts/getBlocks-529284631-529291364.json",
+      "sha256": "1ed1c1e3fc39581d4de8a54f31eb6018fb69e02682bf69232c758a160013c536"
+    },
+    {
+      "path": "receipts/getBlocks-529291364-529309085.json",
+      "sha256": "76a0be5c1a96089d639f85391d1c50f1c0581b0b2a2e72340fe13500d14f1b9f"
+    },
+    {
+      "path": "receipts/getBlocks-529309085-529311817.json",
+      "sha256": "e95cabce2dcccbddd1b0c9881dcc9c2a2be56732655d18f5f3445e19d3da2976"
+    },
+    {
+      "path": "receipts/getRecentPerformanceSamples-30.json",
+      "sha256": "a526f51fe2196df19ea18b06706b00b4bd134de4d98cda5abe2604e2bcc7a906"
+    },
+    {
+      "path": "receipts/index.json",
+      "sha256": "185b82ab91634c1cb66168b496e7cff7cbe96fd8661c4fc1bf0070227fa64680"
+    },
+    {
+      "path": "receipts/tx-01-cohort-2026-12-04-getBlockTime-around.json",
+      "sha256": "f4449b4e9e3efa9c482800ba2476efacb1931603b095d30f40ace6eadc1d9f52"
+    },
+    {
+      "path": "receipts/tx-01-cohort-2026-12-04-getBlockTime-slot.json",
+      "sha256": "5e30d45a2b651001d10247baeb9b5323a43a2a0b7e66c0a866bbf23b7b2ebc24"
+    },
+    {
+      "path": "receipts/tx-01-cohort-2026-12-04-getSlot-after.json",
+      "sha256": "0201bfc93e920f6d35bc7b745175f45bb70cd0a205d58706dd1b10b900d7dde8"
+    },
+    {
+      "path": "receipts/tx-01-cohort-2026-12-04-getSlot-before.json",
+      "sha256": "0824602bc4f1a9ecebf43040b723870b5da033c871eec1926bc11b3d0fcde551"
+    },
+    {
+      "path": "receipts/tx-01-cohort-2026-12-04-getTransaction.json",
+      "sha256": "99046671d612c368ace905ca22dfb0b437176be8b53947979aa71a3d36a37f0f"
+    },
+    {
+      "path": "receipts/tx-02-preregistration-getBlockTime-around.json",
+      "sha256": "1aaf4864b5ac3061e21246f478096b8a0c1b1b31f0300e95fe6aa3131365dfe9"
+    },
+    {
+      "path": "receipts/tx-02-preregistration-getBlockTime-slot.json",
+      "sha256": "78075e374a688500c37d7992db07a74991a3394d67be1ef0fc60010c66d16788"
+    },
+    {
+      "path": "receipts/tx-02-preregistration-getSlot-after.json",
+      "sha256": "438902d37fa34dbef7f0f12b08b64714d1c66e20942dbb4bdc6fbc546f7da1c3"
+    },
+    {
+      "path": "receipts/tx-02-preregistration-getSlot-before.json",
+      "sha256": "31f50922698700a08419a6ed4c192c33de9957eded2c301b4c431c22b529c8df"
+    },
+    {
+      "path": "receipts/tx-02-preregistration-getTransaction.json",
+      "sha256": "1b0c0904e6df1a3b11a1862a6ae8241dda96f54596a0014a21cfc0a37da840ad"
+    },
+    {
+      "path": "receipts/tx-03-stage5-update-getBlockTime-around.json",
+      "sha256": "4c9405ca4ce68b33a23909fbb7739099063144e976ae2b76fb35b5dcdf508434"
+    },
+    {
+      "path": "receipts/tx-03-stage5-update-getBlockTime-slot.json",
+      "sha256": "c0efb71659953084bceee387f09163f7051159babff4782cd583aeb0675cef6c"
+    },
+    {
+      "path": "receipts/tx-03-stage5-update-getSlot-after.json",
+      "sha256": "8b95fff25c8f22f742a67580918c6eacd1c75e6d98176d6fc4d80de009af06d3"
+    },
+    {
+      "path": "receipts/tx-03-stage5-update-getSlot-before.json",
+      "sha256": "131d09a24266d13a732f9e50e8d6f4c899d084df28a28330fc5e274bbd487e50"
+    },
+    {
+      "path": "receipts/tx-03-stage5-update-getTransaction.json",
+      "sha256": "a84115de678709d013922a78e03be2e90bab238eaa9c1c60692a5766cd301a64"
+    },
+    {
+      "path": "receipts/tx-04-post-push-getBlockTime-around.json",
+      "sha256": "1c3419b67395ac70372a6ef6d558d7382e5c25b522b708f671f70e0efdbfb346"
+    },
+    {
+      "path": "receipts/tx-04-post-push-getBlockTime-slot.json",
+      "sha256": "39581215109e316d22677c13df784c83616a68915dfe6c293c1f709d62a653ae"
+    },
+    {
+      "path": "receipts/tx-04-post-push-getSlot-after.json",
+      "sha256": "2195a3565a68456298746c668995163eed5a4da719786c1df232ba43f628f79a"
+    },
+    {
+      "path": "receipts/tx-04-post-push-getSlot-before.json",
+      "sha256": "cf68b0479440dd914a2adddb8147f62152e6101dec0e3897a137bbb103a9dfa9"
+    },
+    {
+      "path": "receipts/tx-04-post-push-getTransaction.json",
+      "sha256": "247d13f92facb11987a9928f146580b69b2da5c315bee231784316472a190503"
+    },
+    {
+      "path": "receipts/tx-05-stage8-getBlockTime-around.json",
+      "sha256": "172bed0e06f962eee60ec583c00593611d0279c306214dcb14cf200c9c7a9143"
+    },
+    {
+      "path": "receipts/tx-05-stage8-getBlockTime-slot.json",
+      "sha256": "ff5622a7d3df37d4a5bc57569051508dd7fd3f611b317a4a37b99637e4d4364f"
+    },
+    {
+      "path": "receipts/tx-05-stage8-getSlot-after.json",
+      "sha256": "922b50fe33031a566c904635e318be6540541250d45f4fa6a9a3f5573203a32c"
+    },
+    {
+      "path": "receipts/tx-05-stage8-getSlot-before.json",
+      "sha256": "bd9337aca6fc7df1f33372fd352d0151fbcc24825aa2a5b9e5f108bd6e5f2813"
+    },
+    {
+      "path": "receipts/tx-05-stage8-getTransaction.json",
+      "sha256": "0bded1ccb4a53b566ed9da2c0e2a14b1c38aa5c9e1bf540083aa5c47cc7cb669"
+    },
+    {
+      "path": "receipts/tx-06-stage9-getBlockTime-around.json",
+      "sha256": "03cc15afb9ffa9c9c1a4ffc23ff283953d6c65356c106fb12f408cdb4629b675"
+    },
+    {
+      "path": "receipts/tx-06-stage9-getBlockTime-slot.json",
+      "sha256": "3ab7477620ca6e134ca4f1148cef3b2d4f574939adfcabf134ef7c46be9e9b55"
+    },
+    {
+      "path": "receipts/tx-06-stage9-getSlot-after.json",
+      "sha256": "bab5fe6ca797633b657db69331fe67c627ecb3af45335295e96d1ddf6508e2e3"
+    },
+    {
+      "path": "receipts/tx-06-stage9-getSlot-before.json",
+      "sha256": "aa354f452d22acb5f9a1efffbe476e00d63cf03d2a554bdecad07f3e7faebe55"
+    },
+    {
+      "path": "receipts/tx-06-stage9-getTransaction.json",
+      "sha256": "cef6b67a44b1d97abb42f51991f7c83d94f41af6ff3f72623fe18698b3dd260e"
+    }
+  ]
+}

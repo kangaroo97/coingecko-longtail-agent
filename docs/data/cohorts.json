@@ -1,0 +1,294 @@
+{
+  "generated_by": "repo/scripts/generate_site_data.py (reads public receipts + Dec 4 counts file; score bands from local predictions files only)",
+  "generated_from": [
+    "repo/cohort-YYYY-MM-DD-receipt.json (public receipts)",
+    "repo/cohort-2026-12-04-counts.json (Dec 4 counts; its receipt has no counts field)",
+    "local build/predictions-YYYY-MM-DD.json, score_p BANDS ONLY for score-histogram.json",
+    "RESOLUTION-RULES.md (frozen: resolution point t+7, earliest fetch t+8)"
+  ],
+  "snapshot_label": "snapshot per 15 Desember",
+  "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
+  "skill_detail": {
+    "test_set_brier_skill": {
+      "label": "Test-set Brier skill",
+      "value": "+0.002",
+      "detail": "BSS +0.0016, 95% CI [-0.0157, +0.0185] (calibration table, test set)"
+    },
+    "demeaned_skill": {
+      "label": "Skill against per-date demeaned outcomes",
+      "value": "-0.006",
+      "detail": "95% CI [-0.0211, +0.0076]; per-date rank correlation +0.136, 95% CI [-0.013, +0.287], only 25 dates"
+    }
+  },
+  "cohorts": [
+    {
+      "cohort_date": "2026-12-04",
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 105,
+        "act": 0,
+        "abstain": 105,
+        "refused_total": 85,
+        "refused_liquidity": 69,
+        "refused_no_features": 16,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-11T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-12T00:00:00Z",
+      "root_hash_sha256": "6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-04T04:54:36+00:00",
+      "slot": 529270397,
+      "tx_signature": "5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd",
+      "explorer_url": "https://explorer.solana.com/tx/5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd?cluster=devnet",
+      "recorded_at_utc": "2026-12-04T04:54:35.281537+00:00"
+    },
+    {
+      "cohort_date": "2026-12-05",
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 106,
+        "act": 51,
+        "abstain": 55,
+        "refused_total": 84,
+        "refused_liquidity": 66,
+        "refused_no_features": 18,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-12T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-13T00:00:00Z",
+      "root_hash_sha256": "54ef1ce907ebad099d4c3becbe9eefa3378138b8447b58acac60e60ab4f48bba",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-05T01:36:23+00:00",
+      "slot": 529580698,
+      "tx_signature": "4Bss7igwKXaf2S3Sfrnt8KgrFANJYwZqLivtm7RdWrTi9HXxDucgc283yB2gsPzpHc5MPD86pk8ZmHKPyUtRUUyq",
+      "explorer_url": "https://explorer.solana.com/tx/4Bss7igwKXaf2S3Sfrnt8KgrFANJYwZqLivtm7RdWrTi9HXxDucgc283yB2gsPzpHc5MPD86pk8ZmHKPyUtRUUyq?cluster=devnet",
+      "recorded_at_utc": "2026-12-05T01:37:00.615470+00:00"
+    },
+    {
+      "cohort_date": "2026-12-06",
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 106,
+        "act": 49,
+        "abstain": 57,
+        "refused_total": 84,
+        "refused_liquidity": 67,
+        "refused_no_features": 17,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-13T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-14T00:00:00Z",
+      "root_hash_sha256": "be7b6fb13c7cdbb5f4f1cb0f78ebccd1097ee467bd94537d8b9e8fea0ca7f32c",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-06T01:33:31+00:00",
+      "slot": 529939560,
+      "tx_signature": "2AHd5MuuNBkZiHZG6pARUYfeW47iWvbMCK3EFRcy2TmdFuoS2GqgWTe4hUt5DS7gjBdJqCFgzq2V4AE6CuPmc3dd",
+      "explorer_url": "https://explorer.solana.com/tx/2AHd5MuuNBkZiHZG6pARUYfeW47iWvbMCK3EFRcy2TmdFuoS2GqgWTe4hUt5DS7gjBdJqCFgzq2V4AE6CuPmc3dd?cluster=devnet",
+      "recorded_at_utc": "2026-12-06T01:33:29.957924+00:00"
+    },
+    {
+      "cohort_date": "2026-12-07",
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 107,
+        "act": 7,
+        "abstain": 100,
+        "refused_total": 83,
+        "refused_liquidity": 66,
+        "refused_no_features": 17,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-14T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-15T00:00:00Z",
+      "root_hash_sha256": "e44e582c0f273878c566905dc60bb85ee0d5671e812b6a20c511d1752e3b4056",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-07T01:36:07+00:00",
+      "slot": 530299377,
+      "tx_signature": "4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV",
+      "explorer_url": "https://explorer.solana.com/tx/4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV?cluster=devnet",
+      "recorded_at_utc": "2026-12-07T01:36:06.120662+00:00",
+      "canonical_tx": {
+        "label": "canonical",
+        "signature": "4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG",
+        "explorer_url": "https://explorer.solana.com/tx/4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG?cluster=devnet",
+        "slot": 530299360,
+        "block_time_utc": "2026-12-07T01:36:02+00:00",
+        "memo_verified_in_tx": true,
+        "confirmation_status": "finalized"
+      },
+      "duplicate_tx": {
+        "signature": "4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV",
+        "explorer_url": "https://explorer.solana.com/tx/4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV?cluster=devnet",
+        "slot": 530299377,
+        "block_time_utc": "2026-12-07T01:36:07+00:00",
+        "label": "duplicate (same root hash)",
+        "what_happened": "The first send attempt raised a connection error (RemoteDisconnected) before the signature was returned, so the job believed the send had failed and retried. The first transaction had in fact already reached devnet and finalized (slot 530299360, 5 seconds before the retry). The retry then recorded the same root hash a second time. Both transactions are finalized; the earliest one is canonical."
+      },
+      "canonical_rule": "canonical transaction = the earliest finalized transaction carrying this root hash"
+    }
+  ],
+  "cohort_dates_pending": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15"
+  ],
+  "market_context": {
+    "note": "Cohorts ran in a narrowing market. Context only, not a causal claim about ACT counts.",
+    "snapshot_2026_12_04": "Market down 10.59% on the day of the 4 December snapshot.",
+    "snapshot_2026_12_07": "24h volume down about 54% vs the first snapshot; tokens under $10k/day up from 18.2% (81/446) to 27.1% (120/443).",
+    "attribution": "Data provided by CoinGecko"
+  },
+  "act_history": {
+    "n_act": 123,
+    "n_hits": 57,
+    "hit_rate_pct": 46.3,
+    "base_rate_pct_low": 44.4,
+    "base_rate_pct_high": 46.5,
+    "median_rel_ret_pct": -1.51,
+    "mean_rel_ret_pct": 5.16,
+    "share_below_sol_pct": 53.7,
+    "worst_rel_ret_pct": -48.04,
+    "best_rel_ret_pct": 142.9,
+    "episode_note": "satu episode pasar, 99 dari 123 ACT jatuh 15-17 Nov berturut-turut",
+    "episode_n": 99,
+    "episode_dates": "2026-11-15 to 2026-11-17",
+    "outcome_definition": "ret7_fwd = price[t+7]/price[t]-1 at 00:00 UTC points; hit = ret7_fwd > sol_ret7_fwd; gross, costs and slippage not counted",
+    "histogram": [
+      {
+        "band_low_pct": -100,
+        "band_high_pct": -40,
+        "n": 3
+      },
+      {
+        "band_low_pct": -40,
+        "band_high_pct": -20,
+        "n": 9
+      },
+      {
+        "band_low_pct": -20,
+        "band_high_pct": -10,
+        "n": 18
+      },
+      {
+        "band_low_pct": -10,
+        "band_high_pct": -5,
+        "n": 19
+      },
+      {
+        "band_low_pct": -5,
+        "band_high_pct": 0,
+        "n": 17
+      },
+      {
+        "band_low_pct": 0,
+        "band_high_pct": 5,
+        "n": 13
+      },
+      {
+        "band_low_pct": 5,
+        "band_high_pct": 10,
+        "n": 10
+      },
+      {
+        "band_low_pct": 10,
+        "band_high_pct": 20,
+        "n": 13
+      },
+      {
+        "band_low_pct": 20,
+        "band_high_pct": 40,
+        "n": 12
+      },
+      {
+        "band_low_pct": 40,
+        "band_high_pct": null,
+        "n": 9
+      }
+    ]
+  },
+  "calibration": [
+    {
+      "bucket": "[0.0,0.2)",
+      "n": 0,
+      "mean_pred": null,
+      "observed": null,
+      "ci95_low": null,
+      "ci95_high": null
+    },
+    {
+      "bucket": "[0.2,0.4)",
+      "n": 195,
+      "mean_pred": 0.3681,
+      "observed": 0.4205,
+      "ci95_low": 0.3698,
+      "ci95_high": 0.5632
+    },
+    {
+      "bucket": "[0.4,0.6)",
+      "n": 923,
+      "mean_pred": 0.4642,
+      "observed": 0.4735,
+      "ci95_low": 0.4156,
+      "ci95_high": 0.5281
+    },
+    {
+      "bucket": "[0.6,0.8)",
+      "n": 1,
+      "mean_pred": 0.6042,
+      "observed": 1.0,
+      "ci95_low": null,
+      "ci95_high": null
+    },
+    {
+      "bucket": "[0.8,1.0]",
+      "n": 0,
+      "mean_pred": null,
+      "observed": null,
+      "ci95_low": null,
+      "ci95_high": null
+    }
+  ],
+  "endpoint_map": {
+    "headline": "11 endpoint families called: 1 feeds model v1, 2 run gates and rules (plus market_chart/range in a dual role), 8 are context.",
+    "feeds_model": [
+      "coins/{id}/market_chart/range"
+    ],
+    "gates_and_rules": [
+      "coins/markets",
+      "coins/{id}"
+    ],
+    "context": [
+      "coins/{id}/ohlc",
+      "GeckoTerminal onchain (token, pools, new_pools)",
+      "Onchain trades",
+      "coins/{id}/tickers",
+      "global",
+      "exchanges",
+      "search/trending",
+      "coins/categories"
+    ]
+  },
+  "frozen_universe_note": "Universe frozen at 4 December 2026: 190 native tokens. Measured survivorship 4-7 Dec: 7 in, 7 out (~3.7% in 3 days); the frozen universe is not updated."
+}
