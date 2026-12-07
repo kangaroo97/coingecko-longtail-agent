@@ -171,7 +171,7 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   `RESOLUTION-RULES.md` and `stage3-results.json`.
 - Data/results committed for audit: `universe-filters-aggregate.json` (counts and bands only — per-token data removed 2026-12-07),
   `backtest-results.json`, `calibration-table.csv`,
-  `predictions-test.csv`, `stage3-results.json`. The raw panel cache
+  `stage3-results.json`. (`predictions-test.csv` was removed from the public tree in `b520f9b`.) The raw panel cache
   (`cache-slice2/`, ~16 MB) is not committed; rebuild it with
   `fetch_history.py`.
 
