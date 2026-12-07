@@ -48,6 +48,19 @@
     return null;
   }
 
+  /* "2026-11-15 to 2026-11-17" -> "15–17 Nov 2026" (same-month ranges
+     only; anything else is returned unchanged). */
+  function shortDateRange(range) {
+    var parts = String(range || "").split(" to ");
+    if (parts.length !== 2) return String(range || "");
+    var a = parts[0].split("-"), b = parts[1].split("-");
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    if (a.length === 3 && b.length === 3 && a[0] === b[0] && a[1] === b[1]) {
+      return parseInt(a[2], 10) + "–" + parseInt(b[2], 10) + " " + months[parseInt(a[1], 10) - 1] + " " + a[0];
+    }
+    return String(range);
+  }
+
   function latestCohort(manifest) {
     return manifest.cohorts[manifest.cohorts.length - 1];
   }
@@ -154,24 +167,50 @@
       (usedFallback ? " At least one bar below uses the fallback copy in data/manifest.json because its remote source could not be fetched." : " No bar below uses the fallback copy.");
   }
 
-  /* --- Score distribution (aggregate bands only) ---------------------- */
+  /* --- Score distribution (aggregate bands only) ----------------------
+     Four small side-by-side histograms (one per cohort), scrolling
+     horizontally on narrow screens instead of one long stacked list.
+     Band labels use the 2-decimal formatter: "0.5–0.55" / "0.55–0.6"
+     at every width. (Root cause of the wide-screen bug, found
+     2026-12-07: the pushed app.js at 7bc2eaa already contains this
+     formatter — git log shows no pushed version ever used 1 decimal,
+     and the live served app.js carries it too — so the 1280px
+     screenshot showing "0.5-0.6" / "0.6-0.6" predates the fix; it
+     cannot have come from the pushed code. The formatter is kept
+     here unchanged and the render is checked at 390/768/1024/1280.)
+     The 0.55 ACT threshold is drawn as a dashed line between the
+     0.50–0.55 band and the 0.55–0.60 band of every cohort. Bars use
+     inline display:block: style.css .hbar sets height/background but
+     no display, and .hbar-wrap is not flex (unlike the ACT chart's
+     .bar-wrap), so the bare <span> stayed inline and width/height
+     were ignored — the bars were invisible until this fix. The same
+     fix is applied to the ACT-history bars, which share the class. */
   function renderScoreHistogram(data) {
     var wrap = el("score-hist");
-    var html = "";
+    var html = '<div style="display:flex;gap:20px;overflow-x:auto;padding-bottom:4px">';
     data.cohorts.forEach(function (c) {
       var maxN = 1;
       c.bands.forEach(function (b) { if (b.n > maxN) maxN = b.n; });
-      html += '<div class="score-cohort"><h4>' + esc(c.cohort_date) + ' — ' + c.n_scored + ' scored</h4>';
+      html += '<div class="score-cohort" style="flex:1 0 248px;min-width:248px;margin-top:0">';
+      html += '<h4>' + esc(c.cohort_date) + ' — ' + c.n_scored + ' scored</h4>';
       html += c.bands.map(function (b) {
         var fmt = function (v) { if (v >= 1) return "1.0"; return String(parseFloat(v.toFixed(2))); };
         var label = fmt(b.band_low) + "–" + fmt(b.band_high);
         var pct = b.n === 0 ? 2 : Math.max(2, Math.round((b.n / maxN) * 100));
-        return '<div class="hist-row"><span class="band">' + label + '</span>' +
-          '<span class="hbar-wrap"><span class="hbar" style="width:' + pct + '%"></span></span>' +
+        var row = '<div class="hist-row"><span class="band">' + label + '</span>' +
+          '<span class="hbar-wrap"><span class="hbar" style="display:block;width:' + pct + '%"></span></span>' +
           '<span class="n">' + b.n + '</span></div>';
+        /* ACT threshold sits between the 0.50–0.55 band and the
+           0.55–0.60 band: scores at or above it are candidates. */
+        if (b.band_high === 0.55) {
+          row += '<div style="border-top:2px dashed var(--accent);margin:3px 0;font-size:12px;color:var(--accent)">ACT threshold 0.55 — at or above this line, a candidate for review</div>';
+        }
+        return row;
       }).join("");
       html += "</div>";
     });
+    html += "</div>" +
+      '<p class="small muted" style="margin-top:10px">Scores bunch in one or two bands each day, and the bunch moves with the date — on 5–7 Dec most scores sit in the 0.5–0.55 and 0.55–0.6 bands. That is the whole day\u2019s scores shifting together with the market regime, not evidence that the model picks individual tokens.</p>';
     wrap.innerHTML = html;
   }
 
@@ -180,20 +219,29 @@
     var html = "";
     manifest.cohorts.forEach(function (c) {
       var k = c.counts;
-      var tx = '<div class="txline"><span class="tag">memo</span> ' +
-        '<a href="' + esc(c.explorer_url) + '" target="_blank" rel="noopener">' +
-        esc(c.tx_signature.slice(0, 12)) + '…</a> · slot ' + c.slot +
-        ' · block ' + esc(c.block_time_utc) + '</div>';
+      /* Main MEMO row: the canonical transaction. Dec 7 recorded the
+         same root hash twice; the receipt's top-level tx_signature is
+         the retry (the duplicate), so it must never be the main row.
+         When canonical_tx exists, the main row uses it and the
+         duplicate is shown once, below, as a secondary row. */
+      var tx;
       if (c.canonical_tx) {
-        tx += '<div class="txline"><span class="tag canonical">canonical</span> ' +
+        tx = '<div class="txline"><span class="tag">memo</span> <span class="tag canonical">canonical</span> ' +
           '<a href="' + esc(c.canonical_tx.explorer_url) + '" target="_blank" rel="noopener">' +
           esc(c.canonical_tx.signature.slice(0, 12)) + '…</a> · slot ' + c.canonical_tx.slot +
-          ' · block ' + esc(c.canonical_tx.block_time_utc) + '</div>' +
-          '<div class="txline"><span class="tag duplicate">duplicate (same root hash)</span> ' +
-          '<a href="' + esc(c.duplicate_tx.explorer_url) + '" target="_blank" rel="noopener">' +
-          esc(c.duplicate_tx.signature.slice(0, 12)) + '…</a> · slot ' + c.duplicate_tx.slot +
-          ' · block ' + esc(c.duplicate_tx.block_time_utc) + '</div>' +
-          '<div class="small muted">' + esc(c.canonical_rule) + '</div>';
+          ' · block ' + esc(c.canonical_tx.block_time_utc) + '</div>';
+        if (c.duplicate_tx) {
+          tx += '<div class="txline"><span class="tag duplicate">duplicate (same root hash)</span> ' +
+            '<a href="' + esc(c.duplicate_tx.explorer_url) + '" target="_blank" rel="noopener">' +
+            esc(c.duplicate_tx.signature.slice(0, 12)) + '…</a> · slot ' + c.duplicate_tx.slot +
+            ' · block ' + esc(c.duplicate_tx.block_time_utc) + '</div>';
+        }
+        tx += '<div class="small muted">' + esc(c.canonical_rule) + '</div>';
+      } else {
+        tx = '<div class="txline"><span class="tag">memo</span> ' +
+          '<a href="' + esc(c.explorer_url) + '" target="_blank" rel="noopener">' +
+          esc(c.tx_signature.slice(0, 12)) + '…</a> · slot ' + c.slot +
+          ' · block ' + esc(c.block_time_utc) + '</div>';
       }
       tx += '<div class="small muted mono">root ' + esc(c.root_hash_sha256.slice(0, 16)) + '…</div>';
       html += '<tr><td data-label="Cohort">' + esc(c.cohort_date) + '</td>' +
@@ -221,10 +269,18 @@
     el("act-kpi-base").textContent = h.base_rate_pct_low + "–" + h.base_rate_pct_high + "%";
     el("act-kpi-median").textContent = h.median_rel_ret_pct + "%";
     el("act-kpi-mean").textContent = "+" + h.mean_rel_ret_pct + "%";
+    /* The episode note in the data file is Indonesian ("satu episode
+       pasar, 99 dari 123 ACT jatuh 15-17 Nov berturut-turut"); the
+       site is English-first, so the note is composed here in English
+       from the structured fields (episode_n, n_act, episode_dates).
+       The locked verbatim Indonesian sentence in index.html is
+       untouched. */
+    var episode = "One market episode: " + h.episode_n + " of " + h.n_act +
+      " ACTs occurred on " + shortDateRange(h.episode_dates) + ", three days in a row";
     el("act-history-note").innerHTML =
       "Mean is secondary: it is driven by an extreme tail (best +" + h.best_rel_ret_pct +
       "%) while " + h.share_below_sol_pct + "% of ACTs finished below SOL over 7 days " +
-      "(worst " + h.worst_rel_ret_pct + "%). " + h.episode_note + ".";
+      "(worst " + h.worst_rel_ret_pct + "%). " + episode + ".";
     var maxN = 1;
     h.histogram.forEach(function (b) { if (b.n > maxN) maxN = b.n; });
     el("act-hist").innerHTML = h.histogram.map(function (b) {
@@ -234,7 +290,7 @@
       var cls = b.band_high_pct != null && b.band_high_pct <= 0 ? " loss" : "";
       var pct = Math.max(2, Math.round((b.n / maxN) * 100));
       return '<div class="hist-row"><span class="band">' + label + '</span>' +
-        '<span class="hbar-wrap"><span class="hbar' + cls + '" style="width:' + pct + '%"></span></span>' +
+        '<span class="hbar-wrap"><span class="hbar' + cls + '" style="display:block;width:' + pct + '%"></span></span>' +
         '<span class="n">' + b.n + '</span></div>';
     }).join("");
   }

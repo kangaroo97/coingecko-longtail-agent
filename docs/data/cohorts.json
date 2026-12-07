@@ -6,7 +6,7 @@
     "local build/predictions-YYYY-MM-DD.json, score_p BANDS ONLY for score-histogram.json",
     "RESOLUTION-RULES.md (frozen: resolution point t+7, earliest fetch t+8)"
   ],
-  "snapshot_label": "snapshot per 15 Desember",
+  "snapshot_label": "snapshot through 15 Dec",
   "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
   "skill_detail": {
     "test_set_brier_skill": {

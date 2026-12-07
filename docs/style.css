@@ -1,5 +1,9 @@
 /* ProofOfNo — Agent Console theme. Mobile-first, single column.
-   No horizontal scroll at 390px. Touch targets >= 44px. */
+   No horizontal scroll at 390px. Touch targets >= 44px.
+   TYPOGRAPHY: exactly ONE font family on the whole site — the system
+   sans stack below (--font). No second family anywhere: hashes, code
+   and bucket labels use the same family (distinguished by weight and
+   colour, never by a different typeface). */
 :root {
   --bg: #0b0e13;
   --surface: #131722;
@@ -13,7 +17,7 @@
   --green: #58c98a;
   --amber: #e0a83c;
   --red: #e56b6b;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -21,78 +25,122 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
+  overflow-x: hidden;
 }
+img, svg { max-width: 100%; }
 a { color: var(--accent); }
 a:visited { color: #9db8e8; }
-.page { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+a:focus-visible, button:focus-visible, summary:focus-visible,
+.chip:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.page { max-width: 680px; margin: 0 auto; padding: 0 16px 72px; min-width: 0; }
 @media (min-width: 900px) { .page { max-width: 960px; } }
 
-/* Header */
-header.site { padding: 20px 0 8px; border-bottom: 1px solid var(--border); }
-.wordmark { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; margin: 0; }
+/* Touch targets: every interactive element is at least 44px tall.
+   Buttons, chips, accordion headers and list links are covered here;
+   inline text links inside paragraphs keep their line height but
+   links that stand as list/tracker/footer items get the full target. */
+button, .btn, .chip, summary { min-height: 44px; }
+button, .btn {
+  font-family: var(--font);
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Header — hierarchy: wordmark (32) > tagline (15) > skill label > body (16) */
+header.site { padding: 24px 0 12px; border-bottom: 1px solid var(--border); }
+.wordmark { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin: 0; line-height: 1.15; }
 .wordmark .no { color: var(--red); }
-.tagline { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
-.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tagline { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .badge {
-  display: inline-block; padding: 4px 10px; border: 1px solid var(--border);
+  display: inline-flex; align-items: center; min-height: 28px;
+  padding: 4px 10px; border: 1px solid var(--border);
   border-radius: 999px; font-size: 13px; color: var(--muted);
 }
 .badge.snap { color: var(--amber); border-color: var(--accent-dim); }
-.badge.preview { color: #f0c674; border-color: var(--amber); }
+/* "Preview build, not final" — small but visible: bold amber text, never hidden. */
+.badge.preview { color: #f0c674; border-color: var(--amber); font-weight: 700; }
 .cg-logo { height: 18px; width: auto; vertical-align: -4px; margin-right: 2px; }
+/* Skill label: always visible, directly under the header badges. */
 .skill {
-  margin-top: 12px; padding: 10px 12px; background: var(--surface);
+  margin-top: 14px; padding: 12px 14px; background: var(--surface);
   border: 1px solid var(--border); border-left: 3px solid var(--amber);
-  border-radius: 6px; font-size: 14px;
+  border-radius: 6px; font-size: 14px; line-height: 1.55;
 }
-.skill strong { display: block; font-size: 13px; color: var(--amber); text-transform: uppercase; letter-spacing: 0.04em; }
-.agent-def { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
-.attrib { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.skill strong { display: block; font-size: 13px; color: var(--amber); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+.skill-label { font-weight: 600; color: var(--text); }
+.agent-def { margin: 14px 0 0; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.attrib { font-size: 14px; font-weight: 600; color: var(--muted); margin: 12px 0 0; line-height: 1.5; }
+.attrib a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 6px 2px; vertical-align: middle;
+}
 
-/* Sections */
-section.panel { margin-top: 28px; padding-top: 4px; }
-section.panel > h2 { font-size: 21px; margin: 0 0 6px; letter-spacing: -0.2px; }
-section.panel > .lede { color: var(--muted); margin: 0 0 14px; font-size: 15px; }
+/* Sections — generous whitespace: 32px between panels, 18px card padding. */
+section.panel { margin-top: 32px; padding-top: 4px; }
+section.panel > h2 { font-size: 22px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.2px; }
+section.panel > h3 { font-size: 18px; line-height: 1.35; margin: 20px 0 6px; }
+section.panel > .lede { color: var(--muted); margin: 0 0 16px; font-size: 15px; line-height: 1.6; }
 .card {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 10px; padding: 16px; margin-top: 12px;
+  border-radius: 10px; padding: 18px; margin-top: 14px;
 }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-.card p { margin: 6px 0; }
+.card h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.card p { margin: 8px 0; }
 .muted { color: var(--muted); }
-.small { font-size: 13px; }
-.mono { font-family: var(--mono); font-size: 13px; word-break: break-all; }
+.small { font-size: 13px; line-height: 1.55; }
+/* Hashes / code: SAME font family as everything else (one-family rule);
+   distinguished by weight + colour, and broken anywhere so they never overflow. */
+.mono { font-family: var(--font); font-weight: 600; font-size: 13px; word-break: break-all; overflow-wrap: anywhere; }
 .locked { font-style: italic; }
 
 /* Hero */
-.hero-sentence { font-size: 20px; line-height: 1.45; margin: 18px 0 8px; font-weight: 600; }
-.hero-user { font-size: 16px; color: var(--muted); margin: 0 0 16px; }
-.funnel { display: flex; flex-direction: column; gap: 0; margin: 8px 0; }
+.hero-sentence { font-size: 20px; line-height: 1.45; margin: 20px 0 10px; font-weight: 600; }
+.hero-user { font-size: 16px; color: var(--muted); margin: 0 0 18px; line-height: 1.6; }
+/* Funnel: card-framed, always-visible hero block. Numbers are the
+   largest type on the page after the wordmark. */
+.funnel {
+  display: flex; flex-direction: column; gap: 0; margin: 10px 0;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 6px 14px;
+}
 .funnel-step {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-  padding: 12px 4px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: 4px 12px; min-width: 0;
+  padding: 14px 2px; border-bottom: 1px solid var(--border);
 }
 .funnel-step:last-child { border-bottom: none; }
-.funnel-step .label { font-size: 15px; }
-.funnel-step .num { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.funnel-step .label { font-size: 15px; font-weight: 600; flex: 1 1 auto; min-width: 0; line-height: 1.45; }
+.funnel-step .num {
+  font-size: 30px; font-weight: 800; line-height: 1.15;
+  font-variant-numeric: tabular-nums; text-align: right;
+  overflow-wrap: anywhere; flex: none; max-width: 100%;
+}
+.funnel-step.act { background: var(--surface-2); margin: 0 -14px; padding-left: 16px; padding-right: 16px; border-radius: 0 0 12px 12px; }
 .funnel-step.act .num { color: var(--green); }
-.funnel-step .sub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
-.two-nos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+.funnel-step .sub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; line-height: 1.5; }
+.two-nos { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 640px) { .two-nos { grid-template-columns: 1fr 1fr; } }
-.no-box { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface); }
-.no-box h3 { margin: 0 0 4px; font-size: 16px; }
+.no-box { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: var(--surface); }
+.no-box h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.35; }
 .no-box.refused h3 { color: var(--red); }
 .no-box.abstain h3 { color: var(--amber); }
-.no-box .big { font-size: 28px; font-weight: 800; }
-.regime-note { margin-top: 14px; font-size: 15px; }
+.no-box .big { font-size: 28px; font-weight: 800; line-height: 1.15; }
+.no-box p { margin: 6px 0 0; line-height: 1.6; }
+.regime-note { margin-top: 16px; font-size: 15px; line-height: 1.6; }
 .regime-note strong { color: var(--green); }
 
-/* Bar chart */
-.chart { margin-top: 8px; }
-.chart-row { display: flex; align-items: flex-end; gap: 10px; min-height: 44px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+/* Bar chart (ACT per day — always visible) */
+.chart { margin-top: 10px; }
+.chart-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px 0; border-bottom: 1px solid var(--border); }
 .chart-row .date { width: 86px; flex: none; font-size: 14px; color: var(--muted); }
 .chart-row .bar-wrap { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .chart-row .bar {
@@ -103,45 +151,93 @@ section.panel > .lede { color: var(--muted); margin: 0 0 14px; font-size: 15px; 
 .chart-row .bar.pending { background: repeating-linear-gradient(45deg, var(--surface-2), var(--surface-2) 6px, var(--border) 6px, var(--border) 12px); }
 .chart-row .val { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chart-row .val.pending { color: var(--faint); font-weight: 400; }
-.chart-caption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.chart-caption { font-size: 14px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
+
+/* Verification panel (planned) — big primary button, full width on mobile. */
+.verify-panel {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px; margin-top: 14px;
+}
+.verify-panel h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.verify-panel p { margin: 8px 0; line-height: 1.6; }
+.verify-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px; padding: 14px 20px; margin-top: 12px;
+  background: var(--accent-dim); color: #fff; font-size: 17px; font-weight: 700;
+  border: 1px solid var(--accent); border-radius: 10px; cursor: pointer;
+}
+.verify-btn:hover { background: var(--accent); color: #0b0e13; }
+.verify-btn:disabled { opacity: 0.55; cursor: wait; }
+.verify-status { font-size: 15px; font-weight: 700; margin-top: 12px; line-height: 1.5; }
+.verify-status.match { color: var(--green); }
+.verify-status.mismatch { color: var(--red); }
+
+/* Accordion (<details>) — folded content is clearly expandable:
+   full-width 48px header, visible chevron, open state tinted. */
+details.accordion {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; margin-top: 12px; overflow: hidden;
+}
+details.accordion summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 48px; padding: 12px 16px; cursor: pointer;
+  font-size: 16px; font-weight: 700; line-height: 1.4; list-style: none;
+}
+details.accordion summary::-webkit-details-marker { display: none; }
+details.accordion summary::after {
+  content: "+"; flex: none; font-size: 22px; font-weight: 700;
+  color: var(--accent); line-height: 1;
+}
+details.accordion[open ] summary::after { content: "−"; }
+details.accordion[open ] summary { background: var(--surface-2); border-bottom: 1px solid var(--border); }
+details.accordion .accordion-body { padding: 14px 16px; font-size: 15px; line-height: 1.6; }
+details.accordion .accordion-body p { margin: 8px 0; }
 
 /* Filters + decision cards */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .chip {
-  min-height: 44px; padding: 8px 14px; border-radius: 999px;
+  min-height: 44px; padding: 10px 16px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--surface);
   color: var(--text); font-size: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
 }
 .chip[aria-pressed="true"] { background: var(--accent-dim); border-color: var(--accent); color: #fff; }
-.decision-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+.decision-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 640px) { .decision-list { grid-template-columns: 1fr 1fr; } }
-.token-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-.token-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.token-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; min-width: 0; }
+.token-card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .token-card .name { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
 .token-card .sym { color: var(--muted); font-size: 13px; }
+.token-card a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px;
+}
 .verdict { flex: none; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 9px; border-radius: 999px; }
 .verdict.ABSTAIN { color: var(--amber); border: 1px solid var(--amber); }
 .verdict.REFUSED { color: var(--red); border: 1px solid var(--red); }
 .verdict.ACT { color: var(--green); border: 1px solid var(--green); }
-.token-card .reason { margin: 8px 0 4px; font-size: 15px; }
-.token-card dl { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-.token-card dl div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid var(--border); }
+.token-card .reason { margin: 10px 0 4px; font-size: 15px; line-height: 1.6; }
+.token-card dl { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.token-card dl div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--border); }
 .token-card dl dt { flex: none; }
 .token-card dl dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
 .empty-state {
   border: 1px dashed var(--border); border-radius: 10px; padding: 20px 16px;
-  color: var(--muted); margin-top: 12px;
+  color: var(--muted); margin-top: 12px; line-height: 1.6;
 }
 .notice {
   border: 1px solid var(--accent-dim); background: var(--surface);
-  border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-size: 14px;
+  border-radius: 10px; padding: 16px; margin-top: 12px; font-size: 14px; line-height: 1.6;
 }
 .notice strong { color: var(--accent); }
 
-/* Tracker */
+/* Tracker — always visible; on mobile each row is a card, and every
+   explorer link is a full 44px touch target. */
 table.tracker { width: 100%; border-collapse: collapse; font-size: 14px; }
-table.tracker th, table.tracker td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.tracker th, table.tracker td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
 table.tracker th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+table.tracker a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px;
+}
 .status { font-weight: 700; }
 .status.waiting { color: var(--amber); }
 .status.done { color: var(--green); }
@@ -149,37 +245,38 @@ table.tracker th { color: var(--muted); font-size: 13px; text-transform: upperca
 @media (max-width: 640px) {
   table.tracker, table.tracker tbody, table.tracker tr, table.tracker td { display: block; width: 100%; }
   table.tracker thead { display: none; }
-  table.tracker tr { border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; padding: 6px 12px; }
+  table.tracker tr { border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; padding: 8px 12px; }
   table.tracker td { border-bottom: none; padding: 4px 0; }
   table.tracker td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.04em; }
 }
-.txline { font-size: 13px; margin: 4px 0; }
+.txline { font-size: 13px; margin: 4px 0; line-height: 1.5; }
 .txline .tag { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 .txline .tag.canonical { color: var(--green); }
 .txline .tag.duplicate { color: var(--amber); }
 
 /* Score distribution by cohort */
-.score-cohort { margin-top: 16px; }
-.score-cohort h4 { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.score-cohort { margin-top: 18px; }
+.score-cohort h4 { margin: 0 0 8px; font-size: 15px; color: var(--muted); line-height: 1.4; }
 
 /* Histogram */
-.hist { margin-top: 8px; }
-.hist-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; }
-.hist-row .band { width: 118px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-.hist-row .hbar-wrap { flex: 1; }
+.hist { margin-top: 10px; }
+.hist-row { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 14px; min-height: 28px; }
+.hist-row .band { width: 118px; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; line-height: 1.4; }
+.hist-row .hbar-wrap { flex: 1; min-width: 0; }
 .hist-row .hbar { height: 18px; border-radius: 3px; background: var(--accent-dim); min-width: 2px; }
 .hist-row .hbar.loss { background: #7a4a4a; }
-.hist-row .n { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
-.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.hist-row .n { width: 28px; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 400px) { .hist-row .band { width: 96px; font-size: 13px; } }
+.kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 640px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
-.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface); }
-.kpi .v { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.kpi .k { font-size: 13px; color: var(--muted); }
+.kpi { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface); min-width: 0; }
+.kpi .v { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; overflow-wrap: anywhere; }
+.kpi .k { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
 /* Calibration (stacked rows on mobile) */
-.cal-row { border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px; background: var(--surface); font-size: 14px; }
-.cal-row .bucket { font-weight: 700; font-family: var(--mono); font-size: 14px; }
-.cal-row dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 8px 0 0; }
+.cal-row { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; background: var(--surface); font-size: 14px; line-height: 1.55; }
+.cal-row .bucket { font-weight: 700; font-family: var(--font); font-size: 14px; }
+.cal-row dl { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; margin: 10px 0 0; }
 .cal-row dt { color: var(--muted); font-size: 13px; }
 .cal-row dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
 @media (min-width: 640px) {
@@ -188,15 +285,25 @@ table.tracker th { color: var(--muted); font-size: 13px; text-transform: upperca
 }
 
 /* Methodology */
-.endpoint-group { margin-top: 10px; }
-.endpoint-group h4 { margin: 0 0 4px; font-size: 15px; }
-.endpoint-group ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
-.endpoint-group code, code.inline { font-family: var(--mono); font-size: 13px; color: var(--text); }
+.endpoint-group { margin-top: 12px; }
+.endpoint-group h4 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.endpoint-group ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.endpoint-group li { margin: 2px 0; }
+.endpoint-group code, code.inline { font-family: var(--font); font-weight: 600; font-size: 13px; color: var(--text); overflow-wrap: anywhere; }
 blockquote {
-  margin: 12px 0; padding: 12px 14px; border-left: 3px solid var(--accent-dim);
-  background: var(--surface); border-radius: 0 6px 6px 0; font-size: 15px;
+  margin: 14px 0; padding: 14px 16px; border-left: 3px solid var(--accent-dim);
+  background: var(--surface); border-radius: 0 6px 6px 0; font-size: 15px; line-height: 1.6;
 }
-footer.site { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-footer.site p { margin: 8px 0; }
-.data-note { font-size: 13px; color: var(--faint); margin-top: 16px; }
+/* Standalone links in small notes (attribution / repo links) are
+   destinations, not mid-sentence text: full 44px targets too. */
+.small a, .data-note a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px;
+}
+footer.site { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); line-height: 1.6; }
+footer.site p { margin: 10px 0; }
+/* Footer links are list-style destinations: full 44px targets. */
+footer.site a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px;
+}
+.data-note { font-size: 13px; color: var(--faint); margin-top: 18px; line-height: 1.55; }
 .hidden { display: none !important; }

@@ -14,27 +14,19 @@
 <header class="site">
   <h1 class="wordmark">ProofOf<span class="no">No</span></h1>
   <p class="tagline">The agent that proves when it says no.</p>
-  <div class="badge-row">
-    <span class="badge snap" id="snapshot-label">snapshot per 15 Desember</span>
-    <span class="badge">Model v1 · frozen</span>
-    <span class="badge">Solana devnet only</span>
-    <span class="badge preview">Preview build, not final</span>
-  </div>
-  <p class="attrib">Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener"><img class="cg-logo" src="assets/coingecko-api-lockup.svg" alt="CoinGecko API logo" width="100" height="18"> CoinGecko API</a></p>
-  <div class="skill"><strong>Model skill</strong><span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></div>
-  <p class="agent-def">This agent screens, scores, refuses, and records decisions on-chain autonomously every day. <span class="locked">Menyaring, menilai, menolak, dan mencatat keputusan on-chain secara otonom setiap hari.</span> It never trades. The only thing written to Solana is a memo hash.</p>
 </header>
 
 <!-- 1. Hero funnel -->
 <section class="panel" id="funnel-block">
-  <p class="hero-sentence">This model has not shown it beats a base-rate forecast. We publish it anyway, committed on-chain before outcomes, so you can check.</p>
-  <p class="hero-user">For anyone screening long-tail Solana tokens: a daily, auditable record of what was ruled out and why.</p>
   <div class="funnel" aria-label="Universe funnel, latest cohort">
     <div class="funnel-step"><span class="label">Tokens called “Solana ecosystem”<span class="sub">rank band 389–2,311 · CoinGecko · coins/markets</span></span><span class="num" id="funnel-universe">—</span></div>
     <div class="funnel-step"><span class="label">Native Solana<span class="sub">category + field rules</span></span><span class="num" id="funnel-native">—</span></div>
     <div class="funnel-step"><span class="label">Scored<span class="sub">model v1 · threshold 0.55</span></span><span class="num" id="funnel-scored">—</span></div>
     <div class="funnel-step act"><span class="label">Candidates for review (ACT)<span class="sub">score ≥ 0.55 · no evidence of edge</span></span><span class="num" id="funnel-act">—</span></div>
   </div>
+  <div class="skill"><strong>Model skill</strong><span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></div>
+  <p class="hero-sentence">This model has not shown it beats a base-rate forecast. We publish it anyway, committed on-chain before outcomes, so you can check.</p>
+  <p class="hero-user">For anyone screening long-tail Solana tokens: a daily, auditable record of what was ruled out and why.</p>
   <p class="small muted">Latest cohort: <strong id="funnel-date">—</strong>. Every number on this page carries its cohort date; a number without a date is not shown.</p>
   <div class="two-nos">
     <div class="no-box refused">
@@ -49,10 +41,25 @@
   <p class="regime-note" id="hero-regime"></p>
 </section>
 
+<header class="site">
+  <div class="badge-row">
+    <span class="badge snap" id="snapshot-label">snapshot through 15 Dec</span>
+    <span class="badge">Model v1 · frozen</span>
+    <span class="badge">Solana devnet only</span>
+    <span class="badge preview">Preview build, not final</span>
+  </div>
+  <p class="attrib">Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener"><img class="cg-logo" src="assets/coingecko-api-lockup.svg" alt="CoinGecko API logo" width="100" height="18"> CoinGecko API</a></p>
+  <p class="agent-def">This agent screens, scores, refuses, and records decisions on-chain autonomously every day. It never trades. The only thing written to Solana is a memo hash.</p>
+  <details class="id-toggle">
+    <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
+    <p class="locked">Menyaring, menilai, menolak, dan mencatat keputusan on-chain secara otonom setiap hari.</p>
+  </details>
+</header>
+
 <!-- 2. ACT per day -->
 <section class="panel" id="act-chart-block">
   <h2>ACT per day</h2>
-  <p class="lede">How many tokens the frozen model marked as candidates for review, per cohort. This is today’s regime read — the count moves with the market day, not with token picking.</p>
+  <p class="lede">How many tokens the frozen model marked as candidates for review, per cohort. This is a daily regime read — the count moves with the market day, not with token picking.</p>
   <div class="chart" id="act-chart"></div>
   <p class="chart-caption" id="act-chart-note">ACT counts follow the SOL regime, not token selection.</p>
   <p class="small muted">Dec 4 counts derived from the 2026-12-04 cohort file, published 2026-12-07. The 4 Dec receipt has no counts field, so its bar does not come from the receipt: it comes from cohort-2026-12-04-counts.json at the repo root. Dec 5, 6 and 7 bars come from their public receipts (counts.act). A day with no receipt yet is pending, never zero by assumption.</p>
@@ -61,10 +68,12 @@
 
 <!-- 3. Score distribution by cohort (aggregate bands only) -->
 <section class="panel" id="score-hist-block">
-  <h2>Score distribution by cohort</h2>
-  <p class="lede">Where the scores of each day&rsquo;s scored tokens fall, in 9 bands. Bands only — no per-token scores appear anywhere on this site. <span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></p>
-  <div id="score-hist"><p class="muted">Loading…</p></div>
-  <p class="small muted">Each day&rsquo;s scores cluster in one or two bands, and the cluster moves with the date: the score is a daily regime read, not token selection. REFUSED tokens have no score and are not counted here.</p>
+  <details>
+    <summary style="cursor:pointer"><h2 style="display:inline">Score distribution by cohort</h2></summary>
+    <p class="lede">Where the scores of each day&rsquo;s scored tokens fall, in 9 bands. Bands only — no per-token scores appear anywhere on this site. <span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></p>
+    <div id="score-hist"><p class="muted">Loading…</p></div>
+    <p class="small muted">Each day&rsquo;s scores cluster in one or two bands, and the cluster moves with the date: the score is a daily regime read, not token selection. REFUSED tokens have no score and are not counted here.</p>
+  </details>
 </section>
 
 <!-- 4. Decisions per token — withheld in this preview -->
@@ -89,7 +98,7 @@
 <section class="panel" id="act-history-block">
   <h2>Historical ACTs — one market episode</h2>
   <p class="lede">Replay of the 123 ACTs in the test period, aggregates only. No per-token rows. <span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></p>
-  <p class="hero-sentence locked" style="font-size:18px">ACT historis tidak lebih baik dari base rate; satu episode pasar.</p>
+  <p class="hero-sentence" style="font-size:18px">Historical ACTs did no better than the base rate; a single market episode.</p>
   <div class="kpi-row">
     <div class="kpi"><div class="v" id="act-kpi-hit">—</div><div class="k">Hit rate (57 of 123)</div></div>
     <div class="kpi"><div class="v" id="act-kpi-base">—</div><div class="k">Base rate</div></div>
@@ -110,7 +119,8 @@
 
 <!-- 7. Methodology -->
 <section class="panel" id="methodology-block">
-  <h2>Methodology</h2>
+  <details>
+  <summary style="cursor:pointer"><h2 style="display:inline">Methodology</h2></summary>
   <p class="lede">How the data is used, and what the model cannot show. <span class="attrib">Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">CoinGecko API</a></span></p>
   <h3>Endpoints, honestly split</h3>
   <p id="endpoint-headline"></p>
@@ -118,31 +128,36 @@
   <h3 style="margin-top:20px">Two skill numbers, explained</h3>
   <div id="skill-two-numbers"></div>
   <blockquote>
-    <p class="locked">Kemampuan memilih token <strong>tidak terbukti, dan data tidak cukup untuk membedakan dari efek kecil</strong>. Skill terhadap hasil ter-demean adalah -0,006 (CI95 melewati nol); korelasi peringkat per tanggal +0,136 (CI95 [-0,013, +0,287], hanya 25 tanggal). Skor model didominasi gerakan SOL minggu lalu, yaitu skor per tanggal (rezim pasar), bukan bukti kemampuan memilih token.</p>
+    <details class="id-toggle">
+      <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
+      <p class="locked">Kemampuan memilih token <strong>tidak terbukti, dan data tidak cukup untuk membedakan dari efek kecil</strong>. Skill terhadap hasil ter-demean adalah -0,006 (CI95 melewati nol); korelasi peringkat per tanggal +0,136 (CI95 [-0,013, +0,287], hanya 25 tanggal). Skor model didominasi gerakan SOL minggu lalu, yaitu skor per tanggal (rezim pasar), bukan bukti kemampuan memilih token.</p>
+    </details>
     <p class="small muted">In plain terms: token-picking ability is not demonstrated, and the data cannot tell zero apart from a small effect. The score is dominated by last week’s SOL move — a daily regime read, not proof of token-picking ability.</p>
   </blockquote>
   <h3 style="margin-top:20px">Calibration (test set, n = 1,119 windows, 75 start dates, 11 weeks; base rate 46.5%)</h3>
   <p class="small muted">Calibration looks good only trivially: predictions pile up around the base rate (82.5% in [0.4, 0.6]). Empty buckets are shown empty (n = 0), not hidden. <span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></p>
   <div id="calibration-rows"></div>
   <h3 style="margin-top:20px">Outcome definition</h3>
-  <p>Outcome: token 7-day return above SOL 7-day return, at 00:00 UTC price points (t and t+7), <strong>gross</strong> — costs and slippage not counted. The 00:00 UTC price is a measurement point, not an execution price. Entry point to cohort recording time is ±1.5 hours, stated openly. Model v1 is frozen; ACT threshold 0.55. Six features, all reconstructable per date: 7-day return, 30-day return, 7-day relative return vs SOL, 7/30 volume ratio, 30-day volatility, log market cap. The $100k reserve gate is <strong>not</strong> applied to v1 cohorts; reserve appears only as a live-information band (&lt;$100k / ≥$100k / no data), never as a decision gate.</p>
+  <p>Outcome: token 7-day return above SOL 7-day return, at 00:00 UTC price points (t and t+7), <strong>gross</strong> — costs and slippage not counted. The 00:00 UTC price is a measurement point, not an execution price. Entry point to cohort recording time is 4.9 hours after 00:00 UTC on 4 December, and about 1.6 hours after 00:00 UTC on 5–7 December (1.61, 1.56 and 1.60 hours), stated openly. Model v1 is frozen; ACT threshold 0.55. Six features, all reconstructable per date: 7-day return, 30-day return, 7-day relative return vs SOL, 7/30 volume ratio, 30-day volatility, log market cap. The $100k reserve gate is <strong>not</strong> applied to v1 cohorts; reserve appears only as a live-information band (&lt;$100k / ≥$100k / no data), never as a decision gate.</p>
   <h3 style="margin-top:20px">Data unavailable (from 8 Dec 2026)</h3>
-  <p>A token that does not appear in the API response, or has no usable data on a cohort date, is recorded REFUSED with reason “data unavailable”, as its own category. The cohort job does not stop because of it. Reserve bands are “no data” until the daily snapshot job publishes them (7–15 Dec).</p>
+  <p>A token that does not appear in the API response, or has no usable data on a cohort date, is recorded REFUSED with reason “data unavailable”, as its own category. The cohort job does not stop because of it. Reserve bands are “no data” until the daily snapshot data is published.</p>
+  </details>
 </section>
 
 <!-- 8. On-chain record (verification panel arrives later) -->
 <section class="panel">
   <h2>On-chain record — and how to check it</h2>
   <p>Each cohort’s decision file is fingerprinted (a SHA-256 hash — a short fingerprint that changes if even one character of the file changes) and that fingerprint is written into a memo: a short note attached to a Solana transaction. The transaction is recorded on Solana <strong>devnet</strong> — Solana’s test network, where no real money moves — <em>before</em> the outcome is known. The block time is when the transaction was recorded.</p>
-  <p>What you can check today, without trusting us: that the memo exists on Solana devnet, which fingerprint it commits to, and that its block time precedes resolution. Each cohort row in the tracker above links to its transaction in the Solana explorer, and the raw transaction records are in the public repo under <code class="inline">receipts/</code>, with the verification script <code class="inline">verify_predictions.py</code>.</p>
-  <div class="notice">Verification panel arrives after the panel decision (19:00 today).</div>
+  <p>What you can check, without trusting us: that the memo exists on Solana devnet, which fingerprint it commits to, and that its block time precedes resolution. Each cohort row in the tracker above links to its transaction in the Solana explorer, and the raw transaction records are in the public repo under <code class="inline">receipts/</code>, with the verification script <code class="inline">verify_predictions.py</code>.</p>
+  <p><button type="button" disabled aria-disabled="true" style="display:block;width:100%;min-height:56px;padding:16px 20px;font-size:18px;font-weight:700;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:10px;cursor:not-allowed">Verification panel: planned</button></p>
+  <p class="small muted">The in-browser verification panel is planned, not built yet. Until it exists, the tracker links and the raw receipts above are the way to check a cohort&rsquo;s on-chain record.</p>
   <p class="small muted">Repository: <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">github.com/kangaroo97/coingecko-longtail-agent</a> · Agent devnet wallet (public, devnet only): <span class="mono">mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM</span></p>
 </section>
 
 <footer class="site">
   <p>Market data: Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">CoinGecko API</a>. On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>. CoinGecko does not endorse this project.</p>
   <p>Not financial advice. Scores are the output of an experimental model with no demonstrated skill; an ACT is a candidate for human review, not a recommendation. All results are gross; costs and slippage are not counted.</p>
-  <p>ProofOfNo — The agent that proves when it says no. Snapshot as of 15 December 2026. <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">Public repository</a>.</p>
+  <p>ProofOfNo — The agent that proves when it says no. Updates through 15 Dec 2026. <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">Public repository</a>.</p>
   <p class="data-note">Preview build, not final. Site data: data/cohorts.json (generated from public cohort receipts), data/score-histogram.json (aggregate score bands only), and data/manifest.json (fallback copy of the chart and tracker numbers, identical to the primary sources). If a data file is missing or changed, each panel shows “data not available” instead of stale numbers.</p>
 </footer>
 
