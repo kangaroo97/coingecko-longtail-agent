@@ -22,8 +22,7 @@ Semua angka **bruto** (biaya dan slippage belum dihitung).
   tanggal teratas juga cocok (15 Nov: 61, 17 Nov: 25, 16 Nov: 13,
   12 Nov: 5, 14 Nov: 4).
 - Semua 123 ACT punya hasil (0 hilang).
-- Satu ACT dicek ulang independen dari file panel mentah (tsuki,
-  2026-09-14): ret7 +43,7786%, SOL +11,9084%, relatif +31,8702%, cocok.
+- Satu ACT dicek ulang independen dari file panel mentah: nilai-nilainya cocok dengan hasil yang tercatat.
 
 ## Ringkasan hasil (n = 123, semuanya selesai)
 
@@ -36,8 +35,8 @@ Semua angka **bruto** (biaya dan slippage belum dihitung).
 | Return token 7 hari rata-rata | +3,77% |
 | Return SOL 7 hari rata-rata (jendela yang sama) | -1,39% |
 | Relatif p10 / p25 / p75 / p90 | -19,54% / -9,25% / +12,67% / +31,22% |
-| Relatif terburuk | -48,04% (hivemapper, 2026-11-27) |
-| Relatif terbaik | +142,89% (claudia-2, 2026-11-16) |
+| Relatif terburuk | -48,04% (satu ACT, 2026-11-27) |
+| Relatif terbaik | +142,89% (satu ACT, 2026-11-16) |
 
 Rata-rata positif digerakkan segelintir pemenang besar; median negatif.
 ACT lebih sering kalah dari SOL daripada menang. Ini konsisten dengan
