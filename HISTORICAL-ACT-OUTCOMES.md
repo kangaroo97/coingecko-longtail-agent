@@ -6,9 +6,11 @@ Label wajib: **satu episode pasar, n efektif sangat kecil**.
 Dokumen ini melaporkan hasil nyata **seluruh** 123 ACT kadans harian pada
 periode uji (skor p ≥ 0,55, lolos proksi likuiditas volume 7 hari dan
 umur ≥ 30 hari, model v1 beku), termasuk yang rugi. Tidak ada pemilihan
-contoh. Data per ACT lengkap ada di `act-history-123.json` dan
-`act-history-123.csv`; skrip reproduksinya `act_outcomes.py`
-(repo publik) / `stage5_act_outcomes.py` (build lokal).
+contoh. Data per ACT lengkap (`act-history-123.json` dan
+`act-history-123.csv`) sudah dihapus dari pohon publik (2026-12-06,
+commit `b520f9b`); tabel agregat di dokumen ini tetap ada. Skrip
+reproduksinya `act_outcomes.py` (repo publik) /
+`stage5_act_outcomes.py` (build lokal).
 
 Definisi hasil: `ret7_fwd = harga[t+7]/harga[t] - 1` pada titik 00:00 UTC;
 hit = `ret7_fwd > sol_ret7_fwd`; relatif = `ret7_fwd - sol_ret7_fwd`.
