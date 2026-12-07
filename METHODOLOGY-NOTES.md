@@ -100,12 +100,15 @@ in the freeze file, and scoring used full precision; this was not a
 deliberate two-precision procedure. The frozen model and the scoring
 model are therefore not bit-identical. Measured effect
 (`receipts/CODEPATH-FIX-TEST-2026-12-05.json`): raw score
-differences at most 4.4e-05 (mean 5.3e-06); on 2026-12-05, 5 of 106
-written scores differ by exactly 0.0001 and decisions are identical
-190/190 (2026-12-04 control: decisions identical 190/190, written
-scores differ 7 of 190). For the denominators: 106 is the number of
-tokens scored on 2026-12-05, and 190 is the full universe processed
-on 2026-12-04. No decision changed: the nearest score to the 0.55
+differences at most 4.4e-05 (mean 5.3e-06); on 2026-12-05, decisions
+identical 190/190 and written scores identical 101/106 (scored
+tokens only); 5 written scores differ by exactly 0.0001
+(2026-12-04 control: decisions identical 190/190, written scores
+identical 98/105 (scored tokens only); 7 differ by exactly 0.0001).
+Denominators: written-score agreement is
+counted over scored tokens only (105 on 2026-12-04, 106 on
+2026-12-05, 106 on 2026-12-06) out of 190 total tokens processed
+each day; decisions are counted over all 190. No decision changed: the nearest score to the 0.55
 threshold on 2026-12-05 is 0.5495/0.5506, far outside the 4.4e-05
 effect. We do not describe v1 as fully frozen or fully verifiable
 while this gap stands. Wording note: the word "berbalik" appears in
