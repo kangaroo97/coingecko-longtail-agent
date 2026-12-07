@@ -123,7 +123,7 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   path (`CG_CACHE_DIR`).
 - `fetch_universe.py` — builds the 446-token universe (global rank
   389-2311) and applies both filters (category, field-based
-  multichain rule), writing `universe-filters.json` (190 native).
+  multichain rule), writing `universe-filters.json` (190 native) — retained locally in `build/`; removed from the public tree 2026-12-07 (see `universe-filters-aggregate.json`).
   Live-tested 2026-12-04 on a subset (universe fetch + 5 coin details,
   all HTTP 200); that test found and fixed a bug in the first repo
   version (missing `category=solana-ecosystem` filter). Live universe
@@ -169,7 +169,7 @@ responses. Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
   CI95 [-0.013, +0.287], 25 dates). The pre-registered diagnostic was
   run once and is not re-run; its procedure and results are in
   `RESOLUTION-RULES.md` and `stage3-results.json`.
-- Data/results committed for audit: `universe-filters.json`,
+- Data/results committed for audit: `universe-filters-aggregate.json` (counts and bands only — per-token data removed 2026-12-07),
   `backtest-results.json`, `calibration-table.csv`,
   `predictions-test.csv`, `stage3-results.json`. The raw panel cache
   (`cache-slice2/`, ~16 MB) is not committed; rebuild it with
@@ -245,7 +245,7 @@ export CG_CACHE_DIR="./cache-slice2"                          # optional
 Pipeline (each step reads the previous step's outputs):
 
 ```
-python3 fetch_universe.py     # -> universe-filters.json, cache-slice2/
+python3 fetch_universe.py     # -> universe-filters.json (local only, not committed), cache-slice2/
 python3 fetch_history.py      # -> cache-slice2/ panels, history-probes.json
 python3 model.py              # -> backtest-results.json, calibration-table.csv, predictions-test.csv
 python3 act_outcomes.py       # -> act-history-123.json / .csv (asserts vs stage3-results.json)
