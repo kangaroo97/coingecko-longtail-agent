@@ -243,6 +243,7 @@ export CG_CACHE_DIR="./cache-slice2"                          # optional
 ```
 
 Pipeline (each step reads the previous step's outputs):
+Run `fetch_universe.py` first (it needs a CoinGecko API key): it creates `universe-filters.json`, which is no longer in the public repo.
 
 ```
 python3 fetch_universe.py     # -> universe-filters.json (local only, not committed), cache-slice2/
