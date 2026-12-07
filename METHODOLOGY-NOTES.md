@@ -6,7 +6,7 @@ They implement Mr. Rush's fix 5 (2026-12-04). Frozen files
 
 ## Mandatory label beside every probability
 
-**skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)**
+**skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)** (not demonstrated)
 
 Every displayed probability, in the UI and in methodology text, appears
 together with this label. ACT is labeled "kandidat untuk ditinjau, tanpa
