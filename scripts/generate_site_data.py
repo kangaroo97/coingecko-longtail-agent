@@ -148,6 +148,7 @@ def main():
         day = date.fromisoformat(cohort_date)
         entry = {
             "cohort_date": cohort_date,
+            "file_ever_published": cohort_date == "2026-12-04",
             "model_version": receipt.get("model_version", "v1"),
             "counts": counts,
             "status": "waiting",
