@@ -1,0 +1,40 @@
+{
+  "cohort_date": "2026-12-07",
+  "model_version": "v1",
+  "predictions_file_status": "local only — not published (contains per-token feature values; see Data and license in README.md)",
+  "root_hash_sha256": "e44e582c0f273878c566905dc60bb85ee0d5671e812b6a20c511d1752e3b4056",
+  "memo_text": "coingecko-longtail cohort 2026-12-07 model v1 root sha256:e44e582c0f273878c566905dc60bb85ee0d5671e812b6a20c511d1752e3b4056",
+  "wallet_pubkey": "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+  "cluster": "devnet",
+  "recorded_at_utc": "2026-12-07T01:36:06.120662+00:00",
+  "note": "Kohort 2026-12-07: titik resolusi 2026-12-14T00:00:00Z; pengambilan harga resolusi paling awal 2026-12-15 00:00 UTC.",
+  "status": "CONFIRMED",
+  "tx_signature": "4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV",
+  "explorer_url": "https://explorer.solana.com/tx/4zosPJuxHSMG4jdJvFyihxuMP9pdkGDDUy9MSsV4kWPeNRnsj9NqeJ1nwXoeMdrYHTN1tD4LZ5QrTbuJ1GL13qwV?cluster=devnet",
+  "confirmation_status": "finalized",
+  "slot": 530299377,
+  "tx_err": null,
+  "block_time_utc": "2026-12-07T01:36:07+00:00",
+  "memo_verified_in_tx": true,
+  "counts": {
+    "total_tokens": 190,
+    "scored": 107,
+    "act": 7,
+    "abstain": 100,
+    "refused_total": 83,
+    "refused_liquidity": 66,
+    "refused_no_features": 17,
+    "refused_age": 0
+  },
+  "duplicate_memo_tx": {
+    "note": "Percobaan kirim pertama (attempt 1) gagal dengan RemoteDisconnected sebelum tanda tangan diterima, tetapi transaksinya ternyata sampai dan terkonfirmasi di devnet; percobaan kedua mengirim memo identik yang juga terkonfirmasi. Hash akar yang sama tercatat dua kali; bukan dua kohort berbeda.",
+    "first_attempt_signature": "4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG",
+    "first_attempt_explorer_url": "https://explorer.solana.com/tx/4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG?cluster=devnet",
+    "first_attempt_slot": 530299360,
+    "first_attempt_block_time_utc": "2026-12-07T01:36:02+00:00",
+    "first_attempt_memo_verified_in_tx": true,
+    "first_attempt_fee_lamports": 5000,
+    "recorded_signature_fee_lamports": 5000,
+    "total_fees_lamports": 10000
+  }
+}
