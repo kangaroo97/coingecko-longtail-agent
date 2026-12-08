@@ -310,9 +310,15 @@
       if (status === "resolved") {
         resolvedCount += 1;
         var r = c.resolution;
-        var resLine = r.resolved + ' resolved · ' + r.pending + ' pending' +
-          ((r.resolved_correct != null && r.resolved_incorrect != null)
-            ? ' · ' + r.resolved_correct + ' correct · ' + r.resolved_incorrect + ' incorrect' : '');
+        var resLine = r.resolved + ' resolved · ' + r.pending + ' pending';
+        if (r.outcome_by_decision) {
+          var obd = r.outcome_by_decision;
+          resLine += ' · ACT ' + obd.ACT.outcome_up + ' up / ' + obd.ACT.outcome_not_up + ' not up' +
+            ' · ABSTAIN ' + obd.ABSTAIN.outcome_up + ' up / ' + obd.ABSTAIN.outcome_not_up + ' not up';
+        }
+        if (r.base_rate != null) {
+          resLine += ' · base rate ' + (r.base_rate * 100).toFixed(1) + '%';
+        }
         statusHtml = '<span class="status resolved">resolved</span><br><span class="small">' + esc(resLine) + '</span>' +
           (r.outcome ? '<br><span class="small muted">' + esc(r.outcome) + '</span>' : '');
       } else if (status === "overdue") {
@@ -422,6 +428,573 @@
       " · " + esc(manifest.frozen_universe_note) + "</p>";
   }
 
+  /* --- Verify it yourself panel (SITE-PLAN §3) -------------------------
+     One panel, two states decided by data:
+     - RECOMPUTED (hash matches): only when the Dec 4 file is fetched
+       from the main-branch raw URL and its SHA-256 equals the memo
+       root AND the memo root equals the receipt and cohorts.json
+       roots. Green.
+     - RECORDED ON-CHAIN (block time checked): every other verified
+       row. Memo found on devnet, root read, block time checked
+       against the resolution point, aggregate receipt counts shown.
+       Neutral, never green.
+     - MISMATCH: amber, never green, both full hashes shown, the
+       option (c) record below it.
+     Fetch rule: the predictions file is fetched ONLY when
+     file_ever_published === true (true only for 2026-12-04; a
+     missing flag counts as false). Main-branch raw URL with a
+     cache-bust parameter (?v=<timestamp>) + cache: 'no-store'.
+     NEVER a SHA-pinned URL.
+     One getTransaction per click, one automatic retry, then stop
+     (the Dec 7 duplicate fallback is the one approved exception:
+     if the canonical RPC fails, the duplicate may be read, labelled).
+     No auto-verify on page load. The per-token decisions file is
+     never loaded or referenced anywhere in this panel. */
+  var RPC_URL = "https://api.devnet.solana.com";
+  var PREDICTIONS_URL = REPO_RAW + "predictions-2026-12-04.json";
+
+  /* Verbatim panel texts (SITE-PLAN §3 step 7; PANEL-FALLBACK-PLAN
+     §3.2, §3.3, §4.1). Do not reword. */
+  var EXPLAIN_200 = "What this panel checks: the root hash in the Solana memo, and whether it matches the root recomputed from the published file (4 December cohort only). The memo's block time precedes resolution, so the fingerprint of the decisions was committed before the outcomes were known.";
+  var EXPLAIN_404 = "What this panel checks: the root hash in the Solana memo, and that its block time precedes resolution. The 4 December file was removed from the public tree (earlier versions remain in the repository's git history), so the root cannot be recomputed. The fingerprint of the decisions was committed before the outcomes were known.";
+  var EXPLAIN_NEUTRAL = "What this panel checks: the root hash in the Solana memo, and that its block time precedes resolution. The fingerprint of the decisions was committed before the outcomes were known.";
+  var HONEST_46_200 = "For the 4-6 December cohorts, the on-chain root commits to the complete cohort file, which contained per-token feature values. The 5-6 December files were never published. What is published here for 5-6 December are the aggregate counts in the public receipts. The root for 5-6 December cannot be recomputed from anything published here.";
+  var HONEST_46_404 = "For the 4-6 December cohorts, the on-chain root commits to the complete cohort file, which contained per-token feature values. The 4 December file was removed from the public tree (earlier versions remain in the repository's git history); the 5-6 December files were never published. What is published here are the aggregate counts in the public receipts. The root therefore cannot be recomputed from anything published here.";
+  var HONEST_715 = "For this cohort, the complete file was never published. The on-chain root commits to it. What is published here are the aggregate counts in the public receipts. The root cannot be recomputed from anything published here.";
+  var LICENSE_SENTENCE = "Under CoinGecko's licence we cannot publish per-token feature values, so your browser cannot recompute this root from raw inputs. What you can check: the memo exists on Solana devnet, which root it commits to, and that its block time precedes resolution. What you cannot check: that the unpublished inputs produce these scores.";
+  var WHY_NOT_RECOMPUTABLE = "The root is the SHA-256 of the complete cohort file, which contains per-token feature values we cannot publish. What is published here are only the aggregate counts in the public receipts, so the root cannot be recomputed from anything published here. Do not expect any published hash to match the root.";
+  var WHAT_PANEL_PROVES = "This panel proves the memo exists, which root it commits to, and that it was recorded before resolution. It does not prove that the unpublished inputs produce these scores, or that the model has any skill. Model skill: not demonstrated (BSS +0.002; 95% CI includes zero).";
+  var RPC_UNREACHABLE = "RPC devnet tidak dapat dijangkau dari browser Anda";
+  var STORED_COPY_LABEL = "salinan tersimpan, bukan RPC langsung";
+  var AFTER_RESOLUTION = "memo recorded after resolution point — this cohort's commitment does not precede its outcome";
+  var DUPLICATE_READ_NOTE = "memo read from duplicate transaction (same root hash)";
+  var DUPLICATE_EXPLAIN = "The first send attempt failed with a connection error before returning a signature, so the job retried. The first transaction had in fact already finalized. Both memos carry the same root hash; this is one cohort, not two.";
+  /* Mismatch explanations are neutral by rule (SITE-PLAN §3 step 5c);
+     the spec fixes no verbatim text for them, so these are plain
+     statements of what differs, with no cause claimed. */
+  var MISMATCH_RECOMPUTE_NOTE = "The hash recomputed in your browser does not match the root hash in the memo. Both hashes are shown in full. This does not by itself prove the file was changed: a stale cached copy or a wrong file can produce the same result. The on-chain record below is shown as recorded, without a recompute claim.";
+  var MISMATCH_CROSSCHECK_NOTE = "The root hash in the memo does not match the root hash in the public receipt / cohorts.json. The hashes are shown in full. The on-chain record below is shown as recorded.";
+
+  function cacheBust(url) {
+    return url + (url.indexOf("?") === -1 ? "?v=" : "&v=") + Date.now() + "-" + Math.floor(Math.random() * 1e9);
+  }
+
+  /* SHA-256 over the fetched text minus exactly one trailing newline
+     (CANONICAL-JSON.md). Hash over text, never re-serialize JSON. */
+  function sha256Hex(text) {
+    var stripped = text.charAt(text.length - 1) === "\n" ? text.slice(0, -1) : text;
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(stripped)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  /* Extract the memo text and its root hash from a getTransaction
+     result. Two proven shapes:
+     - live RPC with encoding jsonParsed: parsed instructions, program
+       'spl-memo', ix.parsed (proven by the 8 Dec cross-origin spike);
+     - stored raw copies (encoding json): meta.logMessages,
+       'Program log: Memo (len N): "..."'.
+     Accepts both the JSON-RPC envelope {result: ...} and a bare
+     result object (the stored copies are bare). Returns
+     {memo, root} or null. */
+  function memoFromTx(tx) {
+    var r = (tx && tx.result) || tx;
+    if (!r) return null;
+    var memo = "";
+    var ixs = r.transaction && r.transaction.message && r.transaction.message.instructions;
+    if (ixs) {
+      for (var i = 0; i < ixs.length; i++) {
+        if (ixs[i].program === "spl-memo" && typeof ixs[i].parsed === "string") memo = ixs[i].parsed;
+      }
+    }
+    if (!memo && r.meta && r.meta.logMessages) {
+      for (var j = 0; j < r.meta.logMessages.length; j++) {
+        var m = /Memo \(len \d+\): "([^"]*)"/.exec(r.meta.logMessages[j] || "");
+        if (m) memo = m[1];
+      }
+    }
+    if (!memo) return null;
+    var root = /sha256:([0-9a-f]{64})/.exec(memo);
+    return { memo: memo, root: root ? root[1] : null };
+  }
+
+  function txBlockTimeISO(tx) {
+    var r = (tx && tx.result) || tx;
+    if (!r || typeof r.blockTime !== "number") return null;
+    return new Date(r.blockTime * 1000).toISOString();
+  }
+
+  function txSlot(tx) {
+    var r = (tx && tx.result) || tx;
+    return r && typeof r.slot === "number" ? r.slot : null;
+  }
+
+  function rpcGetTransaction(sig) {
+    return fetch(RPC_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "getTransaction",
+        params: [sig, { commitment: "finalized", maxSupportedTransactionVersion: 0, encoding: "jsonParsed" }] })
+    }).then(function (resp) {
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      return resp.json();
+    }).then(function (d) {
+      if (d.error) throw new Error("RPC error " + (d.error.code || "") + ": " + (d.error.message || JSON.stringify(d.error)));
+      if (!d.result) throw new Error("RPC returned no result (retention)");
+      return d.result;
+    });
+  }
+
+  /* One automatic retry, then stop. Returns {tx} or {error}. */
+  function rpcWithRetry(sig, log) {
+    return rpcGetTransaction(sig).then(function (tx) {
+      log.push("RPC getTransaction " + sig.slice(0, 12) + "… attempt 1: ok, slot " + txSlot(tx));
+      return { tx: tx };
+    }).catch(function (e1) {
+      log.push("RPC getTransaction " + sig.slice(0, 12) + "… attempt 1: " + (e1 && e1.message || e1));
+      return rpcGetTransaction(sig).then(function (tx) {
+        log.push("RPC getTransaction " + sig.slice(0, 12) + "… attempt 2: ok, slot " + txSlot(tx));
+        return { tx: tx };
+      }).catch(function (e2) {
+        log.push("RPC getTransaction " + sig.slice(0, 12) + "… attempt 2: " + (e2 && e2.message || e2));
+        return { error: String(e2 && e2.message || e2) };
+      });
+    });
+  }
+
+  /* Fetch the Dec 4 predictions file. Returns {status, text} on an
+     HTTP response, or {networkError} on a network failure. The caller
+     owns the retry policy (404 -> one fresh retry; network error ->
+     degrade, no retry). */
+  function fetchPredictionsFile(log) {
+    var url = cacheBust(PREDICTIONS_URL);
+    log.push("GET " + url);
+    return fetch(url, { cache: "no-store" }).then(function (resp) {
+      log.push("GET " + url + " -> HTTP " + resp.status);
+      if (resp.status === 200) return resp.text().then(function (t) { return { status: 200, text: t }; });
+      return { status: resp.status, text: null };
+    }).catch(function (e) {
+      log.push("GET " + url + " -> network error: " + (e && e.message || e));
+      return { networkError: String(e && e.message || e) };
+    });
+  }
+
+  /* Fetch a cohort's public receipt for the cross-check. Best effort:
+     any failure returns null and the cross-check compares the memo
+     root with cohorts.json only (noted in the result). */
+  function fetchReceipt(date, log) {
+    var url = cacheBust(REPO_RAW + "cohort-" + date + "-receipt.json");
+    log.push("GET " + url);
+    return fetch(url, { cache: "no-store" }).then(function (resp) {
+      log.push("GET " + url + " -> HTTP " + resp.status);
+      if (!resp.ok) return null;
+      return resp.json();
+    }).catch(function (e) {
+      log.push("GET " + url + " -> network error: " + (e && e.message || e));
+      return null;
+    });
+  }
+
+  /* Stored raw getTransaction copies in receipts/. The filenames are
+     irregular (Dec 4 uses the tx-01- legacy name, Dec 7 the canonical
+     name); the same candidate list is tried for every cohort, first
+     200 wins. Dec 8 has no stored copy in the public repo, so the
+     fallback is honestly absent for that cohort. */
+  function storedCopyCandidates(date) {
+    return [
+      REPO_RAW + "receipts/cohort-" + date + "-tx-getTransaction.json",
+      REPO_RAW + "receipts/cohort-" + date + "-canonical-tx-getTransaction.json",
+      REPO_RAW + "receipts/tx-01-cohort-" + date + "-getTransaction.json"
+    ];
+  }
+  function fetchStoredCopy(date, log) {
+    var cands = storedCopyCandidates(date);
+    var next = 0;
+    function attempt() {
+      if (next >= cands.length) return Promise.resolve(null);
+      var url = cacheBust(cands[next]);
+      next += 1;
+      log.push("GET " + url + " (stored copy)");
+      return fetch(url, { cache: "no-store" }).then(function (resp) {
+        log.push("GET " + url + " -> HTTP " + resp.status);
+        if (!resp.ok) return attempt();
+        return resp.json().then(function (d) { return { tx: d, url: url }; });
+      }).catch(function (e) {
+        log.push("GET " + url + " -> network error: " + (e && e.message || e));
+        return attempt();
+      });
+    }
+    return attempt();
+  }
+
+  /* The signature the panel verifies against. TRAP (7 Dec receipt):
+     the top-level tx_signature is the DUPLICATE (slot 530299377).
+     The panel must verify against the canonical transaction. */
+  function cohortSig(c) {
+    return c.canonical_tx ? c.canonical_tx.signature : c.tx_signature;
+  }
+  function cohortExplorer(c) {
+    return c.canonical_tx ? c.canonical_tx.explorer_url : c.explorer_url;
+  }
+  function hasReceipt(c) {
+    return !!(c.tx_signature && c.root_hash_sha256);
+  }
+  /* Resolution state from data only (SITE-PLAN §3: the resolution
+     POINT passing while status is still waiting shows "Resolution
+     overdue", never a silent "waiting"). */
+  /* "Resolution overdue" follows the tracker rule: it shows only once
+     today (UTC) is past the earliest-fetch date + 24 hours and no
+     aggregate is published. Before that, "waiting". */
+  function resolutionState(c, todayUTC) {
+    if (c.resolution) return "resolved";
+    if (c.status === "resolved") return "resolved";
+    var fetchDate = (c.resolution_earliest_fetch_utc || "").slice(0, 10);
+    if (!fetchDate) return "waiting";
+    var today = todayUTC || new Date().toISOString().slice(0, 10);
+    var graceEnd = new Date(Date.parse(fetchDate + "T00:00:00Z") + 86400000);
+    if (today >= graceEnd.toISOString().slice(0, 10)) return "overdue";
+    return "waiting";
+  }
+
+  function verifyRowHTML(c) {
+    var k = c.counts || {};
+    var state = resolutionState(c);
+    var statusHtml;
+    if (state === "resolved") statusHtml = '<span class="verify-status recorded">Resolved</span>';
+    else if (state === "overdue") statusHtml = '<span class="verify-status overdue">Resolution overdue</span>';
+    else statusHtml = '<span class="verify-status waiting">Waiting for resolution</span>';
+    var countsLine = k.scored != null
+      ? esc(k.scored) + " scored of " + esc(k.native) + " · " + esc(k.act) + " ACT · " + esc(k.abstain) + " abstain · " + esc(k.refused_total) + " refused"
+      : "Counts not published yet.";
+    var resLine = '<p class="small muted">Resolution point ' + esc((c.resolution_point_utc || "").slice(0, 10)) +
+      " · results from " + esc((c.resolution_earliest_fetch_utc || "").slice(0, 10)) + "</p>";
+    var resBlock = "";
+    if (c.resolution) {
+      var r = c.resolution;
+      resBlock = '<div class="verify-resolution"><p><strong>Resolution:</strong> ' + esc(r.resolved) + " resolved, " + esc(r.pending) + " pending" +
+        (r.resolved_at_utc ? " · " + esc(r.resolved_at_utc.slice(0, 10)) : "") + "</p>" +
+        "<p>" + esc(r.outcome || "") + "</p>" +
+        (r.outcome_by_decision
+          ? "<p>ACT: " + esc(r.outcome_by_decision.ACT.outcome_up) + " up · " + esc(r.outcome_by_decision.ACT.outcome_not_up) + " not up; ABSTAIN: " + esc(r.outcome_by_decision.ABSTAIN.outcome_up) + " up · " + esc(r.outcome_by_decision.ABSTAIN.outcome_not_up) + " not up</p>" : "") +
+        (r.base_rate != null ? "<p>Base rate: " + (r.base_rate * 100).toFixed(1) + "% of resolved tokens outperformed SOL.</p>" : "") +
+        (r.skill_label ? '<p class="small muted">' + esc(r.skill_label) + "</p>" : "") + "</div>";
+    }
+    var txBlock = "";
+    if (c.canonical_tx) {
+      txBlock = '<div class="verify-txs"><p class="small muted">Root hash (same for both): <span class="mono">' + esc(c.root_hash_sha256) + "</span></p>" +
+        '<div class="txline"><span class="tag canonical">canonical</span> ' +
+        '<a href="' + esc(c.canonical_tx.explorer_url) + '" target="_blank" rel="noopener">' + esc(c.canonical_tx.signature.slice(0, 12)) + "…</a> · slot " + c.canonical_tx.slot + " · block " + esc(c.canonical_tx.block_time_utc) + "</div>" +
+        (c.duplicate_tx
+          ? '<div class="txline"><span class="tag duplicate">duplicate (same root hash)</span> ' +
+            '<a href="' + esc(c.duplicate_tx.explorer_url) + '" target="_blank" rel="noopener">' + esc(c.duplicate_tx.signature.slice(0, 12)) + "…</a> · slot " + c.duplicate_tx.slot + " · block " + esc(c.duplicate_tx.block_time_utc) + "</div>"
+          : "") +
+        '<p class="small muted">' + esc(c.canonical_rule || "canonical transaction = the earliest finalized transaction carrying this root hash") + "</p>" +
+        "<p class=\"small\">" + esc(DUPLICATE_EXPLAIN) + "</p></div>";
+    }
+    /* Sentence selection is by DATA (the file_ever_published flag),
+       never by date: the 4-6 Dec variants display only on the row
+       whose flag is true; every other row shows the 7-15 Dec sentence.
+       Before Verify runs, the flagged row shows the neutral variant
+       (the fetch has not finished). */
+    var everPublished = c.file_ever_published === true;
+    var honest = everPublished ? HONEST_46_200 : HONEST_715;
+    var btnHtml;
+    if (!hasReceipt(c)) {
+      btnHtml = '<button type="button" class="verify-btn" disabled>No memo yet — cohort not recorded</button>';
+    } else {
+      btnHtml = '<button type="button" class="verify-btn" data-date="' + esc(c.cohort_date) + '">Verify</button>';
+    }
+    return '<div class="card verify-row" id="verify-' + esc(c.cohort_date) + '">' +
+      "<h3>" + esc(c.cohort_date) + " " + statusHtml + "</h3>" +
+      '<p class="small">' + countsLine + "</p>" + resLine + resBlock + txBlock +
+      '<p class="verify-explain">' + esc(EXPLAIN_NEUTRAL) + "</p>" +
+      '<p class="verify-honest">' + esc(honest) + "</p>" +
+      btnHtml +
+      '<div class="verify-result" aria-live="polite"></div>' +
+      "</div>";
+  }
+
+  function renderVerifyPanel(manifest) {
+    var wrap = el("verify-panel");
+    if (!wrap) return;
+    var rows = manifest.cohorts.slice().reverse(); // latest first
+    var html = "";
+    rows.forEach(function (c) { html += verifyRowHTML(c); });
+    (manifest.cohort_dates_pending || []).forEach(function (d) {
+      html += '<div class="card verify-row" id="verify-' + esc(d) + '">' +
+        "<h3>" + esc(d) + "</h3>" +
+        '<p class="small muted">No receipt published yet — this cohort has not been recorded on-chain.</p>' +
+        '<button type="button" class="verify-btn" disabled>No memo yet — cohort not recorded</button>' +
+        '<div class="verify-result"></div></div>';
+    });
+    wrap.innerHTML = html;
+    rows.forEach(function (c) {
+      if (!hasReceipt(c)) return;
+      var btn = document.querySelector('#verify-' + c.cohort_date + ' .verify-btn');
+      if (btn) btn.addEventListener("click", function () { verifyCohort(c); });
+    });
+  }
+
+  async function verifyCohort(c) {
+    var row = document.getElementById("verify-" + c.cohort_date);
+    if (!row) return;
+    var btn = row.querySelector(".verify-btn");
+    var result = row.querySelector(".verify-result");
+    var explainEl = row.querySelector(".verify-explain");
+    var honestEl = row.querySelector(".verify-honest");
+    var log = [];
+    var everPublished = c.file_ever_published === true;
+    var k = c.counts || {};
+    var countsLine = k.scored != null
+      ? esc(k.scored) + " scored · " + esc(k.act) + " ACT · " + esc(k.abstain) + " abstain · " + esc(k.refused_total) + " refused (of " + esc(k.native) + " native)"
+      : "Counts not published yet.";
+    btn.disabled = true;
+    btn.classList.add("busy");
+    btn.textContent = "Verifying…";
+    result.innerHTML =
+      '<ul class="verify-checklist">' +
+      '<li data-step="memo"><span class="ck">…</span> Memo found</li>' +
+      '<li data-step="root"><span class="ck">…</span> Root read</li>' +
+      '<li data-step="block"><span class="ck">…</span> Block time vs resolution</li>' +
+      '</ul><div class="verify-outcome"></div>' +
+      '<details class="verify-log"><summary>Fetch log</summary><pre class="verify-log-pre"></pre></details>';
+    function renderLog() {
+      var pre = row.querySelector(".verify-log-pre");
+      if (pre) pre.textContent = log.join("\n");
+    }
+    function setStep(step, state, note) {
+      var li = row.querySelector('[data-step="' + step + '"]');
+      if (!li) return;
+      var mark = state === "done" ? "✓" : state === "warn" ? "!" : state === "fail" ? "✗" : state === "na" ? "–" : "…";
+      li.querySelector(".ck").textContent = mark;
+      li.className = "ck-" + state;
+      if (note) {
+        var n = li.querySelector(".ck-note");
+        if (!n) { n = document.createElement("span"); n.className = "ck-note small muted"; li.appendChild(n); }
+        n.textContent = " — " + note;
+      }
+    }
+    function hashLine(label, hash) {
+      return '<p class="small"><strong>' + label + ':</strong> ' + (hash ? '<span class="mono">' + esc(hash) + "</span>" : '<span class="muted">not available</span>') + "</p>";
+    }
+
+    /* A. Predictions file — ONLY when the flag says the file was ever
+       published. A single 404 does not prove removal: retry once with
+       a fresh cache-bust; only a second consecutive 404 shows the
+       404 variant. A network error degrades with no retry. */
+    var fetchOutcome = "not-fetched"; // 'fetched' | '404-twice' | 'network' | 'uncertain'
+    var recomputedHash = null;
+    if (everPublished) {
+      if (!window.crypto || !crypto.subtle) {
+        log.push("SubtleCrypto unavailable in this browser context; recompute skipped.");
+        fetchOutcome = "uncertain";
+      } else {
+        var f1 = await fetchPredictionsFile(log); renderLog();
+        if (f1.networkError) {
+          fetchOutcome = "network";
+        } else if (f1.status === 404) {
+          var f2 = await fetchPredictionsFile(log); renderLog();
+          if (f2.networkError) fetchOutcome = "network";
+          else if (f2.status === 404) fetchOutcome = "404-twice";
+          else if (f2.status === 200) { recomputedHash = await sha256Hex(f2.text); fetchOutcome = "fetched"; log.push("recomputed SHA-256: " + recomputedHash); }
+          else fetchOutcome = "network";
+        } else if (f1.status === 200) {
+          recomputedHash = await sha256Hex(f1.text); fetchOutcome = "fetched"; log.push("recomputed SHA-256: " + recomputedHash);
+        } else {
+          fetchOutcome = "network";
+        }
+      }
+      renderLog();
+    }
+
+    /* B. RPC memo (canonical signature; the Dec 7 duplicate is the
+       one approved fallback). One automatic retry, then stop. */
+    var memoRoot = null, memoText = null, blockISO = null, slot = null, memoSource = null;
+    var r = await rpcWithRetry(cohortSig(c), log); renderLog();
+    var tx = r.tx || null;
+    if (tx) memoSource = "rpc";
+    if (!tx && c.duplicate_tx) {
+      var rd = await rpcWithRetry(c.duplicate_tx.signature, log); renderLog();
+      if (rd.tx) { tx = rd.tx; memoSource = "duplicate"; log.push(DUPLICATE_READ_NOTE); }
+    }
+    if (tx) {
+      var m = memoFromTx(tx);
+      memoText = m ? m.memo : null;
+      memoRoot = m ? m.root : null;
+      blockISO = txBlockTimeISO(tx);
+      slot = txSlot(tx);
+      setStep("memo", memoText ? "done" : "fail", memoSource === "duplicate" ? DUPLICATE_READ_NOTE : null);
+      setStep("root", memoRoot ? "done" : "fail");
+    } else {
+      setStep("memo", "fail");
+      setStep("root", "fail");
+    }
+    /* Stored-copy fallback when live RPC failed after its retry. */
+    if (!tx) {
+      var stored = await fetchStoredCopy(c.cohort_date, log); renderLog();
+      if (stored) {
+        var sm = memoFromTx(stored.tx);
+        if (sm && sm.root) {
+          memoText = sm.memo; memoRoot = sm.root;
+          blockISO = txBlockTimeISO(stored.tx);
+          slot = txSlot(stored.tx);
+          memoSource = "stored";
+          log.push("memo read from stored copy: " + stored.url);
+          setStep("memo", "done", STORED_COPY_LABEL);
+          setStep("root", "done");
+        }
+      }
+    }
+
+    /* C. Receipt fetch for the cross-check (best effort). */
+    var receipt = await fetchReceipt(c.cohort_date, log); renderLog();
+    var receiptRoot = receipt && receipt.root_hash_sha256 ? receipt.root_hash_sha256 : null;
+    var receiptNote = receipt ? null : "Public receipt could not be fetched in this session; the cross-check compared the memo root with cohorts.json only.";
+    var manifestRoot = c.root_hash_sha256 || null;
+
+    /* D. Recompute mismatch: one fresh retry before concluding. A
+       retry that fails (network) or 404s leaves the first differing
+       hash unconfirmed, so no mismatch is concluded. */
+    var mismatchKind = null; // 'recompute' | 'crosscheck'
+    if (recomputedHash && memoRoot && recomputedHash !== memoRoot) {
+      var f3 = await fetchPredictionsFile(log); renderLog();
+      if (f3.status === 200) {
+        recomputedHash = await sha256Hex(f3.text);
+        log.push("recomputed SHA-256 (retry): " + recomputedHash);
+        if (recomputedHash !== memoRoot) mismatchKind = "recompute";
+      } else if (f3.status === 404) {
+        recomputedHash = null; fetchOutcome = "uncertain";
+        log.push("retry fetch returned 404 after a 200: recompute unavailable, no mismatch concluded.");
+      } else {
+        recomputedHash = null; fetchOutcome = "uncertain";
+        log.push("retry fetch failed: recompute mismatch unconfirmed, no mismatch concluded.");
+      }
+      renderLog();
+    }
+
+    /* E. Cross-check (all rows, including the recompute path): the
+       memo root must equal the receipt root AND the cohorts.json
+       root. Any difference is a mismatch, never a recompute. */
+    var crossDiffs = [];
+    if (memoRoot) {
+      if (receiptRoot && receiptRoot !== memoRoot) crossDiffs.push({ source: "public receipt", root: receiptRoot });
+      if (manifestRoot && manifestRoot !== memoRoot) crossDiffs.push({ source: "cohorts.json", root: manifestRoot });
+    }
+    if (crossDiffs.length) mismatchKind = "crosscheck";
+
+    /* F. Block time vs resolution point. */
+    var pointISO = c.resolution_point_utc || null;
+    var precedes = blockISO && pointISO ? (Date.parse(blockISO) < Date.parse(pointISO)) : null;
+    var afterResolution = precedes === false;
+    var blockNote = null;
+    if (blockISO && pointISO) {
+      var days = (Date.parse(pointISO) - Date.parse(blockISO)) / 86400000;
+      blockNote = precedes
+        ? "Block time " + blockISO.slice(0, 19) + "Z precedes the resolution point " + pointISO.slice(0, 19) + "Z by " + days.toFixed(1) + " days."
+        : AFTER_RESOLUTION + " (block " + blockISO.slice(0, 19) + "Z, resolution point " + pointISO.slice(0, 19) + "Z).";
+      setStep("block", precedes ? "done" : "warn", blockNote);
+    } else {
+      setStep("block", "na");
+    }
+
+    /* G. Explanation + honest-sentence variants, chosen from the
+       fetch outcome (never from the date). In the after-resolution
+       case the precedence-claiming texts must not be shown. */
+    if (afterResolution) {
+      explainEl.textContent = AFTER_RESOLUTION;
+      honestEl.textContent = HONEST_715;
+    } else if (everPublished) {
+      if (fetchOutcome === "fetched") { explainEl.textContent = EXPLAIN_200; honestEl.textContent = HONEST_46_200; }
+      else if (fetchOutcome === "404-twice") { explainEl.textContent = EXPLAIN_404; honestEl.textContent = HONEST_46_404; }
+      else { explainEl.textContent = EXPLAIN_NEUTRAL; honestEl.textContent = HONEST_46_200; }
+    }
+
+    /* H. Render the result. */
+    var out = "";
+    function explorerLine() {
+      return '<p class="small">Explorer: <a href="' + esc(cohortExplorer(c)) + '" target="_blank" rel="noopener">open the memo transaction</a> · Python check: <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/verify_predictions.py" target="_blank" rel="noopener">verify_predictions.py</a></p>';
+    }
+    function recordedHTML() {
+      var h = '<div class="verify-recorded">';
+      h += '<p class="verify-status recorded"><strong>RECORDED ON-CHAIN (block time checked)</strong></p>';
+      if (memoText) h += '<p class="small muted">Memo: <span class="mono">' + esc(memoText) + "</span></p>";
+      h += hashLine("Root in the memo", memoRoot);
+      h += hashLine("Root in the public receipt", receiptRoot);
+      h += hashLine("Root in cohorts.json", manifestRoot);
+      if (receiptNote) h += '<p class="small muted">' + esc(receiptNote) + "</p>";
+      if (memoSource === "stored") h += '<p class="small"><strong>' + esc(STORED_COPY_LABEL) + '</strong> — the memo text above comes from a stored copy of the raw transaction in the public repo, not from a live RPC call.</p>';
+      if (memoSource === "duplicate") h += '<p class="small">' + esc(DUPLICATE_READ_NOTE) + '.</p>';
+      if (blockISO) h += '<p class="small">Memo block time ' + esc(blockISO.slice(0, 19)) + "Z · slot " + esc(slot) + " · resolution point " + esc((pointISO || "").slice(0, 19)) + "Z.</p>";
+      if (blockNote) h += '<p class="small">' + esc(blockNote) + "</p>";
+      h += '<p class="small">' + countsLine + "</p>";
+      h += explorerLine();
+      /* The licence sentence and the two §3.3 items state the root
+         cannot be recomputed and that the block time precedes
+         resolution; in the after-resolution case those claims are
+         false, so they are not shown there. */
+      if (!afterResolution) {
+        h += "<p>" + esc(LICENSE_SENTENCE) + "</p>";
+        h += "<p>" + esc(WHY_NOT_RECOMPUTABLE) + "</p>";
+        h += "<p>" + esc(WHAT_PANEL_PROVES) + "</p>";
+      }
+      h += "</div>";
+      return h;
+    }
+    if (!memoRoot) {
+      /* RPC failed after its retry and no stored copy exists: nothing
+         was checked live. No (c) state, no green, no mismatch. */
+      out += '<p class="verify-status notchecked"><strong>NOT CHECKED</strong></p>';
+      out += "<p>" + esc(RPC_UNREACHABLE) + ".</p>";
+      out += '<p class="small">The memo could not be read from Solana devnet in this session (one automatic retry, then stopped). No stored copy of this transaction is in the public repo, so there is nothing to check against. What is on record:</p>';
+      if (recomputedHash) out += hashLine("Recomputed root (from the published file)", recomputedHash);
+      out += hashLine("Root in the public receipt", receiptRoot);
+      out += hashLine("Root in cohorts.json", manifestRoot);
+      out += explorerLine();
+      if (receiptNote) out += '<p class="small muted">' + esc(receiptNote) + "</p>";
+    } else if (mismatchKind) {
+      out += '<p class="verify-status mismatch"><strong>MISMATCH</strong></p>';
+      if (mismatchKind === "recompute") {
+        out += "<p>" + esc(MISMATCH_RECOMPUTE_NOTE) + "</p>";
+        out += hashLine("Recomputed hash", recomputedHash);
+        out += hashLine("Root in the memo", memoRoot);
+      } else {
+        out += "<p>" + esc(MISMATCH_CROSSCHECK_NOTE) + "</p>";
+        out += hashLine("Root in the memo", memoRoot);
+        out += hashLine("Root in the public receipt", receiptRoot);
+        out += hashLine("Root in cohorts.json", manifestRoot);
+      }
+      out += recordedHTML();
+    } else if (recomputedHash && recomputedHash === memoRoot) {
+      /* RECOMPUTED requires both: the recomputed hash equals the memo
+         root AND the cross-check passed (mismatchKind is null here).
+         The licence sentence and the §3.3 items are not shown in
+         this state: they state the root cannot be recomputed, which
+         is false for this row while the file is published. */
+      out += '<p class="verify-status recomputed"><strong>RECOMPUTED (hash matches)</strong></p>';
+      if (memoText) out += '<p class="small muted">Memo: <span class="mono">' + esc(memoText) + "</span></p>";
+      out += hashLine("Recomputed hash", recomputedHash);
+      out += hashLine("Root in the memo", memoRoot);
+      out += hashLine("Root in the public receipt", receiptRoot);
+      out += hashLine("Root in cohorts.json", manifestRoot);
+      if (blockNote) out += '<p class="small">' + esc(blockNote) + "</p>";
+      out += '<p class="small">' + countsLine + "</p>";
+      out += explorerLine();
+    } else {
+      out += recordedHTML();
+    }
+    var outcomeEl = row.querySelector(".verify-outcome");
+    if (outcomeEl) outcomeEl.innerHTML = out;
+    renderLog();
+    btn.disabled = false;
+    btn.classList.remove("busy");
+    btn.textContent = "Verify";
+    /* Test hook: the harness reads this to know the flow finished. */
+    row.setAttribute("data-verify-state",
+      !memoRoot ? "not-checked" : mismatchKind ? "mismatch" : (recomputedHash && recomputedHash === memoRoot) ? "recomputed" : "recorded");
+  }
+
   /* --- Boot --------------------------------------------------------------- */
   fetchJSON("data/manifest.json").catch(function () { return null; }).then(function (fallback) {
     return fetchJSON("data/cohorts.json").then(function (manifest) {
@@ -429,6 +1002,7 @@
       el("snapshot-label").textContent = manifest.snapshot_label;
       renderHero(manifest);
       renderTracker(manifest);
+      renderVerifyPanel(manifest);
       renderActHistory(manifest);
       renderMethodology(manifest);
       renderChart(manifest, (fallback && fallback.act_counts) || {});
@@ -438,7 +1012,7 @@
       });
     });
   }).catch(function () {
-    ["funnel-block", "act-chart-block", "score-hist-block", "tracker-block", "act-history-block", "methodology-block", "market-context"]
+    ["funnel-block", "verify-block", "act-chart-block", "score-hist-block", "tracker-block", "act-history-block", "methodology-block", "market-context"]
       .forEach(showDataUnavailable);
   });
 

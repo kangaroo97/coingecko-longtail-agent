@@ -167,10 +167,39 @@ section.panel > .lede { color: var(--muted); margin: 0 0 16px; font-size: 15px; 
   border: 1px solid var(--accent); border-radius: 10px; cursor: pointer;
 }
 .verify-btn:hover { background: var(--accent); color: #0b0e13; }
-.verify-btn:disabled { opacity: 0.55; cursor: wait; }
+.verify-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.verify-btn.busy:disabled { cursor: wait; }
 .verify-status { font-size: 15px; font-weight: 700; margin-top: 12px; line-height: 1.5; }
-.verify-status.match { color: var(--green); }
-.verify-status.mismatch { color: var(--red); }
+/* Panel status colours (SITE-PLAN §3): green ONLY for RECOMPUTED;
+   RECORDED ON-CHAIN is neutral; MISMATCH is amber, never panic red. */
+.verify-status.recomputed { color: var(--green); }
+.verify-status.mismatch { color: var(--amber); }
+.verify-status.recorded { color: var(--text); }
+.verify-status.overdue { color: var(--amber); }
+.verify-status.waiting { color: var(--muted); font-weight: 600; }
+.verify-status.notchecked { color: var(--muted); }
+
+/* Verify panel rows (one card per cohort, latest first). */
+.verify-row h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.verify-row .verify-status { margin-top: 0; }
+.verify-explain, .verify-honest { font-size: 15px; line-height: 1.6; }
+.verify-honest { color: var(--muted); }
+.verify-resolution { border-left: 3px solid var(--border); padding: 2px 0 2px 12px; margin: 10px 0; }
+.verify-resolution p { margin: 6px 0; }
+.verify-txs { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.verify-txs p { margin: 6px 0; }
+.verify-checklist { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; line-height: 1.6; }
+.verify-checklist li { padding: 2px 0; }
+.verify-checklist .ck { display: inline-block; width: 20px; font-weight: 700; }
+.verify-checklist li.ck-done .ck { color: var(--green); }
+.verify-checklist li.ck-warn .ck { color: var(--amber); }
+.verify-checklist li.ck-fail .ck { color: var(--amber); }
+.verify-checklist li.ck-na .ck { color: var(--faint); }
+.verify-log { margin-top: 12px; }
+.verify-log summary { cursor: pointer; font-size: 13px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+.verify-log pre { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-size: 12px; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin: 0; }
+.verify-recorded { border-left: 3px solid var(--border); padding-left: 12px; margin-top: 12px; }
+.verify-outcome > p { margin: 8px 0; }
 
 /* Accordion (<details>) — folded content is clearly expandable:
    full-width 48px header, visible chevron, open state tinted. */

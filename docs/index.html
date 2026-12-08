@@ -53,7 +53,23 @@
   <p class="regime-note" id="hero-regime"></p>
 </section>
 
-<!-- 2. ACT per day -->
+<!-- 2. Verify it yourself -->
+<section class="panel" id="verify-block">
+  <h2>Verify it yourself</h2>
+  <p class="lede">Check a cohort&rsquo;s on-chain record in your own browser. No server, no key, no wallet: your browser reads the memo from Solana devnet and compares it with the public receipt. One Verify per cohort; nothing runs until you press it.</p>
+  <details class="id-toggle">
+    <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
+    <p class="locked">Label status dalam bahasa Indonesia: RECOMPUTED (hash matches) = DIHITUNG ULANG (hash cocok); RECORDED ON-CHAIN (block time checked) = TERCATAT ON-CHAIN (waktu blok diperiksa); MISMATCH = TIDAK COCOK; No memo yet — cohort not recorded = Belum ada memo — kohort belum dicatat; Resolution overdue = Resolusi terlambat.</p>
+  </details>
+  <div id="verify-panel"><p class="muted">Loading…</p></div>
+  <h3 style="margin-top:20px">What these words mean</h3>
+  <p>SHA: a fingerprint of a file. Change one byte and the fingerprint changes completely.</p>
+  <p>Memo: a short note attached to a Solana transaction. Here it carries the root hash.</p>
+  <p>Devnet: Solana&rsquo;s public test network. Anyone can read this memo in an explorer.</p>
+  <p class="small muted">The complete cohort files are held locally by the operator and will be deleted on 31 December 2026, when API access ends (earlier versions remain in the repository&rsquo;s git history). CoinGecko&rsquo;s data terms require cached data to be deleted when API access ends (<a href="https://www.coingecko.com/en/api_terms" target="_blank" rel="noopener">https://www.coingecko.com/en/api_terms</a>). After that date this panel shows record-only status: the on-chain memo and the aggregate counts in the public receipts are the remaining record.</p>
+</section>
+
+<!-- 3. ACT per day -->
 <section class="panel" id="act-chart-block">
   <h2>ACT per day</h2>
   <p class="lede">How many tokens the frozen model marked as candidates for review, per cohort. This is a daily regime read — the count moves with the market day, not with token picking.</p>
@@ -63,7 +79,7 @@
   <p class="small muted" id="act-chart-source"></p>
 </section>
 
-<!-- 3. Score distribution by cohort (aggregate bands only) -->
+<!-- 4. Score distribution by cohort (aggregate bands only) -->
 <section class="panel" id="score-hist-block">
   <details>
     <summary style="cursor:pointer"><h2 style="display:inline">Score distribution by cohort</h2></summary>
@@ -73,14 +89,14 @@
   </details>
 </section>
 
-<!-- 4. Decisions per token — withheld in this preview -->
+<!-- 5. Decisions per token — withheld in this preview -->
 <section class="panel" id="decision-block">
   <h2>Decisions per token</h2>
   <p class="lede">Every token the agent ruled on, with the reason in plain language. Bands only — no raw price, volume, market-cap, or reserve values appear anywhere on this page. Files in the linked repo still contain per-token values until the 9 December decision. <span class="attrib">Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">CoinGecko API</a></span></p>
   <div class="notice"><strong>per-token decisions: pending data-license reply</strong><br>Per-token decision rows are not shown in this preview. Aggregate counts, the score-distribution histogram above, and the cohort tracker are published instead while we wait for CoinGecko&rsquo;s reply.</div>
 </section>
 
-<!-- 4. Cohort tracker -->
+<!-- 6. Cohort tracker -->
 <section class="panel" id="tracker-block">
   <h2>Cohort tracker</h2>
   <p class="lede" id="tracker-lede">Every daily cohort, waiting or resolved, with its on-chain record. Resolved and waiting are shown separately — nothing has resolved yet, and a missed resolution is shown as overdue, never silently left as “waiting”.</p>
@@ -91,7 +107,7 @@
   <p class="small muted">On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a> for reserve context; the decision memos live on Solana devnet. A cohort is one market observation: resolution proves the process, not ability — and it is not calibration evidence.</p>
 </section>
 
-<!-- 5. Historical ACT replay (aggregates only) -->
+<!-- 7. Historical ACT replay (aggregates only) -->
 <section class="panel" id="act-history-block">
   <h2>Historical ACTs — one market episode</h2>
   <p class="lede">Replay of the 123 ACTs in the test period, aggregates only. No per-token rows. <span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></p>
@@ -108,13 +124,13 @@
   <p class="small muted">Outcome: token 7-day return above SOL 7-day return, at 00:00 UTC price points (t and t+7). Gross — costs and slippage not counted. Losing outcomes are shown in the bars on the left, including the worst at −48.04%.</p>
 </section>
 
-<!-- 6. Market context -->
+<!-- 8. Market context -->
 <section class="panel">
   <h2>Market context</h2>
   <div id="market-context"><p class="muted">Loading…</p></div>
 </section>
 
-<!-- 7. Methodology -->
+<!-- 9. Methodology -->
 <section class="panel" id="methodology-block">
   <details>
   <summary style="cursor:pointer"><h2 style="display:inline">Methodology</h2></summary>
@@ -141,13 +157,12 @@
   </details>
 </section>
 
-<!-- 8. On-chain record -->
+<!-- 10. On-chain record -->
 <section class="panel">
   <h2>On-chain record — and how to check it</h2>
   <p>Each cohort’s decision file is fingerprinted (a SHA-256 hash — a short fingerprint that changes if even one character of the file changes) and that fingerprint is written into a memo: a short note attached to a Solana transaction. The transaction is recorded on Solana <strong>devnet</strong> — Solana’s test network, where no real money moves — <em>before</em> the outcome is known. The block time is when the transaction was recorded.</p>
   <p>What you can check, without trusting us: that the memo exists on Solana devnet, which fingerprint it commits to, and that its block time precedes resolution. Each cohort row in the tracker above links to its transaction in the Solana explorer, and the raw transaction records are in the public repo under <code class="inline">receipts/</code>, with the verification script <code class="inline">verify_predictions.py</code>.</p>
-  <p><button type="button" disabled aria-disabled="true" style="display:block;width:100%;min-height:56px;padding:16px 20px;font-size:18px;font-weight:700;color:var(--muted);background:var(--surface);border:1px dashed var(--border);border-radius:10px;cursor:not-allowed">Verification panel: planned</button></p>
-  <p class="small muted">The in-browser verification panel is planned, not built yet. Until it exists, the tracker links and the raw receipts above are the way to check a cohort&rsquo;s on-chain record.</p>
+  <p>The in-browser verification panel is at the top of this page (<a href="#verify-block">Verify it yourself</a>): it reads the memo from Solana devnet in your browser and compares it with the public receipt.</p>
   <p class="small muted">Repository: <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">github.com/kangaroo97/coingecko-longtail-agent</a> · Agent devnet wallet (public, devnet only): <span class="mono">mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM</span></p>
 </section>
 

@@ -94,19 +94,26 @@ r = render({ cohorts: [cohort()], cohort_dates_pending: [] }, "2026-12-14");
 check("4 results-from + 2 days, no agg -> Resolution overdue",
   r.body.includes("Resolution overdue"));
 
-// 5. Aggregate present -> resolved with counts, outcome label, correct/incorrect.
+// 5. Aggregate present (new schema: outcome counts by decision class +
+// base rate, no correct/incorrect) -> resolved with counts, outcome label,
+// ACT/ABSTAIN breakdown and base rate.
 const withRes = cohort({ resolution: {
   resolved: 105, pending: 0, resolved_at_utc: "2026-12-12T01:30:00Z",
   skill_label: "skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)",
   outcome: "7-day token return relative to SOL, gross",
-  resolved_correct: 60, resolved_incorrect: 45,
+  outcome_by_decision: {
+    ACT: { outcome_up: 0, outcome_not_up: 0 },
+    ABSTAIN: { outcome_up: 60, outcome_not_up: 45 },
+  },
+  base_rate: 0.5714285714285714,
 } });
 r = render({ cohorts: [withRes], cohort_dates_pending: [] }, "2026-12-13");
-check("5 aggregate present -> resolved with counts + outcome + correct/incorrect",
+check("5 aggregate present -> resolved with counts + outcome + breakdown + base rate",
   r.body.includes("resolved") && r.body.includes("105 resolved") && r.body.includes("0 pending") &&
-  r.body.includes("60 correct") && r.body.includes("45 incorrect") &&
+  r.body.includes("ACT 0 up") && r.body.includes("ABSTAIN 60 up") &&
+  r.body.includes("45 not up") && r.body.includes("base rate 57.1%") &&
   r.body.includes("7-day token return relative to SOL, gross") &&
-  !r.body.includes("Resolution overdue"));
+  !r.body.includes("Resolution overdue") && !/correct/i.test(r.body));
 
 // 6. Lede: none resolved -> "nothing has resolved yet" + grace stated;
 //    one resolved -> "N of M cohorts resolved" + grace stated.
@@ -117,16 +124,18 @@ r = render({ cohorts: [withRes, cohort({ cohort_date: "2026-12-05" })], cohort_d
 check("6b lede, one resolved -> 1 of 2 cohorts resolved + 24-hour grace",
   r.lede.includes("1 of 2 cohorts resolved") && r.lede.includes("24-hour grace"));
 
-// 7. Aggregate WITHOUT correct/incorrect -> resolved, no correct/incorrect line.
-const noCorrect = cohort({ resolution: {
+// 7. Minimal resolution (resolved/pending/outcome only, no breakdown) ->
+// still resolved, no crash, no breakdown line, no correct/incorrect.
+const minimal = cohort({ resolution: {
   resolved: 105, pending: 0, resolved_at_utc: "2026-12-12T01:30:00Z",
   skill_label: "skill model: tidak terbukti (BSS +0.002, CI95 melewati nol)",
   outcome: "7-day token return relative to SOL, gross",
 } });
-r = render({ cohorts: [noCorrect], cohort_dates_pending: [] }, "2026-12-13");
-check("7 aggregate without correct/incorrect -> resolved, no correct/incorrect line",
+r = render({ cohorts: [minimal], cohort_dates_pending: [] }, "2026-12-13");
+check("7 minimal resolution -> resolved, no crash, no breakdown, no correct",
   r.body.includes("resolved") && r.body.includes("105 resolved") &&
-  !r.body.includes("correct") && !r.body.includes("incorrect"));
+  !r.body.includes("outcome_up") && !r.body.includes("base rate") &&
+  !/correct/i.test(r.body));
 
 // 8. Guard: a cohort entry without a memo (no tx_signature, no root,
 //    no resolution dates) must not crash the tracker.
