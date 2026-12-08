@@ -23,6 +23,7 @@
   "cohorts": [
     {
       "cohort_date": "2026-12-04",
+      "file_ever_published": true,
       "model_version": "v1",
       "counts": {
         "universe_band": 446,
@@ -49,6 +50,7 @@
     },
     {
       "cohort_date": "2026-12-05",
+      "file_ever_published": false,
       "model_version": "v1",
       "counts": {
         "universe_band": 446,
@@ -75,6 +77,7 @@
     },
     {
       "cohort_date": "2026-12-06",
+      "file_ever_published": false,
       "model_version": "v1",
       "counts": {
         "universe_band": 446,
@@ -101,6 +104,7 @@
     },
     {
       "cohort_date": "2026-12-07",
+      "file_ever_published": false,
       "model_version": "v1",
       "counts": {
         "universe_band": 446,
@@ -142,10 +146,36 @@
         "what_happened": "The first send attempt raised a connection error (RemoteDisconnected) before the signature was returned, so the job believed the send had failed and retried. The first transaction had in fact already reached devnet and finalized (slot 530299360, 5 seconds before the retry). The retry then recorded the same root hash a second time. Both transactions are finalized; the earliest one is canonical."
       },
       "canonical_rule": "canonical transaction = the earliest finalized transaction carrying this root hash"
+    },
+    {
+      "cohort_date": "2026-12-08",
+      "file_ever_published": false,
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 107,
+        "act": 31,
+        "abstain": 76,
+        "refused_total": 83,
+        "refused_liquidity": 65,
+        "refused_no_features": 18,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-15T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-16T00:00:00Z",
+      "root_hash_sha256": "cccb066d8124ab018009739641a950d08dbacb96e9849ad7c1f47d17f8ec9e8a",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-08T01:39:07+00:00",
+      "slot": 530660181,
+      "tx_signature": "3U6LLFjKNCDKCW9MsXmXfeMiHKGqKXajqj8QDJYB3nMztF3nG7amPTaHbPovKR4ZbecdaN4tAiwAH9sRNCBLBXRf",
+      "explorer_url": "https://explorer.solana.com/tx/3U6LLFjKNCDKCW9MsXmXfeMiHKGqKXajqj8QDJYB3nMztF3nG7amPTaHbPovKR4ZbecdaN4tAiwAH9sRNCBLBXRf?cluster=devnet",
+      "recorded_at_utc": "2026-12-08T01:39:06.568325+00:00"
     }
   ],
   "cohort_dates_pending": [
-    "2026-12-08",
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",

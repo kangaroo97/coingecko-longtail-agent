@@ -35,6 +35,10 @@
       "sha256": "f26409681ab0f7bc9645d2780af7c1d20dc3f35d04e1bb237db2f6b98c36c609"
     },
     {
+      "path": "cohort-2026-12-08-receipt.json",
+      "sha256": "9b91d44562a9e745c2428e0af73332a899ad2e38e6222e2b097779e969b7429a"
+    },
+    {
       "path": "model-v1-freeze.json",
       "sha256": "8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2"
     },
