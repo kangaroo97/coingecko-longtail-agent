@@ -248,10 +248,31 @@
   }
 
   /* --- Cohort tracker --------------------------------------------------- */
-  function renderTracker(manifest) {
+  /* Tracker status from data, never a hard-coded "waiting".
+     todayUTC is the current UTC date ("YYYY-MM-DD"); the caller may pass
+     it explicitly (the tests do) instead of the real date.
+     - c.resolution present -> "resolved" (neutral, never green) with the
+       aggregate counts and the outcome label.
+     - otherwise, if today is past the earliest-fetch date + 24 hours
+       (today >= earliest_fetch_date + 1 day) and no aggregate is
+       published -> "Resolution overdue" (amber).
+     - otherwise -> "waiting for resolution" (neutral).
+     A cohort entry without a memo (no tx_signature and no canonical_tx)
+     never crashes the tracker: it shows "No memo yet". */
+  function trackerStatus(c, todayUTC) {
+    if (c.resolution) return "resolved";
+    var fetchDate = (c.resolution_earliest_fetch_utc || "").slice(0, 10);
+    if (!fetchDate) return "waiting";
+    var graceEnd = new Date(Date.parse(fetchDate + "T00:00:00Z") + 86400000);
+    if (todayUTC >= graceEnd.toISOString().slice(0, 10)) return "overdue";
+    return "waiting";
+  }
+  function renderTracker(manifest, todayUTC) {
+    var today = todayUTC || new Date().toISOString().slice(0, 10);
     var html = "";
+    var resolvedCount = 0;
     manifest.cohorts.forEach(function (c) {
-      var k = c.counts;
+      var k = c.counts || {};
       /* Main MEMO row: the canonical transaction. Dec 7 recorded the
          same root hash twice; the receipt's top-level tx_signature is
          the retry (the duplicate), so it must never be the main row.
@@ -270,19 +291,42 @@
             ' · block ' + esc(c.duplicate_tx.block_time_utc) + '</div>';
         }
         tx += '<div class="small muted">' + esc(c.canonical_rule) + '</div>';
-      } else {
+      } else if (c.tx_signature) {
         tx = '<div class="txline"><span class="tag">memo</span> ' +
           '<a href="' + esc(c.explorer_url) + '" target="_blank" rel="noopener">' +
           esc(c.tx_signature.slice(0, 12)) + '…</a> · slot ' + c.slot +
           ' · block ' + esc(c.block_time_utc) + '</div>';
+      } else {
+        tx = '<div class="small muted">No memo yet — cohort not recorded.</div>';
       }
-      tx += '<div class="small muted mono">root ' + esc(c.root_hash_sha256.slice(0, 16)) + '…</div>';
+      if (c.root_hash_sha256) {
+        tx += '<div class="small muted mono">root ' + esc(c.root_hash_sha256.slice(0, 16)) + '…</div>';
+      }
+      var status = trackerStatus(c, today);
+      var statusHtml;
+      var countsCell = k.scored != null
+        ? k.scored + ' scored of ' + k.native + ' · ' + k.act + ' ACT · ' + k.abstain + ' abstain · ' + k.refused_total + ' refused'
+        : 'Counts not published yet.';
+      if (status === "resolved") {
+        resolvedCount += 1;
+        var r = c.resolution;
+        var resLine = r.resolved + ' resolved · ' + r.pending + ' pending' +
+          ((r.resolved_correct != null && r.resolved_incorrect != null)
+            ? ' · ' + r.resolved_correct + ' correct · ' + r.resolved_incorrect + ' incorrect' : '');
+        statusHtml = '<span class="status resolved">resolved</span><br><span class="small">' + esc(resLine) + '</span>' +
+          (r.outcome ? '<br><span class="small muted">' + esc(r.outcome) + '</span>' : '');
+      } else if (status === "overdue") {
+        statusHtml = '<span class="status overdue">Resolution overdue</span>';
+      } else {
+        statusHtml = '<span class="status waiting">waiting for resolution</span>';
+      }
+      var point = (c.resolution_point_utc || "").slice(0, 10);
+      var fetchFrom = (c.resolution_earliest_fetch_utc || "").slice(0, 10);
       html += '<tr><td data-label="Cohort">' + esc(c.cohort_date) + '</td>' +
-        '<td data-label="Counts">' + k.scored + ' scored of ' + k.native + ' · ' + k.act + ' ACT · ' +
-        k.abstain + ' abstain · ' + k.refused_total + ' refused</td>' +
-        '<td data-label="Resolution point">' + esc(c.resolution_point_utc.slice(0, 10)) +
-        '<br><span class="small muted">results from ' + esc(c.resolution_earliest_fetch_utc.slice(0, 10)) + '</span></td>' +
-        '<td data-label="Status"><span class="status waiting">waiting for resolution</span></td>' +
+        '<td data-label="Counts">' + countsCell + '</td>' +
+        '<td data-label="Resolution point">' + esc(point || '—') +
+        (fetchFrom ? '<br><span class="small muted">results from ' + esc(fetchFrom) + '</span>' : '') + '</td>' +
+        '<td data-label="Status">' + statusHtml + '</td>' +
         '<td data-label="On-chain record">' + tx + '</td></tr>';
     });
     (manifest.cohort_dates_pending || []).forEach(function (d) {
@@ -293,6 +337,15 @@
         '<td data-label="On-chain record">—</td></tr>';
     });
     el("tracker-body").innerHTML = html;
+    /* Lede from data: the 24-hour grace is stated, and the resolved
+       count replaces "nothing has resolved yet" once a cohort resolves. */
+    var lede = el("tracker-lede");
+    if (lede) {
+      var total = manifest.cohorts.length;
+      lede.textContent = "Every daily cohort, waiting or resolved, with its on-chain record. Resolved and waiting are shown separately — " +
+        (resolvedCount === 0 ? "nothing has resolved yet" : resolvedCount + " of " + total + " cohorts resolved") +
+        ", and a missed resolution is shown as overdue only after a 24-hour grace past the earliest fetch date, never silently left as “waiting”.";
+    }
   }
 
   /* --- ACT history (aggregates only) ------------------------------------ */

@@ -239,7 +239,9 @@ table.tracker a {
   display: inline-flex; align-items: center; min-height: 44px; padding: 6px 2px;
 }
 .status { font-weight: 700; }
-.status.waiting { color: var(--amber); }
+.status.waiting { color: var(--faint); }
+.status.overdue { color: var(--amber); }
+.status.resolved { color: var(--faint); }
 .status.done { color: var(--green); }
 .status.pending { color: var(--faint); }
 @media (max-width: 640px) {
