@@ -23,8 +23,8 @@
   <p class="attrib">Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener"><img class="cg-logo" src="assets/coingecko-api-lockup.svg" alt="CoinGecko API logo" width="100" height="18"> CoinGecko API</a></p>
   <p class="agent-def">This agent screens, scores, refuses, and records decisions on-chain autonomously every day. It never trades. The only thing written to Solana is a memo hash.</p>
   <details class="id-toggle">
-    <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
-    <p class="locked">Menyaring, menilai, menolak, dan mencatat keputusan on-chain secara otonom setiap hari.</p>
+    <summary>Ringkasan dalam Bahasa Indonesia</summary>
+    <p class="locked">Agen ini menyaring, menilai, dan menolak token setiap hari, tanpa pernah berdagang. Yang ditulis ke Solana devnet (jaringan uji) hanyalah sidik jari (hash) dari keputusan harian, dicatat sebelum hasilnya diketahui. Panel verifikasi membuktikan memo itu ada, hash mana yang dikomitkan, dan waktu bloknya mendahului titik resolusi. Panel tidak membuktikan bahwa masukan yang tidak dipublikasikan menghasilkan skor tersebut. Model belum terbukti unggul dalam memilih token.</p>
   </details>
 </header>
 
@@ -58,7 +58,7 @@
   <h2>Verify it yourself</h2>
   <p class="lede">Check a cohort&rsquo;s on-chain record in your own browser. No server, no key, no wallet: your browser reads the memo from Solana devnet and compares it with the public receipt. One Verify per cohort; nothing runs until you press it.</p>
   <details class="id-toggle">
-    <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
+    <summary>Bahasa Indonesia</summary>
     <p class="locked">Label status dalam bahasa Indonesia: RECOMPUTED (hash matches) = DIHITUNG ULANG (hash cocok); RECORDED ON-CHAIN (block time checked) = TERCATAT ON-CHAIN (waktu blok diperiksa); MISMATCH = TIDAK COCOK; No memo yet — cohort not recorded = Belum ada memo — kohort belum dicatat; Resolution overdue = Resolusi terlambat. The devnet RPC could not be reached from your browser = RPC devnet tidak dapat dijangkau dari browser Anda; stored copy, not a live RPC call = salinan tersimpan, bukan RPC langsung.</p>
   </details>
   <div id="verify-panel"><p class="muted">Loading…</p></div>
@@ -142,7 +142,7 @@
   <div id="skill-two-numbers"></div>
   <blockquote>
     <details class="id-toggle">
-      <summary style="cursor:pointer;display:inline-block;padding:4px 12px;border:1px solid var(--border);border-radius:999px;font-size:13px;color:var(--muted)">Bahasa Indonesia</summary>
+      <summary>Bahasa Indonesia</summary>
       <p class="locked">Kemampuan memilih token <strong>tidak terbukti, dan data tidak cukup untuk membedakan dari efek kecil</strong>. Skill terhadap hasil ter-demean adalah -0,006 (CI95 melewati nol); korelasi peringkat per tanggal +0,136 (CI95 [-0,013, +0,287], hanya 25 tanggal). Skor model didominasi gerakan SOL minggu lalu, yaitu skor per tanggal (rezim pasar), bukan bukti kemampuan memilih token.</p>
     </details>
     <p class="small muted">In plain terms: token-picking ability is not demonstrated, and the data cannot tell zero apart from a small effect. The score is dominated by last week’s SOL move — a daily regime read, not proof of token-picking ability.</p>

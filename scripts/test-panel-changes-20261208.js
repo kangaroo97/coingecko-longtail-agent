@@ -45,11 +45,11 @@ const CONSTS = ["EXPLAIN_200", "EXPLAIN_404", "EXPLAIN_NEUTRAL",
   "MISMATCH_RECOMPUTE_NOTE", "MISMATCH_CROSSCHECK_NOTE"]
   .map((n) => extractConst(SRC, n)).join("\n");
 const FNS = ["esc", "resolutionState", "hasReceipt", "cohortSig",
-  "cohortExplorer", "verifyRowHTML"]
+  "cohortExplorer", "verifyRowHTML", "receiptNoteText"]
   .map((n) => extractFn(SRC, n)).join("\n");
 const load = new Function(CONSTS + "\n" + FNS +
-  "\nreturn { esc, resolutionState, verifyRowHTML };");
-const { resolutionState, verifyRowHTML } = load();
+  "\nreturn { esc, resolutionState, verifyRowHTML, receiptNoteText };");
+const { resolutionState, verifyRowHTML, receiptNoteText } = load();
 
 // Fake DOM element for setStep (extracted separately below).
 function makeLi() {
@@ -181,6 +181,35 @@ check("9c no Indonesian UI string left in app.js",
 check("9d Indonesian versions are in the toggle glossary (index.html)",
   HTML.includes("The devnet RPC could not be reached from your browser = RPC devnet tidak dapat dijangkau dari browser Anda") &&
   HTML.includes("stored copy, not a live RPC call = salinan tersimpan, bukan RPC langsung"));
+
+// 11. Verify hover only on devices that can hover (touch screens keep the normal fill).
+check("11a hover rule is inside @media (hover: hover)",
+  CSS.includes("@media (hover: hover) {\n  .verify-btn:not(:disabled):hover { background: var(--accent); color: #0b0e13; }\n}"));
+check("11b no bare :hover rule left outside the media query",
+  !/(^|\n)\.verify-btn:not\(:disabled\):hover \{/.test(CSS));
+
+// 12. Receipt note: old sentence only when the memo was read.
+check("12a receipt note (memo read, receipt missing) -> old sentence",
+  receiptNoteText(null, "6d5a6df0") === "Public receipt could not be fetched in this session; the cross-check compared the memo root with cohorts.json only.");
+check("12b receipt note (memo not read) -> no cross-check sentence",
+  receiptNoteText(null, null) === "No cross-check was performed because the memo could not be read.");
+check("12c receipt note (receipt present) -> null",
+  receiptNoteText({ root_hash_sha256: "x" }, "6d5a6df0") === null);
+
+// 13. Header language summary: label, text, styling.
+check("13a header toggle label is the summary label",
+  HTML.includes("<summary>Ringkasan dalam Bahasa Indonesia</summary>"));
+const headerSummary = (HTML.match(/<summary>Ringkasan dalam Bahasa Indonesia<\/summary>\s*<p class="locked">([\s\S]*?)<\/p>/) || [])[1] || "";
+check("13b summary text contains hash", headerSummary.includes("hash"));
+check("13c summary text contains tanpa pernah berdagang", headerSummary.includes("tanpa pernah berdagang"));
+check("13d summary text does not contain setiap keputusan", !headerSummary.includes("setiap keputusan"));
+check("13e the other two toggles keep the Bahasa Indonesia label",
+  (HTML.match(/<summary>Bahasa Indonesia<\/summary>/g) || []).length === 2);
+check("13f CSS: .id-toggle spacing", CSS.includes(".id-toggle { margin: 16px 0; }"));
+check("13g CSS: summary height follows content, text vertically centred",
+  CSS.includes("display: inline-flex; align-items: center; min-height: 36px;"));
+check("13h CSS: expanded paragraph clearly separated",
+  CSS.includes(".id-toggle p.locked { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }"));
 
 // 10. Stored-copy failure classification (async; uses the shipped code
 // with a mocked fetch). State (a) "absent" only when EVERY candidate

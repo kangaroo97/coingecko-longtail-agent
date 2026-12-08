@@ -102,6 +102,18 @@ section.panel > .lede { color: var(--muted); margin: 0 0 16px; font-size: 15px; 
 .mono { font-family: var(--font); font-weight: 600; font-size: 13px; word-break: break-all; overflow-wrap: anywhere; }
 .locked { font-style: italic; }
 
+/* Language-summary toggles: the button height follows its content, the
+   text is vertically centred, and the expanded paragraph is clearly
+   separated from the English paragraph above it. */
+.id-toggle { margin: 16px 0; }
+.id-toggle summary {
+  display: inline-flex; align-items: center; min-height: 36px;
+  padding: 6px 14px; line-height: 1.4;
+  border: 1px solid var(--border); border-radius: 999px;
+  font-size: 13px; color: var(--muted); cursor: pointer;
+}
+.id-toggle p.locked { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+
 /* Hero */
 .hero-sentence { font-size: 20px; line-height: 1.45; margin: 20px 0 10px; font-weight: 600; }
 .hero-user { font-size: 16px; color: var(--muted); margin: 0 0 18px; line-height: 1.6; }
@@ -166,7 +178,9 @@ section.panel > .lede { color: var(--muted); margin: 0 0 16px; font-size: 15px; 
   background: var(--accent-dim); color: #fff; font-size: 17px; font-weight: 700;
   border: 1px solid var(--accent); border-radius: 10px; cursor: pointer;
 }
-.verify-btn:not(:disabled):hover { background: var(--accent); color: #0b0e13; }
+@media (hover: hover) {
+  .verify-btn:not(:disabled):hover { background: var(--accent); color: #0b0e13; }
+}
 .verify-btn:disabled:not(.busy) { background: var(--surface-2); color: var(--muted); border-color: var(--border); opacity: 1; cursor: not-allowed; }
 .verify-btn:focus-visible { background: var(--accent-dim); color: #fff; }
 .verify-btn:active { background: var(--accent-dim); color: #fff; }

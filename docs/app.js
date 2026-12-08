@@ -647,6 +647,15 @@
   function hasReceipt(c) {
     return !!(c.tx_signature && c.root_hash_sha256);
   }
+  /* Receipt note: the old sentence is only for the case where the memo
+     was read but the receipt could not be fetched. When the memo was
+     not read, no cross-check was performed at all. */
+  function receiptNoteText(receipt, memoRoot) {
+    if (receipt) return null;
+    return memoRoot
+      ? "Public receipt could not be fetched in this session; the cross-check compared the memo root with cohorts.json only."
+      : "No cross-check was performed because the memo could not be read.";
+  }
   /* Resolution state from data only (SITE-PLAN §3: the resolution
      POINT passing while status is still waiting shows "Resolution
      overdue", never a silent "waiting"). */
@@ -861,7 +870,7 @@
     /* C. Receipt fetch for the cross-check (best effort). */
     var receipt = await fetchReceipt(c.cohort_date, log); renderLog();
     var receiptRoot = receipt && receipt.root_hash_sha256 ? receipt.root_hash_sha256 : null;
-    var receiptNote = receipt ? null : "Public receipt could not be fetched in this session; the cross-check compared the memo root with cohorts.json only.";
+    var receiptNote = receiptNoteText(receipt, memoRoot);
     var manifestRoot = c.root_hash_sha256 || null;
 
     /* D. Recompute mismatch: one fresh retry before concluding. A
