@@ -464,8 +464,8 @@
   var LICENSE_SENTENCE = "Under CoinGecko's licence we cannot publish per-token feature values, so your browser cannot recompute this root from raw inputs. What you can check: the memo exists on Solana devnet, which root it commits to, and that its block time precedes resolution. What you cannot check: that the unpublished inputs produce these scores.";
   var WHY_NOT_RECOMPUTABLE = "The root is the SHA-256 of the complete cohort file, which contains per-token feature values we cannot publish. What is published here are only the aggregate counts in the public receipts, so the root cannot be recomputed from anything published here. Do not expect any published hash to match the root.";
   var WHAT_PANEL_PROVES = "This panel proves the memo exists, which root it commits to, and that it was recorded before resolution. It does not prove that the unpublished inputs produce these scores, or that the model has any skill. Model skill: not demonstrated (BSS +0.002; 95% CI includes zero).";
-  var RPC_UNREACHABLE = "RPC devnet tidak dapat dijangkau dari browser Anda";
-  var STORED_COPY_LABEL = "salinan tersimpan, bukan RPC langsung";
+  var RPC_UNREACHABLE = "The devnet RPC could not be reached from your browser";
+  var STORED_COPY_LABEL = "stored copy, not a live RPC call";
   var AFTER_RESOLUTION = "memo recorded after resolution point — this cohort's commitment does not precede its outcome";
   var DUPLICATE_READ_NOTE = "memo read from duplicate transaction (same root hash)";
   var DUPLICATE_EXPLAIN = "The first send attempt failed with a connection error before returning a signature, so the job retried. The first transaction had in fact already finalized. Both memos carry the same root hash; this is one cohort, not two.";
@@ -612,17 +612,23 @@
   function fetchStoredCopy(date, log) {
     var cands = storedCopyCandidates(date);
     var next = 0;
+    /* State (a) "absent" only when EVERY candidate returns HTTP 404.
+       Any other failure (timeout, 5xx, CORS, network error) is state
+       (b) "unreachable": the copy may exist, it just could not be
+       fetched right now. */
+    var sawNon404 = false;
     function attempt() {
-      if (next >= cands.length) return Promise.resolve(null);
+      if (next >= cands.length) return Promise.resolve({ error: sawNon404 ? "unreachable" : "absent" });
       var url = cacheBust(cands[next]);
       next += 1;
       log.push("GET " + url + " (stored copy)");
       return fetch(url, { cache: "no-store" }).then(function (resp) {
         log.push("GET " + url + " -> HTTP " + resp.status);
-        if (!resp.ok) return attempt();
+        if (!resp.ok) { if (resp.status !== 404) sawNon404 = true; return attempt(); }
         return resp.json().then(function (d) { return { tx: d, url: url }; });
       }).catch(function (e) {
         log.push("GET " + url + " -> network error: " + (e && e.message || e));
+        sawNon404 = true;
         return attempt();
       });
     }
@@ -831,10 +837,14 @@
       setStep("memo", "fail");
       setStep("root", "fail");
     }
-    /* Stored-copy fallback when live RPC failed after its retry. */
+    /* Stored-copy fallback when live RPC failed after its retry.
+       storedFail records why no copy was retrieved, for the NOT CHECKED
+       reason below. Default "absent" when the fallback did not run. */
+    var storedFail = "absent";
     if (!tx) {
       var stored = await fetchStoredCopy(c.cohort_date, log); renderLog();
-      if (stored) {
+      if (stored && stored.error) storedFail = stored.error;
+      if (stored && stored.tx) {
         var sm = memoFromTx(stored.tx);
         if (sm && sm.root) {
           memoText = sm.memo; memoRoot = sm.root;
@@ -914,7 +924,10 @@
     /* H. Render the result. */
     var out = "";
     function explorerLine() {
-      return '<p class="small">Explorer: <a href="' + esc(cohortExplorer(c)) + '" target="_blank" rel="noopener">open the memo transaction</a> · Python check: <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/verify_predictions.py" target="_blank" rel="noopener">verify_predictions.py</a></p>';
+      /* The Python check needs the complete cohort file, which is published
+         only for 4 December, so the link appears only on that card. */
+      var py = everPublished ? ' · Python check: <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/verify_predictions.py" target="_blank" rel="noopener">verify_predictions.py</a>' : '';
+      return '<p class="small">Explorer: <a href="' + esc(cohortExplorer(c)) + '" target="_blank" rel="noopener">open the memo transaction</a>' + py + '</p>';
     }
     function recordedHTML() {
       var h = '<div class="verify-recorded">';
@@ -947,7 +960,9 @@
          was checked live. No (c) state, no green, no mismatch. */
       out += '<p class="verify-status notchecked"><strong>NOT CHECKED</strong></p>';
       out += "<p>" + esc(RPC_UNREACHABLE) + ".</p>";
-      out += '<p class="small">The memo could not be read from Solana devnet in this session (one automatic retry, then stopped). No stored copy of this transaction is in the public repo, so there is nothing to check against. What is on record:</p>';
+      out += '<p class="small">' + (storedFail === "unreachable"
+        ? "The memo could not be read from Solana devnet in this session (one automatic retry, then stopped). A stored copy could not be fetched right now (network or host unreachable). Try again in a moment. What is on record:"
+        : "The memo could not be read from Solana devnet in this session (one automatic retry, then stopped). No stored copy of this transaction is in the public repo, so there is nothing to check against. What is on record:") + '</p>';
       if (recomputedHash) out += hashLine("Recomputed root (from the published file)", recomputedHash);
       out += hashLine("Root in the public receipt", receiptRoot);
       out += hashLine("Root in cohorts.json", manifestRoot);

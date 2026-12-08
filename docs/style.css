@@ -166,8 +166,10 @@ section.panel > .lede { color: var(--muted); margin: 0 0 16px; font-size: 15px; 
   background: var(--accent-dim); color: #fff; font-size: 17px; font-weight: 700;
   border: 1px solid var(--accent); border-radius: 10px; cursor: pointer;
 }
-.verify-btn:hover { background: var(--accent); color: #0b0e13; }
-.verify-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.verify-btn:not(:disabled):hover { background: var(--accent); color: #0b0e13; }
+.verify-btn:disabled:not(.busy) { background: var(--surface-2); color: var(--muted); border-color: var(--border); opacity: 1; cursor: not-allowed; }
+.verify-btn:focus-visible { background: var(--accent-dim); color: #fff; }
+.verify-btn:active { background: var(--accent-dim); color: #fff; }
 .verify-btn.busy:disabled { cursor: wait; }
 .verify-status { font-size: 15px; font-weight: 700; margin-top: 12px; line-height: 1.5; }
 /* Panel status colours (SITE-PLAN §3): green ONLY for RECOMPUTED;

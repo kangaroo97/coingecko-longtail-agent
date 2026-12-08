@@ -18,6 +18,7 @@ const path = require("path");
 
 const SRC = fs.readFileSync(path.join(__dirname, "..", "docs", "app.js"), "utf8");
 const CSS = fs.readFileSync(path.join(__dirname, "..", "docs", "style.css"), "utf8");
+const HTML = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");
 
 function extractFn(src, name) {
   const start = src.indexOf("function " + name + "(");
@@ -146,5 +147,85 @@ check("4c CSS: .ck-warn is amber",
 check("5 no correct/incorrect in docs/app.js",
   !/resolved_correct|resolved_incorrect|\bcorrect\b/i.test(SRC));
 
-console.log("\n" + pass + " passed, " + fail + " failed");
-process.exit(fail ? 1 : 0);
+// 6. Disabled ("No memo yet") button: neutral gray, readable contrast.
+check("6a disabled button: neutral gray rule (not accent, not busy)",
+  CSS.includes(".verify-btn:disabled:not(.busy) { background: var(--surface-2); color: var(--muted); border-color: var(--border); opacity: 1; cursor: not-allowed; }"));
+check("6b disabled button: hover does not recolour it",
+  CSS.includes(".verify-btn:not(:disabled):hover"));
+function lum(hexs) {
+  const ch = [0, 2, 4].map((i) => parseInt(hexs.substr(i, 2), 16) / 255);
+  const lin = ch.map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+const cr = (lum("9aa5b8") + 0.05) / (lum("1a2030") + 0.05);
+check("6c disabled button contrast: muted #9aa5b8 on surface-2 #1a2030 >= 4.5 (WCAG AA)",
+  cr >= 4.5, "ratio " + cr.toFixed(2) + ":1");
+
+// 7. Verify button: focus/active keep the normal fill (only the outline may show).
+check("7a focus keeps the normal background/color",
+  CSS.includes(".verify-btn:focus-visible { background: var(--accent-dim); color: #fff; }"));
+check("7b active keeps the normal background/color",
+  CSS.includes(".verify-btn:active { background: var(--accent-dim); color: #fff; }"));
+
+// 8. verify_predictions.py link only on the Dec 4 card (option A).
+check("8 explorerLine: Python check link only when everPublished",
+  SRC.includes("var py = everPublished ? ' · Python check:"));
+
+// 9. English strings on the English page; Indonesian only via the toggle.
+check("9a RPC message is English",
+  SRC.includes('var RPC_UNREACHABLE = "The devnet RPC could not be reached from your browser";'));
+check("9b stored-copy label is English",
+  SRC.includes('var STORED_COPY_LABEL = "stored copy, not a live RPC call";'));
+check("9c no Indonesian UI string left in app.js",
+  !/tidak dapat dijangkau|salinan tersimpan/.test(SRC));
+check("9d Indonesian versions are in the toggle glossary (index.html)",
+  HTML.includes("The devnet RPC could not be reached from your browser = RPC devnet tidak dapat dijangkau dari browser Anda") &&
+  HTML.includes("stored copy, not a live RPC call = salinan tersimpan, bukan RPC langsung"));
+
+// 10. Stored-copy failure classification (async; uses the shipped code
+// with a mocked fetch). State (a) "absent" only when EVERY candidate
+// returns HTTP 404; any other failure is state (b) "unreachable".
+const REPO_RAW_SRC = extractConst(SRC, "REPO_RAW");
+const COPY_FNS = ["storedCopyCandidates", "cacheBust", "fetchStoredCopy"]
+  .map((n) => extractFn(SRC, n)).join("\n");
+function mockFetch(behaviours) {
+  let i = 0;
+  return function (url) {
+    const b = behaviours[Math.min(i, behaviours.length - 1)];
+    i++;
+    if (b.reject) return Promise.reject(new Error(b.reject));
+    return Promise.resolve({
+      ok: b.status >= 200 && b.status < 300,
+      status: b.status,
+      json: function () { return Promise.resolve({ result: { slot: 1 } }); }
+    });
+  };
+}
+async function runCopy(behaviours) {
+  const loadCopy = new Function("fetch", REPO_RAW_SRC + "\n" + COPY_FNS +
+    "\nreturn fetchStoredCopy('2026-12-08', []);");
+  return await loadCopy(mockFetch(behaviours));
+}
+(async function main() {
+  const r10a = await runCopy([{ status: 404 }, { status: 404 }, { status: 404 }]);
+  check("10a stored copy: all 404 -> error absent (state a)",
+    r10a && r10a.error === "absent", JSON.stringify(r10a));
+  const r10b = await runCopy([{ status: 404 }, { reject: "timeout" }, { status: 404 }]);
+  check("10b stored copy: 404 + timeout + 404 -> error unreachable (state b)",
+    r10b && r10b.error === "unreachable", JSON.stringify(r10b));
+  const r10c = await runCopy([{ status: 500 }, { status: 500 }, { status: 503 }]);
+  check("10c stored copy: 5xx -> error unreachable (state b)",
+    r10c && r10c.error === "unreachable", JSON.stringify(r10c));
+  const r10d = await runCopy([{ status: 200 }, { status: 404 }, { status: 404 }]);
+  check("10d stored copy: first 200 -> returns tx (success path intact)",
+    r10d && !!r10d.tx && !!r10d.url, JSON.stringify(r10d && Object.keys(r10d)));
+  check("10e NOT CHECKED reason (a): all-404 text present",
+    SRC.includes("No stored copy of this transaction is in the public repo, so there is nothing to check against."));
+  check("10f NOT CHECKED reason (b): unreachable text present",
+    SRC.includes("A stored copy could not be fetched right now (network or host unreachable). Try again in a moment."));
+  check("10g NOT CHECKED reason: chosen from storedFail",
+    SRC.includes('storedFail === "unreachable"'));
+
+  console.log("\n" + pass + " passed, " + fail + " failed");
+  process.exit(fail ? 1 : 0);
+})();
