@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-origin spike test (temporary, 8 Dec 2026)</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; line-height: 1.5; }
+  .pass { color: #0a7d2c; font-weight: bold; }
+  .fail { color: #b3261e; font-weight: bold; }
+  .pending { color: #666; }
+  pre { background: #f2f2f2; padding: 8px; overflow-x: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Cross-origin spike test</h1>
+<p>Temporary page, 8 Dec 2026. Deleted after the test. Two checks, both must say PASS.</p>
+<p>Origin: <span id="origin" class="pending">...</span></p>
+<h2>Test 1: Solana devnet RPC getTransaction</h2>
+<p id="t1" class="pending">Running...</p>
+<pre id="t1d"></pre>
+<h2>Test 2: raw GitHub cohorts.json (cache-bust)</h2>
+<p id="t2" class="pending">Running...</p>
+<pre id="t2d"></pre>
+<h2>Summary</h2>
+<p id="sum" class="pending">Running...</p>
+<script>
+(function () {
+  document.getElementById('origin').textContent = location.origin;
+  var done = { t1: null, t2: null };
+  function finish() {
+    if (done.t1 === null || done.t2 === null) return;
+    var el = document.getElementById('sum');
+    if (done.t1 && done.t2) { el.textContent = 'PASS: both cross-origin calls work from this page.'; el.className = 'pass'; }
+    else { el.textContent = 'FAIL: at least one call failed. Screenshot this page and send it to AETHER.'; el.className = 'fail'; }
+  }
+  // Test 1: devnet getTransaction for the Dec 7 canonical memo tx
+  fetch('https://api.devnet.solana.com', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTransaction',
+      params: ['4fYgSjZY68KPwAgrdRTSLfYPxHqCdQH8UgBLsST9CWv9xf1VXqqovJG23Lv6bf63cYRUkhDYRrSWsyUdv9i8RzpG',
+        { commitment: 'finalized', maxSupportedTransactionVersion: 0, encoding: 'jsonParsed' }] })
+  })
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    var memo = '';
+    (d.result.transaction.message.instructions || []).forEach(function (ix) {
+      if (ix.program === 'spl-memo') memo = ix.parsed;
+    });
+    var ok = memo.indexOf('e44e582c0f273878c566905dc60bb85ee0d5671e812b6a20c511d1752e3b4056') !== -1;
+    var el = document.getElementById('t1');
+    document.getElementById('t1d').textContent = 'slot: ' + d.result.slot + '\nmemo: ' + memo;
+    el.textContent = ok ? 'PASS: memo found, root hash matches Dec 7 receipt.' : 'FAIL: memo root does not match.';
+    el.className = ok ? 'pass' : 'fail';
+    done.t1 = ok; finish();
+  })
+  .catch(function (e) {
+    var el = document.getElementById('t1');
+    el.textContent = 'FAIL: ' + e.message;
+    el.className = 'fail';
+    document.getElementById('t1d').textContent = String(e);
+    done.t1 = false; finish();
+  });
+  // Test 2: raw GitHub cohorts.json with cache-bust
+  fetch('https://raw.githubusercontent.com/kangaroo97/coingecko-longtail-agent/main/docs/data/cohorts.json?cb=' + Date.now())
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    var dates = (d.cohorts || []).map(function (c) { return c.cohort_date; });
+    var ok = dates.indexOf('2026-12-08') !== -1;
+    var el = document.getElementById('t2');
+    document.getElementById('t2d').textContent = 'cohorts: ' + dates.join(', ');
+    el.textContent = ok ? 'PASS: cohorts.json fetched, Dec 8 cohort present.' : 'FAIL: Dec 8 cohort missing.';
+    el.className = ok ? 'pass' : 'fail';
+    done.t2 = ok; finish();
+  })
+  .catch(function (e) {
+    var el = document.getElementById('t2');
+    el.textContent = 'FAIL: ' + e.message;
+    el.className = 'fail';
+    document.getElementById('t2d').textContent = String(e);
+    done.t2 = false; finish();
+  });
+})();
+</script>
+</body>
+</html>
