@@ -153,17 +153,50 @@
     });
   }
 
+  /* Chart source line, generated from the fetched sources (never a
+     hard-coded date range): consecutive dates with the same source are
+     grouped, e.g. "4 Dec — counts file; 5–8 Dec — public cohort
+     receipts". A date whose remote fetch failed uses the fallback copy
+     in data/manifest.json and is grouped under that source. Only
+     2026-12-04 ever uses the counts file (see fetchActCounts), so its
+     label names that file. */
   function renderChartSource(result) {
-    var usedFallback = Object.keys(result.sources).some(function (d) { return result.sources[d] === "fallback"; });
-    var usedCountsFile = result.sources["2026-12-04"] === "counts-file";
-    var usedReceipts = ["2026-12-05", "2026-12-06", "2026-12-07"].some(function (d) { return result.sources[d] === "receipt"; });
+    var sources = result.sources || {};
+    var dates = Object.keys(sources).sort();
+    function nextDay(d) {
+      var t = new Date(d + "T00:00:00Z").getTime() + 86400000;
+      return new Date(t).toISOString().slice(0, 10);
+    }
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    function fmtDate(d) {
+      var q = d.split("-");
+      return parseInt(q[2], 10) + " " + months[parseInt(q[1], 10) - 1];
+    }
+    function fmtRange(start, end) {
+      if (start === end) return fmtDate(start);
+      var a = fmtDate(start).split(" "), b = fmtDate(end).split(" ");
+      return a[1] === b[1] ? a[0] + "–" + b[0] + " " + b[1] : fmtDate(start) + " – " + fmtDate(end);
+    }
+    var groups = [];
+    dates.forEach(function (d) {
+      var last = groups[groups.length - 1];
+      if (last && last.source === sources[d] && nextDay(last.end) === d) {
+        last.end = d;
+      } else {
+        groups.push({ source: sources[d], start: d, end: d });
+      }
+    });
+    var labels = {
+      "counts-file": "cohort-2026-12-04-counts.json at the repo root (Dec 4 counts derived from the 2026-12-04 cohort file, published 2026-12-07).",
+      "receipt": "public cohort receipts (counts.act).",
+      "fallback": "fallback copy in data/manifest.json (numbers identical to the primary sources)."
+    };
+    var parts = groups.map(function (g) {
+      return fmtRange(g.start, g.end) + " — " + (labels[g.source] || labels["fallback"]);
+    });
+    var usedFallback = dates.some(function (d) { return sources[d] === "fallback"; });
     el("act-chart-source").textContent =
-      "Sources: 4 Dec — " + (usedCountsFile
-        ? "cohort-2026-12-04-counts.json at the repo root (Dec 4 counts derived from the 2026-12-04 cohort file, published 2026-12-07)."
-        : "fallback copy (the repo-root counts file could not be fetched; the fallback number is identical to it).") +
-      " 5–7 Dec — " + (usedReceipts
-        ? "public cohort receipts (counts.act)."
-        : "fallback copy (receipts unreachable from this browser; numbers identical to the receipts).") +
+      "Sources: " + parts.join(" ") +
       (usedFallback ? " At least one bar below uses the fallback copy in data/manifest.json because its remote source could not be fetched." : " No bar below uses the fallback copy.");
   }
 
