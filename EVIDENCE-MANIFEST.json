@@ -51,10 +51,6 @@
       "sha256": "d156768f10381f78897a635e5b31df2df1e95f2e1efb421f2f7474ff9622b387"
     },
     {
-      "path": "predictions-2026-12-04.json",
-      "sha256": "8a485268ad10d6c49e500871c9be7c4988fad010f769f16c5ac055e6511df2e8"
-    },
-    {
       "path": "receipts/CODEPATH-FIX-TEST-2026-12-05.json",
       "sha256": "3cb4261be9f1a4cdfd2faaeb73698eadd2ecf61844903fc919abe381216b7b5a"
     },

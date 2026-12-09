@@ -50,17 +50,10 @@ signal.
 
 ## Cohort 2026-12-04
 
-- `predictions-2026-12-04.json` — 105 dinilai dari 190 total
-  (0 ACT, 105 ABSTAIN), 85 REFUSED (69 liquidity, 16 incomplete
-  features). Per token: score, interval, decision and reason, model
-  version, evidence hash.
-- `cohort-2026-12-04-receipt.json` — devnet transaction receipt for the
-  predictions root hash.
+- `predictions-2026-12-04.json` — removed from the public tree on 2026-12-09 (no written CoinGecko permission by 9 Dec). While public it held 105 scored of 190 total (0 ACT, 105 ABSTAIN), 85 REFUSED (69 liquidity, 16 incomplete features). Per token: score, interval, decision and reason, model version, evidence hash. The complete file is retained locally only.
+- `cohort-2026-12-04-receipt.json` — devnet transaction receipt for the predictions root hash (unchanged).
 - Root hash (SHA-256 of the canonical predictions file content):
-  `6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608`
-- To verify: recompute SHA-256 of `predictions-2026-12-04.json` with the
-  trailing newline removed. It must equal the root hash in the receipt
-  and in the devnet memo transaction linked there.
+  `6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608` (unchanged; the hash is still committed on-chain, but the file it hashes is no longer public, so the root can no longer be recomputed from the public tree).
 
 Note: the 2026-12-04 cohort is one market observation (the market fell
 10.59% that day). Its resolution on 2026-12-11 proves process, not skill,
@@ -71,21 +64,7 @@ this repo.
 
 ## Verify the cohort file yourself (no trust needed)
 
-`verify_predictions.py` (standard library only) recomputes the cohort
-root hash and every per-token evidence hash from the predictions file
-alone:
-
-```
-python3 verify_predictions.py predictions-2026-12-04.json \
-  6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608
-```
-
-Expected: root match PASS, 190 evidence hashes checked, 0 failed,
-exit code 0. The canonical JSON rules (key order, separators, number
-rounding, trailing-newline rule, evidence-hash definition) are written
-out in `CANONICAL-JSON.md`. Compare the root hash against
-`cohort-2026-12-04-receipt.json` and the devnet memo transaction
-linked there.
+The Dec 4 predictions file was removed from the public tree on 2026-12-09, so its root hash can no longer be recomputed from public files. `verify_predictions.py` (standard library only) documents the procedure that was used while the file was public, and still verifies the locally retained copy. What remains publicly checkable is option (c): the devnet memo exists, carries the root hash above, and its block time precedes the resolution point — see the verification panel on the live site.
 
 ## Try it without an API key (synthetic-data sample)
 
@@ -289,11 +268,11 @@ Notes:
 
 ## Data and license
 
-Pending status: the 2026-12-04 cohort file in this repo still contains per-token feature values. Its publication status is pending CoinGecko's reply to our follow-up email (requested by 9-10 Dec 2026). If CoinGecko does not permit it, or no reply arrives by 9 Dec, the file is removed from the public tree.
+Removed: the 2026-12-04 cohort file was removed from the public tree on 2026-12-09 after no written CoinGecko permission arrived by 9 Dec. No per-token feature values are published.
 
 Market data: CoinGecko API. Only derived data are published here. Raw API responses are never committed; the local raw cache is deleted when API access ends (2026-12-31), per the CoinGecko API Terms.
 
-What is published: aggregate findings (backtest summaries, calibration table, stage-3 diagnostics, cohort funnels), model decisions and scores with their evidence hashes, the frozen model coefficients, and the Solana devnet receipts that commit each cohort's root hash. Per-token decision rows are published only for the 2026-12-04 cohort (temporary, see Pending status above); other cohorts are published only as root hashes and commitments.
+What is published: aggregate findings (backtest summaries, calibration table, stage-3 diagnostics, cohort funnels), model decisions and scores with their evidence hashes, the frozen model coefficients, and the Solana devnet receipts that commit each cohort's root hash. No per-token decision rows are published. The 2026-12-04 per-token file was removed from the public tree on 2026-12-09. All cohorts are published only as root hashes, commitments, and aggregate counts.
 
 What is not published: raw price and volume panels, per-token per-window feature tables, and any other output that could expose or reconstruct CoinGecko data.
 

@@ -187,7 +187,7 @@
       }
     });
     var labels = {
-      "counts-file": "cohort-2026-12-04-counts.json at the repo root (Dec 4 counts derived from the 2026-12-04 cohort file, published 2026-12-07).",
+      "counts-file": "cohort-2026-12-04-counts.json at the repo root (Dec 4 counts derived from the 2026-12-04 cohort file, published 2026-12-07). (the cohort file itself was removed from the public tree on 9 December 2026; earlier versions remain in the repository's git history)",
       "receipt": "public cohort receipts (counts.act).",
       "fallback": "fallback copy in data/manifest.json (numbers identical to the primary sources)."
     };
