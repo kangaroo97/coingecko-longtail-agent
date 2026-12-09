@@ -198,6 +198,79 @@ deleted when API access ends (2026-12-31) per the API terms.
 Powered by [CoinGecko API](https://www.coingecko.com/en/api/).
 On-chain data provided by [GeckoTerminal](https://www.geckoterminal.com).
 
+## How Solana is used
+
+Solana devnet only. No mainnet transactions, no trading, no swaps, no token
+transfers, and no interaction with any user's wallet or funds.
+
+Each day, after the cohort is scored, the agent computes one SHA-256 root hash
+over the canonical JSON text of the complete cohort predictions file (without
+the trailing newline) and commits it to Solana devnet in a single memo
+transaction, before the outcomes are known. The memo text is
+`coingecko-longtail cohort {date} model v1 root sha256:{root_hash}`. The only
+on-chain writes are memo transactions carrying the day's root hash. They are
+sent from a dedicated devnet wallet funded with faucet SOL. Each of the 190
+per-token records inside the file also carries its own evidence hash (SHA-256
+of that token's evidence record).
+
+Canonical transaction rule: the earliest finalized transaction carrying a
+given root hash is the canonical one. If the same root hash is committed a
+second time (a duplicate memo in a later slot), the panel lists both, labelled
+canonical and duplicate, and uses the canonical block time for the
+precedes-resolution check.
+
+What this proves: that a hash of that day's decisions existed on-chain at a
+specific block time, before the resolution point; and that the recorded root
+matches the public receipt and cohorts.json (and, for 2026-12-04, the
+published file recomputed to the same hash while it was public).
+
+What it does not prove: that the unpublished inputs produced those scores;
+that the model is skillful at picking tokens; or that any token will rise or
+fall. The on-chain record proves when the decisions were committed, not that
+they are right.
+
+## What you can check without an API key
+
+No CoinGecko API key is needed to verify the public record:
+
+- Verification panel: open the live site and press Verify on any cohort row.
+  The panel reads the Solana devnet memo for that cohort, compares the memo
+  root with the public receipt and cohorts.json roots, and shows RECOMPUTED
+  (2026-12-04 only, when the published file is fetched and its hash matches),
+  RECORDED ON-CHAIN, or a mismatch with both hashes.
+- Public receipts: the repo holds one receipt per cohort
+  (cohort-YYYY-MM-DD-receipt.json) with counts, root hash, transaction
+  signature, slot, and block time.
+- Solana explorer (devnet): paste any receipt's transaction signature into
+  the explorer and confirm the memo text equals the root hash and the block
+  time is before the cohort's resolution point.
+- Recompute the 2026-12-04 cohort: predictions-2026-12-04.json has been
+  pulled from the public tree, so the recompute path is unavailable: the file
+  is no longer fetchable, so the root cannot be recomputed from anything
+  published here. The panel shows the recorded-on-chain state (memo, receipt,
+  and cohorts.json roots) instead.
+- Run the code path on synthetic data: sample/sample_keyless.py uses
+  fixed-seed synthetic data, labelled synthetic, not CoinGecko data. It runs
+  with no API key.
+
+## What requires a CoinGecko API key
+
+Running the live pipeline needs a CoinGecko API key (set COINGECKO_API_KEY
+in .env; see .env.example; never commit .env):
+
+- fetch_universe.py: fetches the token universe and market data from the
+  CoinGecko API. universe-filters.json is not in the repo; it is created
+  locally by fetch_universe.py.
+- fetch_history.py: fetches historical price data for calibration and
+  resolution.
+- cohort_loop.py: scores a new daily cohort from live data and, with
+  --record, sends the root hash to Solana devnet in one memo transaction
+  (needs SOLANA_DEVNET_KEYPAIR as well; devnet only, faucet funds).
+
+Without a key, the pipeline cannot fetch live data, so no new cohort can be
+scored. Everything in "What you can check without an API key" above still
+works, because it only reads the published record.
+
 ## How to run
 
 **Keyless first:** `python3 sample/sample_keyless.py` runs the full
