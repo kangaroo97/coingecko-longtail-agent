@@ -26,21 +26,38 @@ signal.
   standardization, and hashes. A new model means a new version; old
   cohorts are never changed.
 - Pre-registration status: the 2026-12-05 to 2026-12-07 cohorts are
-  fully pre-registered (the rules hash was recorded on-chain before
-  those predictions). The 2026-12-04 cohort was recorded 13 minutes
-  before the first rules hash, under rules identical in content except
-  (i) a wording correction (the "daily close" phrasing replaced by the
-  verified 00:00 UTC convention) and (ii) clauses added in later
-  versions (entry-point vs recording-time gap; the 00:00 UTC price is
-  a measurement point, not tradeable after the decision; all results
-  are gross). The original pre-hash rules text has no independent
+  pre-registered for the outcome definition. The outcome definition
+  (7-day token return vs SOL, gross) and the ACT threshold 0.55 are
+  identical in all versions of the rules, and a rules hash was recorded
+  on-chain before those predictions. But the final frozen rules text
+  (sha256 `656db1bfb6c9a92d41a42e0d6540c6436c900f51ea3b48753ca6df4b633b1987`,
+  committed 07:40:31Z on 2026-12-04) was never hashed on-chain. The
+  last rules hash recorded on-chain is `6b7f40f8...` (memo 2AGU3PoF,
+  about 07:29:59Z on 2026-12-04), roughly 10 minutes before the final
+  frozen text. Several rule updates were made after the first on-chain
+  hash (`afaab7f8...`, 05:07:36Z on 2026-12-04); the outcome definition
+  and the 0.55 threshold did not change in any of them. So "fully
+  pre-registered" here means the outcome definition was committed
+  on-chain before those cohorts and never changed, with the final
+  frozen text as a repo-only refinement. The 2026-12-04 cohort was
+  recorded 13 minutes before the first rules hash, under rules identical
+  in content except (i) a wording correction (the "daily close" phrasing
+  replaced by the verified 00:00 UTC convention) and (ii) clauses added
+  in later versions (entry-point vs recording-time gap; the 00:00 UTC
+  price is a measurement point, not tradeable after the decision; all
+  results are gross). The original pre-hash rules text has no independent
   timestamp. The 0.55 threshold was written in the stage-2 report
   before the first cohort, and the first cohort's result was 0 ACT.
   Full change list: the changelog in `RESOLUTION-RULES.md`.
-- SHA-256 of both files, recorded in Solana devnet memo transactions
-  on 2026-12-04. Current rules version (changelog appended):
+- SHA-256 of both files. The repo's current `RESOLUTION-RULES.md`
+  (frozen 07:40:31Z on 2026-12-04) has sha256
+  `656db1bfb6c9a92d41a42e0d6540c6436c900f51ea3b48753ca6df4b633b1987`.
+  It was never recorded on-chain. The last rules hash recorded on-chain
+  is `6b7f40f8...` (memo 2AGU3PoF, about 07:29:59Z on 2026-12-04):
   https://explorer.solana.com/tx/2AGU3PoF6t8VtFFau22BAXoYFMo1w3sYYa9sU3urXsHtihCBBAfw932BDWfgEWmyjam35FXjDitznoHFsbTRv1Lx?cluster=devnet
-  - `RESOLUTION-RULES.md` sha256 (current):
+  - `RESOLUTION-RULES.md` sha256 (repo, frozen, never on-chain):
+    `656db1bfb6c9a92d41a42e0d6540c6436c900f51ea3b48753ca6df4b633b1987`
+  - `RESOLUTION-RULES.md` sha256 (last on-chain):
     `6b7f40f8e5d1ca94c3db6dcc0a3aa60a5b7130f34b57d78249211584f349462d`
   - `model-v1-freeze.json` sha256 (unchanged):
     `8f6c9d0b4eb1d3097b984a696ab8eb1cefb3273d44f92de27803bbf9e01bd4c2`
