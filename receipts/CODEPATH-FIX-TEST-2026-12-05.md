@@ -32,8 +32,7 @@ Perintah: `CG_CACHE_DIR=<cache-cohort-2026-12-05> python3 cohort_loop.py 2026-12
 Corong identik: 190 native, 106 dinilai, ACT 51, ABSTAIN 55, REFUSED
 likuiditas 66, REFUSED tanpa fitur 18.
 
-Lima token dengan skor tertulis berbeda 0,0001: book-of-meme, knots,
-qustream, star-atlas, xiiid. Penyebab terukur: `model-v1-freeze.json`
+Lima token dengan skor tertulis berbeda 0,0001. Penyebab terukur: `model-v1-freeze.json`
 menyimpan koefisien yang dibulatkan ke 4 desimal, sedangkan jalur lokal
 menilai dengan beta refit presisi penuh. Selisih skor mentah maksimum
 4,4e-05 (rata-rata 5,3e-06); lima token itu kebetulan berada dalam
