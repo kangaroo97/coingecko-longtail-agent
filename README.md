@@ -4,7 +4,7 @@ Hackathon project for the CoinGecko x Superteam Solana hackathon (AI Agents
 track). An agent that scores long-tail Solana tokens with a probability
 model and abstains when the evidence is insufficient. Predictions are
 recorded on Solana devnet before outcomes are known, so anyone can check
-them later against the pre-registered rules.
+them later against the committed rules (the Dec 4 cohort predates the first on-chain rules hash by 13 minutes; see Pre-registration evidence below).
 
 The token universe is frozen as of 4 December 2026; the agent does not
 monitor new tokens.
