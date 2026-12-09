@@ -120,6 +120,7 @@ def main():
         return 1
 
     cohorts = []
+    agg_used = False
     for cohort_date in receipt_dates:
         receipt = load_json(
             os.path.join(repo, f"cohort-{cohort_date}-receipt.json"))
@@ -182,6 +183,126 @@ def main():
                 "canonical_rule",
                 "canonical transaction = the earliest finalized transaction carrying this root hash",
             )
+        # --- Resolution aggregate (public, counts only) ----------------
+        # A separate public file per cohort, written by the resolution job:
+        # repo/receipts/resolution-agg-YYYY-MM-DD.json (cohort date).
+        # Counts only. No "correct"/"incorrect" anywhere: RESOLUTION-RULES.md
+        # defines the outcome y (1 if the token's 7-day return beats SOL's
+        # 7-day return, gross; 0 otherwise) but does not define
+        # correct/incorrect, so the file counts y by decision class instead:
+        # outcome_up (y=1) and outcome_not_up (y=0) for ACT and for ABSTAIN,
+        # plus the base rate (fraction of resolved tokens with y=1).
+        # No per-token data. The generator rebuilds the cohorts array from
+        # receipts + agg files on every run, so a manual status edit in
+        # cohorts.json would be wiped; the agg file is the only input.
+        agg_path = os.path.join(repo, "receipts",
+                                f"resolution-agg-{cohort_date}.json")
+        if os.path.isfile(agg_path):
+            agg = load_json(agg_path)
+            allowed = {"cohort_date", "resolved_at_utc",
+                       "resolution_point_utc", "outcome", "scored_total",
+                       "resolved", "pending", "outcome_by_decision",
+                       "base_rate", "skill_label", "note"}
+            extra = set(agg) - allowed
+            if extra:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} has unexpected keys: {sorted(extra)} "
+                      "(per-token data is never allowed).")
+                return 1
+            if agg.get("cohort_date") != cohort_date:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} names cohort {agg.get('cohort_date')}.")
+                return 1
+            if agg.get("resolution_point_utc") != entry["resolution_point_utc"]:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} resolution_point_utc does not match "
+                      "the frozen t+7 rule.")
+                return 1
+            if agg.get("scored_total") != counts["scored"]:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} scored_total does not match the "
+                      "receipt counts.")
+                return 1
+            if agg.get("resolved", 0) + agg.get("pending", 0) != counts["scored"]:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} resolved + pending != scored.")
+                return 1
+            if agg.get("outcome") != "7-day token return relative to SOL, gross":
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} outcome is not the frozen definition.")
+                return 1
+            # Outcome counts by decision class. y=1 means the token's 7-day
+            # return beat SOL's 7-day return (gross); y=0 otherwise.
+            # Exactly ACT and ABSTAIN, each with exactly outcome_up and
+            # outcome_not_up (non-negative integers).
+            obd = agg.get("outcome_by_decision")
+            if not isinstance(obd, dict) or set(obd) != {"ACT", "ABSTAIN"}:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} outcome_by_decision must have exactly "
+                      "ACT and ABSTAIN.")
+                return 1
+            ups = {}
+            not_ups = {}
+            for cls in ("ACT", "ABSTAIN"):
+                cell = obd[cls]
+                if not isinstance(cell, dict) or set(cell) != {"outcome_up", "outcome_not_up"}:
+                    print(f"GENERATOR ABORTED: resolution aggregate "
+                          f"{cohort_date} outcome_by_decision[{cls}] must have "
+                          "exactly outcome_up and outcome_not_up.")
+                    return 1
+                for k in ("outcome_up", "outcome_not_up"):
+                    v = cell[k]
+                    if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                        print(f"GENERATOR ABORTED: resolution aggregate "
+                              f"{cohort_date} outcome_by_decision[{cls}][{k}] "
+                              "must be a non-negative integer.")
+                        return 1
+                ups[cls] = cell["outcome_up"]
+                not_ups[cls] = cell["outcome_not_up"]
+            y1 = ups["ACT"] + ups["ABSTAIN"]
+            y0 = not_ups["ACT"] + not_ups["ABSTAIN"]
+            if y1 + y0 != agg.get("resolved", 0):
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} outcome_up + outcome_not_up != resolved.")
+                return 1
+            if ups["ACT"] + not_ups["ACT"] > counts["act"]:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} ACT outcome counts exceed the receipt ACT count.")
+                return 1
+            if ups["ABSTAIN"] + not_ups["ABSTAIN"] > counts["abstain"]:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} ABSTAIN outcome counts exceed the receipt ABSTAIN count.")
+                return 1
+            # Base rate: fraction of resolved tokens with y=1. The job writes
+            # the exact fraction; the generator checks it within 1e-4 (room
+            # for 4-decimal rounding, tight enough to catch a wrong value).
+            br = agg.get("base_rate")
+            if agg.get("resolved", 0) > 0:
+                if not isinstance(br, (int, float)) or isinstance(br, bool):
+                    print(f"GENERATOR ABORTED: resolution aggregate "
+                          f"{cohort_date} base_rate must be a number.")
+                    return 1
+                if abs(br - y1 / agg["resolved"]) > 1e-4:
+                    print(f"GENERATOR ABORTED: resolution aggregate "
+                          f"{cohort_date} base_rate does not match "
+                          "outcome_up / resolved.")
+                    return 1
+            elif br is not None:
+                print(f"GENERATOR ABORTED: resolution aggregate "
+                      f"{cohort_date} base_rate must be null when nothing "
+                      "is resolved.")
+                return 1
+            agg_used = True
+            entry["status"] = "resolved"
+            entry["resolution"] = {
+                "resolved": agg["resolved"],
+                "pending": agg["pending"],
+                "resolved_at_utc": agg["resolved_at_utc"],
+                "skill_label": agg["skill_label"],
+                "outcome": agg["outcome"],
+                "outcome_by_decision": obd,
+                "base_rate": br,
+            }
         cohorts.append(entry)
 
     # --- Score-band histogram (LOCAL predictions files, aggregates only) --
@@ -219,16 +340,28 @@ def main():
               "and market-context sections and refuses to fabricate them.")
         return 1
     manifest = load_json(template_path)
-    manifest["generated_by"] = (
-        "repo/scripts/generate_site_data.py "
-        "(reads public receipts + Dec 4 counts file; "
-        "score bands from local predictions files only)")
+    if agg_used:
+        manifest["generated_by"] = (
+            "repo/scripts/generate_site_data.py "
+            "(reads public receipts + Dec 4 counts file; "
+            "score bands from local predictions files only; "
+            "resolution aggregates from "
+            "repo/receipts/resolution-agg-YYYY-MM-DD.json)")
+    else:
+        manifest["generated_by"] = (
+            "repo/scripts/generate_site_data.py "
+            "(reads public receipts + Dec 4 counts file; "
+            "score bands from local predictions files only)")
     manifest["generated_from"] = [
         "repo/cohort-YYYY-MM-DD-receipt.json (public receipts)",
         "repo/cohort-2026-12-04-counts.json (Dec 4 counts; its receipt has no counts field)",
         "local build/predictions-YYYY-MM-DD.json, score_p BANDS ONLY for score-histogram.json",
         "RESOLUTION-RULES.md (frozen: resolution point t+7, earliest fetch t+8)",
     ]
+    if agg_used:
+        manifest["generated_from"].append(
+            "repo/receipts/resolution-agg-YYYY-MM-DD.json "
+            "(resolution aggregates, counts only; no per-token data)")
     manifest["cohorts"] = cohorts
     manifest["cohort_dates_pending"] = [
         d for d in PENDING_WINDOW if d not in receipt_dates]
@@ -264,6 +397,19 @@ def main():
                        for k in sorted(primary_sources)
                        if k != "funnel_counts"}
     ordered_sources["funnel_counts"] = primary_sources["funnel_counts"]
+    fallback_cohorts = []
+    for c in cohorts:
+        fc = {
+            "cohort_date": c["cohort_date"],
+            "counts": c["counts"],
+            "status": c["status"],
+            "resolution_point_utc": c["resolution_point_utc"],
+            "resolution_earliest_fetch_utc": c["resolution_earliest_fetch_utc"],
+        }
+        if "resolution" in c:
+            fc["resolution"] = c["resolution"]
+        fallback_cohorts.append(fc)
+
     fallback = {
         "label": "fallback copy",
         "purpose": "Fallback copy of the chart and tracker numbers. "
@@ -273,16 +419,7 @@ def main():
         "primary_sources": ordered_sources,
         "act_counts": {c["cohort_date"]: c["counts"]["act"]
                        for c in cohorts},
-        "cohorts": [
-            {
-                "cohort_date": c["cohort_date"],
-                "counts": c["counts"],
-                "status": c["status"],
-                "resolution_point_utc": c["resolution_point_utc"],
-                "resolution_earliest_fetch_utc": c["resolution_earliest_fetch_utc"],
-            }
-            for c in cohorts
-        ],
+        "cohorts": fallback_cohorts,
         "cohort_dates_pending": [
             d for d in PENDING_WINDOW if d not in receipt_dates],
     }

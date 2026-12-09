@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/update-evidence-manifest.py [--repo <path>]
 
-- Scans <repo> for cohort-YYYY-MM-DD-receipt.json files (repo root only).
+- Scans <repo> for cohort-YYYY-MM-DD-receipt.json files (repo root only)
+  and for receipts/resolution-agg-YYYY-MM-DD.json files.
 - Adds missing entries (path + sha256, sorted by path) to EVIDENCE-MANIFEST.json.
 - Never removes or changes existing entries; never touches any other file.
 - The manifest never lists itself. Exits 0 when nothing was missing.
@@ -43,6 +44,11 @@ def main() -> int:
         if rel in listed:
             continue
         added.append({"path": rel, "sha256": sha256_file(receipt)})
+    for agg in sorted((repo / "receipts").glob("resolution-agg-????-??-??.json")):
+        rel = f"receipts/{agg.name}"
+        if rel in listed:
+            continue
+        added.append({"path": rel, "sha256": sha256_file(agg)})
     if not added:
         print(f"MANIFEST UP TO DATE: {len(listed)} files listed; "
               "no new cohort receipt to add.")
