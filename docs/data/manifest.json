@@ -7,6 +7,7 @@
     "2026-12-06": "cohort-2026-12-06-receipt.json, field counts",
     "2026-12-07": "cohort-2026-12-07-receipt.json, field counts",
     "2026-12-08": "cohort-2026-12-08-receipt.json, field counts",
+    "2026-12-09": "cohort-2026-12-09-receipt.json, field counts",
     "funnel_counts": "data/cohorts.json (generated from the public cohort receipts)"
   },
   "act_counts": {
@@ -14,7 +15,8 @@
     "2026-12-05": 51,
     "2026-12-06": 49,
     "2026-12-07": 7,
-    "2026-12-08": 31
+    "2026-12-08": 31,
+    "2026-12-09": 27
   },
   "cohorts": [
     {
@@ -106,10 +108,27 @@
       "status": "waiting",
       "resolution_point_utc": "2026-12-15T00:00:00Z",
       "resolution_earliest_fetch_utc": "2026-12-16T00:00:00Z"
+    },
+    {
+      "cohort_date": "2026-12-09",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 106,
+        "act": 27,
+        "abstain": 79,
+        "refused_total": 84,
+        "refused_liquidity": 66,
+        "refused_no_features": 18,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-16T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-17T00:00:00Z"
     }
   ],
   "cohort_dates_pending": [
-    "2026-12-09",
     "2026-12-10",
     "2026-12-11",
     "2026-12-12",
