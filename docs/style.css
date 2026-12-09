@@ -314,6 +314,8 @@ table.tracker a {
 .hist-row .hbar.loss { background: #7a4a4a; }
 .hist-row .n { width: 28px; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 400px) { .hist-row .band { width: 96px; font-size: 13px; } }
+.score-hist-wrap { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 4px; }
+@media (max-width: 600px) { .score-hist-wrap { flex-wrap: wrap; overflow-x: visible; } .score-hist-wrap .score-cohort { flex: 1 1 100% !important; min-width: 0 !important; } }
 .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 @media (min-width: 640px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
 .kpi { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface); min-width: 0; }

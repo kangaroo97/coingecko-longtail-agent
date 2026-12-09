@@ -220,7 +220,7 @@
      fix is applied to the ACT-history bars, which share the class. */
   function renderScoreHistogram(data) {
     var wrap = el("score-hist");
-    var html = '<div style="display:flex;gap:20px;overflow-x:auto;padding-bottom:4px">';
+    var html = '<div class="score-hist-wrap">';
     data.cohorts.forEach(function (c) {
       var maxN = 1;
       c.bands.forEach(function (b) { if (b.n > maxN) maxN = b.n; });
