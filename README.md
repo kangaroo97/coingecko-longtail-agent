@@ -22,10 +22,13 @@ signal.
   point stamped 00:00:00 UTC), resolution schedule, ACT threshold 0.55,
   abstain reasons. The file carries a changelog section listing every
   change since the original text.
+- `RESOLUTION-RULES-ERRATA.md` — corrections to the frozen
+  `RESOLUTION-RULES.md` (2026-12-10): the 0.55 threshold timing and the
+  pre-registration scope. The frozen file itself is unchanged.
 - `model-v1-freeze.json` — frozen model v1: features, coefficients,
   standardization, and hashes. A new model means a new version; old
   cohorts are never changed.
-- - Pre-registration status: the cohorts from 2026-12-05 onward are
+- Pre-registration status: the cohorts from 2026-12-05 onward are
   pre-registered for the outcome formula. The outcome formula (7-day token
   return vs SOL, gross) and the ACT threshold 0.55 are identical in all versions
   of the rules; only wording and added clauses changed, and a rules hash was
@@ -48,7 +51,7 @@ signal.
   (05:08:07 UTC), after that memo. For the cohorts from 2026-12-05 onward it was
   fixed in advance; for 2026-12-04 it was not. Full change list: the changelog
   in `RESOLUTION-RULES.md`.
-- - SHA-256: `RESOLUTION-RULES.md` last on-chain `6b7f40f8...`, earlier
+- SHA-256: `RESOLUTION-RULES.md` last on-chain `6b7f40f8...`, earlier
   `afaab7f8...` (05:07:36Z) and `6d79b52a...` (05:51:33Z);
   `model-v1-freeze.json` `8f6c9d0b...` (unchanged). Last on-chain memo:
   https://explorer.solana.com/tx/2AGU3PoF6t8VtFFau22BAXoYFMo1w3sYYa9sU3urXsHtihCBBAfw932BDWfgEWmyjam35FXjDitznoHFsbTRv1Lx?cluster=devnet
