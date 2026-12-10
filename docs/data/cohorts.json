@@ -200,10 +200,36 @@
       "tx_signature": "5EBHERgjmqjXoQF3p5Xt9MW7vTqP6Pz3mxCQxUeEeuAF8tyi8rVam2o58qwqC7WAbugaBtdGVAptNLM6Vf1zGNfN",
       "explorer_url": "https://explorer.solana.com/tx/5EBHERgjmqjXoQF3p5Xt9MW7vTqP6Pz3mxCQxUeEeuAF8tyi8rVam2o58qwqC7WAbugaBtdGVAptNLM6Vf1zGNfN?cluster=devnet",
       "recorded_at_utc": "2026-12-09T01:33:30.340108+00:00"
+    },
+    {
+      "cohort_date": "2026-12-10",
+      "file_ever_published": false,
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 105,
+        "act": 3,
+        "abstain": 102,
+        "refused_total": 85,
+        "refused_liquidity": 65,
+        "refused_no_features": 20,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-17T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-18T00:00:00Z",
+      "root_hash_sha256": "0cf37c62627acfc8dd9b57fe19848c3cb4d9c01c94bbd74e748da372ef930d88",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-10T01:35:40+00:00",
+      "slot": 531379713,
+      "tx_signature": "2hhhGiqXkTFQmyyJ51bRLJkCDjedGBb8pgJETEqQfsU3JjW6s27X6mD8BPc4KcrioyR1vCdBW2wHDDUcpQ8SNxuC",
+      "explorer_url": "https://explorer.solana.com/tx/2hhhGiqXkTFQmyyJ51bRLJkCDjedGBb8pgJETEqQfsU3JjW6s27X6mD8BPc4KcrioyR1vCdBW2wHDDUcpQ8SNxuC?cluster=devnet",
+      "recorded_at_utc": "2026-12-10T01:35:39.818661+00:00"
     }
   ],
   "cohort_dates_pending": [
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
