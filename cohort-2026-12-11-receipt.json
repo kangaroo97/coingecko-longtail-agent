@@ -1,0 +1,30 @@
+{
+  "cohort_date": "2026-12-11",
+  "model_version": "v1",
+  "predictions_file_status": "local only \u2014 not published (contains per-token feature values; see Data and license in README.md)",
+  "root_hash_sha256": "25f8b7ff3af329f690d20a07498e713a234d50f4d812ad693cc246cf73f70594",
+  "memo_text": "coingecko-longtail cohort 2026-12-11 model v1 root sha256:25f8b7ff3af329f690d20a07498e713a234d50f4d812ad693cc246cf73f70594",
+  "wallet_pubkey": "mKDzQMWLJq1eRfcqk2rpwxEebs6UMteTc896BWCbaVM",
+  "cluster": "devnet",
+  "recorded_at_utc": "2026-12-11T01:35:02.972403+00:00",
+  "note": "Kohort 2026-12-11: titik resolusi 2026-12-18T00:00:00Z; pengambilan harga resolusi paling awal 2026-12-19 00:00 UTC.",
+  "status": "CONFIRMED",
+  "tx_signature": "25EpEQzyKSd57FLTLFqvkj249ibHPkACJiBQfwer8upEDrLqCqiweM8m3EqhLZwAp9HCMskpybMsgRW7D51Y6vpt",
+  "explorer_url": "https://explorer.solana.com/tx/25EpEQzyKSd57FLTLFqvkj249ibHPkACJiBQfwer8upEDrLqCqiweM8m3EqhLZwAp9HCMskpybMsgRW7D51Y6vpt?cluster=devnet",
+  "confirmation_status": "finalized",
+  "slot": 531739683,
+  "tx_err": null,
+  "block_time_utc": "2026-12-11T01:35:04+00:00",
+  "memo_verified_in_tx": true,
+  "counts": {
+    "total_tokens": 190,
+    "scored": 104,
+    "act": 20,
+    "abstain": 84,
+    "refused_total": 86,
+    "refused_liquidity": 69,
+    "refused_no_features": 17,
+    "refused_age": 0,
+    "refused_data_unavailable": 0
+  }
+}
