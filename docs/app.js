@@ -76,6 +76,17 @@
     el("funnel-act").textContent = k.act;
     el("refused-n").textContent = k.refused_total;
     el("abstain-n").textContent = k.abstain;
+    /* §17.1 funnel sentence, filled from the latest cohort's counts
+       (never hardcoded); hidden until the numbers are in. */
+    var fs = el("funnel-sentence");
+    if (fs) {
+      fs.textContent = "Of " + k.universe_band + " tokens called \"Solana ecosystem\", " +
+        k.native + " are native Solana. On " + c.cohort_date + ", " + k.scored +
+        " could be scored and " + k.act + " are candidates for review.";
+      fs.classList.remove("hidden");
+    }
+    var fl = el("funnel-loading");
+    if (fl) fl.classList.add("hidden");
     el("hero-regime").textContent =
       "ACT counts follow the day's regime, not token selection: " +
       "the same frozen model scored " + k.scored + " of " + k.native +
@@ -242,8 +253,7 @@
       }).join("");
       html += "</div>";
     });
-    html += "</div>" +
-      '<p class="small muted" style="margin-top:10px">Scores bunch in one or two bands each day, and the bunch moves with the date — on 5–7 Dec most scores sit in the 0.5–0.55 and 0.55–0.6 bands. That is the whole day\u2019s scores shifting together with the market regime, not evidence that the model picks individual tokens.</p>';
+    html += "</div>";
     wrap.innerHTML = html;
   }
 
@@ -933,9 +943,11 @@
     /* H. Render the result. */
     var out = "";
     function explorerLine() {
-      /* The Python check needs the complete cohort file, which is published
-         only for 4 December, so the link appears only on that card. */
-      var py = everPublished ? ' · Python check: <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/verify_predictions.py" target="_blank" rel="noopener">verify_predictions.py</a>' : '';
+      /* The Python check needs the complete cohort file. The link
+         appears only when that file was actually fetched in this
+         session (everPublished cohorts whose file is gone from the
+         public tree return 404, and the check cannot run). */
+      var py = (everPublished && fetchOutcome === "fetched") ? ' · Python check: <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/verify_predictions.py" target="_blank" rel="noopener">verify_predictions.py</a>' : '';
       return '<p class="small">Explorer: <a href="' + esc(cohortExplorer(c)) + '" target="_blank" rel="noopener">open the memo transaction</a>' + py + '</p>';
     }
     function recordedHTML() {

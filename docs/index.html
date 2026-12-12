@@ -36,6 +36,8 @@
     <div class="funnel-step"><span class="label">Scored<span class="sub">model v1 · threshold 0.55</span></span><span class="num" id="funnel-scored">—</span></div>
     <div class="funnel-step act"><span class="label">Candidates for review (ACT)<span class="sub">score ≥ 0.55 · no evidence of edge</span></span><span class="num" id="funnel-act">—</span></div>
   </div>
+  <p class="hero-sentence hidden" id="funnel-sentence"></p>
+  <p class="small muted" id="funnel-loading">Loading…</p>
   <div class="skill"><strong>Model skill</strong><span class="skill-label">Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)</span></div>
   <p class="hero-sentence">This model has not shown it beats a base-rate forecast. We publish it anyway, committed on-chain before outcomes, so you can check.</p>
   <p class="hero-user">For anyone screening long-tail Solana tokens: a daily, auditable record of what was ruled out and why.</p>
@@ -171,7 +173,7 @@
 <footer class="site">
   <p>Market data: Powered by <a href="https://www.coingecko.com/en/api/" target="_blank" rel="noopener">CoinGecko API</a>. On-chain data provided by <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">GeckoTerminal</a>. CoinGecko does not endorse this project.</p>
   <p>Not financial advice. Scores are the output of an experimental model with no demonstrated skill; an ACT is a candidate for human review, not a recommendation. All results are gross; costs and slippage are not counted.</p>
-  <p>ProofOfNo — The agent that proves when it says no. Updates through 15 Dec 2026. <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">Public repository</a>.</p>
+  <p>ProofOfNo — The agent that proves when it says no. Updates through 15 Dec 2026. <a href="https://github.com/kangaroo97/coingecko-longtail-agent" target="_blank" rel="noopener">Public repository</a> · <a href="https://github.com/kangaroo97/coingecko-longtail-agent/blob/main/README.md" target="_blank" rel="noopener">README</a>.</p>
   <p class="data-note">Preview build, not final. Site data: data/cohorts.json (generated from public cohort receipts), data/score-histogram.json (aggregate score bands only), and data/manifest.json (fallback copy of the chart and tracker numbers, identical to the primary sources). If a data file is missing or changed, each panel shows “data not available” instead of stale numbers.</p>
 </footer>
 
