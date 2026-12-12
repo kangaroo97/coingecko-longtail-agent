@@ -1,10 +1,11 @@
 {
-  "generated_by": "repo/scripts/generate_site_data.py (reads public receipts + Dec 4 counts file; score bands from local predictions files only)",
+  "generated_by": "repo/scripts/generate_site_data.py (reads public receipts + Dec 4 counts file; score bands from local predictions files only; resolution aggregates from repo/receipts/resolution-agg-YYYY-MM-DD.json)",
   "generated_from": [
     "repo/cohort-YYYY-MM-DD-receipt.json (public receipts)",
     "repo/cohort-2026-12-04-counts.json (Dec 4 counts; its receipt has no counts field)",
     "local build/predictions-YYYY-MM-DD.json, score_p BANDS ONLY for score-histogram.json",
-    "RESOLUTION-RULES.md (frozen: resolution point t+7, earliest fetch t+8)"
+    "RESOLUTION-RULES.md (frozen: resolution point t+7, earliest fetch t+8)",
+    "repo/receipts/resolution-agg-YYYY-MM-DD.json (resolution aggregates, counts only; no per-token data)"
   ],
   "snapshot_label": "snapshot through 15 Dec",
   "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
@@ -37,7 +38,7 @@
         "refused_age": 0,
         "refused_data_unavailable": 0
       },
-      "status": "waiting",
+      "status": "resolved",
       "resolution_point_utc": "2026-12-11T00:00:00Z",
       "resolution_earliest_fetch_utc": "2026-12-12T00:00:00Z",
       "root_hash_sha256": "6d5a6df079bb78f70186906ae6b594f002032b8c6c7c2a82b781aa60b5406608",
@@ -46,7 +47,25 @@
       "slot": 529270397,
       "tx_signature": "5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd",
       "explorer_url": "https://explorer.solana.com/tx/5WfQ1o9PAGui69iVuFNWv3Lj8z7Mgs7jCjCXiuvcY3KMCELXRsQsTBL1NradRR1qp9jND1RL5qKKrruUCRivGPYd?cluster=devnet",
-      "recorded_at_utc": "2026-12-04T04:54:35.281537+00:00"
+      "recorded_at_utc": "2026-12-04T04:54:35.281537+00:00",
+      "resolution": {
+        "resolved": 105,
+        "pending": 0,
+        "resolved_at_utc": "2026-12-12T01:30:30Z",
+        "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
+        "outcome": "7-day token return relative to SOL, gross",
+        "outcome_by_decision": {
+          "ACT": {
+            "outcome_up": 0,
+            "outcome_not_up": 0
+          },
+          "ABSTAIN": {
+            "outcome_up": 74,
+            "outcome_not_up": 31
+          }
+        },
+        "base_rate": 0.7047619047619048
+      }
     },
     {
       "cohort_date": "2026-12-05",

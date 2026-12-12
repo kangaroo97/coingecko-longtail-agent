@@ -1,0 +1,22 @@
+{
+  "cohort_date": "2026-12-04",
+  "resolved_at_utc": "2026-12-12T01:30:30Z",
+  "resolution_point_utc": "2026-12-11T00:00:00Z",
+  "outcome": "7-day token return relative to SOL, gross",
+  "scored_total": 105,
+  "resolved": 105,
+  "pending": 0,
+  "outcome_by_decision": {
+    "ACT": {
+      "outcome_up": 0,
+      "outcome_not_up": 0
+    },
+    "ABSTAIN": {
+      "outcome_up": 74,
+      "outcome_not_up": 31
+    }
+  },
+  "base_rate": 0.7047619047619048,
+  "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
+  "note": "Cohort 2026-12-04 had 0 ACT; this resolution covers ABSTAIN only and is evidence of process, not ability."
+}
