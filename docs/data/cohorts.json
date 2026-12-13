@@ -83,7 +83,7 @@
         "refused_age": 0,
         "refused_data_unavailable": 0
       },
-      "status": "waiting",
+      "status": "resolved",
       "resolution_point_utc": "2026-12-12T00:00:00Z",
       "resolution_earliest_fetch_utc": "2026-12-13T00:00:00Z",
       "root_hash_sha256": "54ef1ce907ebad099d4c3becbe9eefa3378138b8447b58acac60e60ab4f48bba",
@@ -92,7 +92,25 @@
       "slot": 529580698,
       "tx_signature": "4Bss7igwKXaf2S3Sfrnt8KgrFANJYwZqLivtm7RdWrTi9HXxDucgc283yB2gsPzpHc5MPD86pk8ZmHKPyUtRUUyq",
       "explorer_url": "https://explorer.solana.com/tx/4Bss7igwKXaf2S3Sfrnt8KgrFANJYwZqLivtm7RdWrTi9HXxDucgc283yB2gsPzpHc5MPD86pk8ZmHKPyUtRUUyq?cluster=devnet",
-      "recorded_at_utc": "2026-12-05T01:37:00.615470+00:00"
+      "recorded_at_utc": "2026-12-05T01:37:00.615470+00:00",
+      "resolution": {
+        "resolved": 106,
+        "pending": 0,
+        "resolved_at_utc": "2026-12-13T01:31:09Z",
+        "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
+        "outcome": "7-day token return relative to SOL, gross",
+        "outcome_by_decision": {
+          "ACT": {
+            "outcome_up": 34,
+            "outcome_not_up": 17
+          },
+          "ABSTAIN": {
+            "outcome_up": 44,
+            "outcome_not_up": 11
+          }
+        },
+        "base_rate": 0.7358490566037735
+      }
     },
     {
       "cohort_date": "2026-12-06",
