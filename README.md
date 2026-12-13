@@ -83,9 +83,11 @@ itself. **Synthetic data, not CoinGecko data.** No API key, no network.
 It does not read `model-v1-fullprecision.json` or `model-v1-freeze.json`;
 it fits its own logistic regression on the synthetic windows. This path
 only demonstrates the pipeline; it does not reproduce the frozen v1
-model, and its numbers are not evidence of skill:
+model, and its numbers are not evidence of skill. It needs numpy
+(Python 3.10+):
 
 ```
+pip install -r requirements.txt
 python3 sample/sample_keyless.py
 ```
 
@@ -263,8 +265,10 @@ No CoinGecko API key is needed to verify the public record:
 
 ## What requires a CoinGecko API key
 
-Running the live pipeline needs a CoinGecko API key (set COINGECKO_API_KEY
-in .env; see .env.example; never commit .env):
+Running the live pipeline needs a CoinGecko API key, exported in the
+environment (see .env.example for the variable names; the scripts read
+the environment directly and do not load a .env file; never commit real
+values):
 
 - fetch_universe.py: fetches the token universe and market data from the
   CoinGecko API. universe-filters.json is not in the repo; it is created
@@ -312,7 +316,7 @@ python3 model.py              # -> backtest-results.json, calibration-table.csv,
 python3 act_outcomes.py       # -> act-history-123.json / .csv (asserts vs stage3-results.json)
 python3 cohort_loop.py 2026-12-04            # -> predictions-2026-12-04.json (score only)
 python3 cohort_loop.py 2026-12-05 --record   # also sends the devnet memo tx
-python3 verify_predictions.py predictions-2026-12-04.json <root_hash_from_receipt>
+python3 verify_predictions.py predictions-2026-12-04.json <root_hash_from_receipt>   # historical example: verifies a locally retained predictions file; the Dec 4 file was removed from the public tree on 2026-12-09 (earlier versions remain in the repository's git history)
 ```
 
 Notes:
