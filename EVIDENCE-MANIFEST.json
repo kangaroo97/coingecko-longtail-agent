@@ -151,6 +151,10 @@
       "sha256": "e02c07d0c711941ce1cece5c58aa3bf4c9e5e5d39c5e3331752a7effe2e0f096"
     },
     {
+      "path": "receipts/resolution-agg-2026-12-06.json",
+      "sha256": "ff5f506f360d66068c581d3ea158482d07097e57ebfdd2dd9b9e2f1854a0b61c"
+    },
+    {
       "path": "receipts/tx-01-cohort-2026-12-04-getBlockTime-around.json",
       "sha256": "f4449b4e9e3efa9c482800ba2476efacb1931603b095d30f40ace6eadc1d9f52"
     },
