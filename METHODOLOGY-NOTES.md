@@ -80,6 +80,8 @@ CoinGecko API) — still listed under the same id and still
 Solana-native, it simply fell far below the rank band. The frozen
 universe is not updated for this.
 
+**Measured survivorship (11 December 2026):** between the 4 December and 11 December snapshots, 12 left and 10 entered — set 190 to 188, about 6.3% replaced over seven days (same method as the 7 December count); the frozen universe used for the cohorts is unchanged at 190.
+
 **Data unavailable (from 8 December 2026):** a token that does not appear
 in the API or has no usable data on a cohort date is recorded REFUSED with
 reason "data unavailable", as its own category in the receipt counts. The

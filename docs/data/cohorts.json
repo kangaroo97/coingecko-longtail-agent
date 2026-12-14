@@ -399,6 +399,7 @@
     "note": "Cohorts ran in a narrowing market. Context only, not a causal claim about ACT counts.",
     "snapshot_2026_12_04": "Market down 10.59% on the day of the 4 December snapshot.",
     "snapshot_2026_12_07": "24h volume down about 54% vs the first snapshot; tokens under $10k/day up from 18.2% (81/446) to 27.1% (120/443).",
+    "snapshot_2026_12_11": "Membership change (native set, 4 to 11 December): 12 left, 10 entered, set 190 to 188 (6.3% replaced over 7 days), same method as the 7 December count. Rank-band exits: 12 of the 190 frozen native tokens out of the rank band on 11 December (178 in band), vs 10 out on 10 December and 9 on 8 December; universe band 437 vs 446 on 4 December. Tokens under $10k/day 112 of 437 (25.6%), vs 27.1% on 7 December.",
     "attribution": "Data provided by CoinGecko"
   },
   "act_history": {
