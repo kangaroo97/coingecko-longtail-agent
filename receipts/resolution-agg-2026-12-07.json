@@ -1,0 +1,22 @@
+{
+  "cohort_date": "2026-12-07",
+  "resolved_at_utc": "2026-12-15T01:31:04Z",
+  "resolution_point_utc": "2026-12-14T00:00:00Z",
+  "outcome": "7-day token return relative to SOL, gross",
+  "scored_total": 107,
+  "resolved": 107,
+  "pending": 0,
+  "outcome_by_decision": {
+    "ACT": {
+      "outcome_up": 4,
+      "outcome_not_up": 3
+    },
+    "ABSTAIN": {
+      "outcome_up": 74,
+      "outcome_not_up": 26
+    }
+  },
+  "base_rate": 0.7289719626168224,
+  "skill_label": "Model skill: not demonstrated (BSS +0.002; 95% CI includes zero)",
+  "note": "Cohort 2026-12-07 is one market observation; this resolution is evidence of process, not ability."
+}
