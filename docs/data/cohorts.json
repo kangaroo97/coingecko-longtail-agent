@@ -408,11 +408,36 @@
       "tx_signature": "535mxJibJJqDcavUv7H4GRPNNtvJv2bwL7EFL4LR7XdRWRdZe6CUj4ttN9fNhNEx3rUKd7f112Ck1gzxfisfYsQF",
       "explorer_url": "https://explorer.solana.com/tx/535mxJibJJqDcavUv7H4GRPNNtvJv2bwL7EFL4LR7XdRWRdZe6CUj4ttN9fNhNEx3rUKd7f112Ck1gzxfisfYsQF?cluster=devnet",
       "recorded_at_utc": "2026-12-14T01:32:58.883618+00:00"
+    },
+    {
+      "cohort_date": "2026-12-15",
+      "file_ever_published": false,
+      "model_version": "v1",
+      "counts": {
+        "universe_band": 446,
+        "native": 190,
+        "scored": 102,
+        "act": 2,
+        "abstain": 100,
+        "refused_total": 88,
+        "refused_liquidity": 71,
+        "refused_no_features": 17,
+        "refused_age": 0,
+        "refused_data_unavailable": 0
+      },
+      "status": "waiting",
+      "resolution_point_utc": "2026-12-22T00:00:00Z",
+      "resolution_earliest_fetch_utc": "2026-12-23T00:00:00Z",
+      "root_hash_sha256": "dd6b071a72b18559052d13c69e641538a4fbcfd44c817f74531e328df1f3bc5c",
+      "cluster": "devnet",
+      "block_time_utc": "2026-12-15T01:33:28+00:00",
+      "slot": 533178217,
+      "tx_signature": "51LVHHYwdrfVNrXddK8hU2Lcmm7gNeHGkAixXyLPwsxJAaYvV56UWJo9a8m4oRyV4nPegci6oViPF9o9Dnop4NRu",
+      "explorer_url": "https://explorer.solana.com/tx/51LVHHYwdrfVNrXddK8hU2Lcmm7gNeHGkAixXyLPwsxJAaYvV56UWJo9a8m4oRyV4nPegci6oViPF9o9Dnop4NRu?cluster=devnet",
+      "recorded_at_utc": "2026-12-15T01:33:27.266042+00:00"
     }
   ],
-  "cohort_dates_pending": [
-    "2026-12-15"
-  ],
+  "cohort_dates_pending": [],
   "market_context": {
     "note": "Cohorts ran in a narrowing market. Context only, not a causal claim about ACT counts.",
     "snapshot_2026_12_04": "Market down 10.59% on the day of the 4 December snapshot.",
